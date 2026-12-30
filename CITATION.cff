@@ -3,8 +3,8 @@ message: "If you use this code or data, please cite it as below."
 type: software
 title: "cgsc_dissertation"
 authors:
-  - family-names: "Chang"
-    given-names: "Hui"
+  - family-names: "Shi"
+    given-names: "Chang Hui"
     alias: "slx028"
 repository-code: "https://github.com/slx028/cgsc_dissertation"
 url: "https://github.com/slx028/cgsc_dissertation"
