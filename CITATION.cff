@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+type: software
+title: "cgsc_dissertation"
+authors:
+  - name: "ChangHui"
+    alias: "slx028"
+repository-code: "https://github.com/slx028/cgsc_dissertation"
+url: "https://github.com/slx028/cgsc_dissertation"
+abstract: "Analysis code and data for the dissertation (ch01-ch10)."
+keywords:
+  - social network analysis
+  - ERGM
+  - MRQAP
+  - dissertation
