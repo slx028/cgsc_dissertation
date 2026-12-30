@@ -1,0 +1,133 @@
+
+
+processing file: ch01-导论：真界缘起.qmd
+1/71                                      
+2/71 [setup]                              
+3/71                                      
+4/71 [fig-ch01-map-skeleton]              
+5/71                                      
+6/71 [fig-cbhsna-structure]               
+7/71                                      
+8/71 [fig-buddhist-background]            
+9/71                                      
+10/71 [tbl-macro-metrics]                  
+11/71                                      
+12/71 [tbl-top50-degree]                   
+13/71                                      
+14/71 [fig-tang-macro]                     
+15/71                                      
+16/71 [tbl-tang-macro]                     
+17/71                                      
+18/71 [fig-chengguan-degree-rank]          
+19/71                                      
+20/71 [fig-ego-network]                    
+21/71                                      
+22/71 [fig-four-periods]                   
+23/71                                      
+24/71 [tbl-four-periods]                   
+25/71                                      
+26/71 [tbl-macro]                          
+27/71                                      
+28/71 [tbl-neighbors]                      
+29/71                                      
+30/71 [fig-neighbors]                      
+31/71                                      
+32/71 [tbl-key-figures]                    
+33/71                                      
+34/71 [tbl-periods]                        
+35/71                                      
+36/71 [fig-periods]                        
+37/71                                      
+38/71 [tbl-correction]                     
+39/71                                      
+40/71 [tbl-yi-li-shimen]                   
+41/71                                      
+42/71 [tbl-diwang-levels]                  
+43/71                                      
+44/71 [fig-diwang-framework]               
+45/71                                      
+46/71 [tbl-chengguan-zongqu]               
+47/71                                      
+48/71 [tbl-diwang-zhiwang-recursion]       
+49/71                                      
+50/71 [tbl-bias-transcendence]             
+51/71                                      
+52/71 [tbl-chapter-dharma-realm]           
+53/71                                      
+54/71 [tbl-diwang-interpretation-levels]   
+55/71                                      
+56/71 [tbl-four-periods-density-clustering]
+57/71                                      
+58/71 [tbl-four-stages-buddhist-network]   
+59/71                                      
+60/71 [tbl-diwang-sociology-contribution]  
+61/71                                      
+62/71 [tbl-capital-dimensions]             
+63/71                                      
+64/71 [tbl-relationship-types]             
+65/71                                      
+66/71 [tbl-帝网诠释框架比较]                       
+67/71                                      
+68/71 [tbl-questions]                      
+69/71                                      
+70/71 [fig-ch01-map]                       
+71/71                                      
+output file: ch01-导论：真界缘起.knit.md
+
+pandoc 
+  to: docx
+  from: markdown+autolink_bare_uris
+  output-file: ch01-导论：真界缘起.docx
+  default-image-extension: png
+  toc: true
+  toc-depth: 3
+  number-sections: false
+  reference-doc: custom-reference.docx
+  variables: {}
+  
+metadata
+  crossref:
+    chapters: true
+    fig-title: 图
+    tbl-title: 表
+    fig-prefix: 图
+    tbl-prefix: 表
+  bibliography:
+    - references.bib
+  csl: chinese-author-date.csl
+  engines:
+    - path: C:\Users\31727\AppData\Local\Programs\Quarto\share\extension-subtrees\julia-engine\_extensions\julia-engine\julia-engine.js
+  tbl-cap-location: top
+  tbl-align: center
+  
+postprocess ch01-导论：真界缘起.docx: 图题 1796, 拍平表 23, 补三线 23
+postprocess ch01_背景网络口径改动记录_20261109.docx: 图题 108, 拍平表 0, 补三线 0
+postprocess ch02-part1.docx: 图题 2864, 拍平表 0, 补三线 0
+postprocess ch02-part2.docx: 图题 1291, 拍平表 0, 补三线 0
+postprocess ch02-part3.docx: 图题 3064, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.bak_cumul_20261120_2131.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.bak_dens_20261120_2132.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch03.docx: 图题 3133, 拍平表 0, 补三线 0
+postprocess ch04-part1.docx: 图题 645, 拍平表 0, 补三线 0
+postprocess ch04-part2.docx: 图题 1787, 拍平表 0, 补三线 0
+postprocess ch04-part3.docx: 图题 2258, 拍平表 0, 补三线 0
+postprocess ch04-研究对象.docx: 图题 4686, 拍平表 0, 补三线 0
+postprocess ch05-GIS.docx: 图题 11102, 拍平表 0, 补三线 0
+postprocess ch05-part1.docx: 图题 4517, 拍平表 0, 补三线 0
+postprocess ch05-part2.docx: 图题 2622, 拍平表 0, 补三线 0
+postprocess ch05-part3.docx: 图题 3967, 拍平表 0, 补三线 0
+postprocess ch06-part1.docx: 图题 1325, 拍平表 0, 补三线 0
+postprocess ch06-part2.docx: 图题 2757, 拍平表 0, 补三线 0
+postprocess ch06-part3.docx: 图题 1192, 拍平表 0, 补三线 0
+postprocess ch06-维度结构.docx: 图题 5270, 拍平表 0, 补三线 0
+postprocess ch07-形成机制.docx: 图题 3495, 拍平表 0, 补三线 0
+postprocess ch08-动态演化.docx: 图题 3991, 拍平表 0, 补三线 0
+postprocess ch08-第九节-可分模型复核.docx: 图题 335, 拍平表 0, 补三线 0
+postprocess ch09-影响机制.docx: 图题 2367, 拍平表 0, 补三线 0
+postprocess ch10-discussion-conclusion.docx: 图题 357, 拍平表 0, 补三线 0
+postprocess index.docx: 图题 130, 拍平表 0, 补三线 0
+postprocess_docx: 图题 86704, 拍平表 23, 补三线 23
+
+Output created: _output_single\ch01-导论：真界缘起.docx
+

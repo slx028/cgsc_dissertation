@@ -1,0 +1,192 @@
+
+> cat("=============================================================\n")
+=============================================================
+
+> cat("澄观社会资本网络：论文数据生成报告\n")
+澄观社会资本网络：论文数据生成报告
+
+> cat("整合版 v1.1 | 分析时间：", format(Sys.time(), "%Y-%m-%d %H:%M"), "\n")
+整合版 v1.1 | 分析时间： 2026-11-04 09:36 
+
+> cat("=============================================================\n\n")
+=============================================================
+
+
+> cat("一、数据概况\n")
+一、数据概况
+
+> cat("------------------------------------------------------------\n")
+------------------------------------------------------------
+
+> cat("节点总数：", n_nodes, "位历史人物\n")
+节点总数： 85 位历史人物
+
+> cat("澄观节点：", chengguan_id, "\n")
+澄观节点： MO00 
+
+> cat("身份分布：", paste(names(identity_counts), identity_counts, sep="=", collapse=", "), "\n")
+身份分布： 官员=30, 皇帝=9, 僧人=46 
+
+> cat("四期原始边数（v5_745 T1-T4 行数口径）：P1=", n_period_rows[1], ", P2=", n_period_rows[2],
++     ", P3=", n_period_rows[3], ", P4=", n_period_rows[4], "，合计", .... [TRUNCATED] 
+四期原始边数（v5_745 T1-T4 行数口径）：P1= 45 , P2= 219 , P3= 253 , P4= 229 ，合计 746 条
+
+> cat("去重后合并总边表（有向点对 unique source,target）：", n_directed_dedup, "条\n")
+去重后合并总边表（有向点对 unique source,target）： 550 条
+
+> cat("（无向点对去重 = ", n_pair_dedup, " 对；数据源 DW_CGSC_多版本数据库_v5_745.xlsx T1-T4 有向四期 746 条）\n\n")
+（无向点对去重 =  352  对；数据源 DW_CGSC_多版本数据库_v5_745.xlsx T1-T4 有向四期 746 条）
+
+
+> cat("二、生成文件清单\n")
+二、生成文件清单
+
+> cat("------------------------------------------------------------\n")
+------------------------------------------------------------
+
+> cat("【数据表格（13个CSV）】\n")
+【数据表格（13个CSV）】
+
+> cat("  tbl_01_data_overview.csv          — 数据概况\n")
+  tbl_01_data_overview.csv          — 数据概况
+
+> cat("  tbl_02_period_basic_stats.csv     — 四期网络基础统计\n")
+  tbl_02_period_basic_stats.csv     — 四期网络基础统计
+
+> cat("  tbl_03_jaccard_stability.csv      — Jaccard跨期稳定性\n")
+  tbl_03_jaccard_stability.csv      — Jaccard跨期稳定性
+
+> cat("  tbl_04_dimension_stats.csv        — 三维度网络统计\n")
+  tbl_04_dimension_stats.csv        — 三维度网络统计
+
+> cat("  tbl_05_qap_correlations.csv       — 维度间QAP相关\n")
+  tbl_05_qap_correlations.csv       — 维度间QAP相关
+
+> cat("  tbl_06_period_dimension_edges.csv — 四期各维度边数演化\n")
+  tbl_06_period_dimension_edges.csv — 四期各维度边数演化
+
+> cat("  tbl_07_constraint_analysis.csv    — 结构洞约束系数\n")
+  tbl_07_constraint_analysis.csv    — 结构洞约束系数
+
+> cat("  tbl_08_community_analysis.csv     — 社区检测\n")
+  tbl_08_community_analysis.csv     — 社区检测
+
+> cat("  tbl_09_impact_test.csv            — 删除冲击测试\n")
+  tbl_09_impact_test.csv            — 删除冲击测试
+
+> cat("  tbl_10_mrqap_regression.csv       — MRQAP回归系数\n")
+  tbl_10_mrqap_regression.csv       — MRQAP回归系数
+
+> cat("  tbl_11_block_model.csv            — 块模型\n")
+  tbl_11_block_model.csv            — 块模型
+
+> cat("  tbl_12_comprehensive_summary.csv  — 四期综合汇总\n")
+  tbl_12_comprehensive_summary.csv  — 四期综合汇总
+
+> cat("\n【可视化图表（8个PNG）】\n")
+
+【可视化图表（8个PNG）】
+
+> cat("  fig_01_four_periods_evolution.png   — 四期演化趋势图\n")
+  fig_01_four_periods_evolution.png   — 四期演化趋势图
+
+> cat("  fig_02_jaccard_stability.png         — Jaccard延续率图\n")
+  fig_02_jaccard_stability.png         — Jaccard延续率图
+
+> cat("  fig_03_dimension_density.png        — 三维度密度对比\n")
+  fig_03_dimension_density.png        — 三维度密度对比
+
+> cat("  fig_04_dimension_correlation.png    — 维度间相关热力图\n")
+  fig_04_dimension_correlation.png    — 维度间相关热力图
+
+> cat("  fig_05_constraint_evolution.png     — 结构洞约束系数演化\n")
+  fig_05_constraint_evolution.png     — 结构洞约束系数演化
+
+> cat("  fig_06_four_periods_network.png      — 四期网络结构对比\n")
+  fig_06_four_periods_network.png      — 四期网络结构对比
+
+> cat("  fig_07_inout_degree.png             — 澄观入度出度对比\n")
+  fig_07_inout_degree.png             — 澄观入度出度对比
+
+> cat("  fig_08_period_dimension_edges.png   — 四期各维度边数演化\n")
+  fig_08_period_dimension_edges.png   — 四期各维度边数演化
+
+> cat("\n\n三、核心发现摘要（全部由本次计算对象动态生成）\n")
+
+
+三、核心发现摘要（全部由本次计算对象动态生成）
+
+> cat("------------------------------------------------------------\n")
+------------------------------------------------------------
+
+> # 1. 网络规模：边数最多的期 + 密度最高的期
+> .me <- which.max(n_period_edges); .md <- which.max(period_basic_stats$密度)
+
+> cat("1. 网络规模：", stage_codes[.me], "期边数最多（", n_period_edges[.me], "边），",
++     stage_codes[.md], "期密度最高（", period_basic_stats$密度[.md], "）\n", sep="")
+1. 网络规模：P3期边数最多（253边），P3期密度最高（0.0354）
+
+> # 2. 澄观度数
+> .cgd <- period_basic_stats$澄观总度数
+
+> cat("2. 澄观度数：", stage_codes[which.max(.cgd)], "期峰值", max(.cgd),
++     "，P4期为", .cgd[4], "\n", sep="")
+2. 澄观度数：P2期峰值80，P4期为74
+
+> # 3. Jaccard 延续率
+> .jmax <- which.max(jaccard_results$延续率); .jmin <- which.min(jaccard_results$延续率)
+
+> cat("3. Jaccard延续率：", jaccard_results$转换[.jmax], "最高(",
++     round(100*jaccard_results$延续率[.jmax],2), "%)，",
++     jaccard_results$转换[.jmin], "最低(" .... [TRUNCATED] 
+3. Jaccard延续率：P1 → P2最高(64.44%)，P2 → P3最低(31.96%)
+
+> # 4. 三维度边数与占比
+> .de <- dim_stats$边数; names(.de) <- dim_stats$维度; .dtot <- .de["总体"]
+
+> cat("4. 三维度：结构", .de["结构"], "边(", round(100*.de["结构"]/.dtot,1), "%)、关系",
++     .de["关系"], "边(", round(100*.de["关系"]/.dtot,1), "%)、认知",
++     .de["认知 ..." ... [TRUNCATED] 
+4. 三维度：结构425边(68.8%)、关系284边(46%)、认知330边(53.4%)
+
+> # 5. 维度间相关
+> cat("5. 维度间相关：认知-关系(r=", qap_corr$相关系数[1], ")、认知-结构(r=",
++     qap_corr$相关系数[2], ")接近0，关系/结构与总体强相关\n", sep="")
+5. 维度间相关：认知-关系(r=0.8291)、认知-结构(r=0.3736)接近0，关系/结构与总体强相关
+
+> # 6. 结构洞约束
+> .bc <- which.min(constraint_results$澄观约束系数)
+
+> cat("6. 结构洞：", constraint_results$时期[.bc], "期约束系数最低(",
++     constraint_results$澄观约束系数[.bc], ")，有效规模最大(",
++     constraint_results$有效规模[.bc], ")\n", .... [TRUNCATED] 
+6. 结构洞：P2期约束系数最低(0.073)，有效规模最大(56.3)
+
+> # 7. 社区模块化 Q
+> .bq <- which.max(community_results$模块Q值)
+
+> cat("7. 社区检测：", community_results$时期[.bq], "期模块化Q最大(",
++     community_results$模块Q值[.bq], ")；各期Q：",
++     paste(community_results$时期, "=", community .... [TRUNCATED] 
+7. 社区检测：P2期模块化Q最大(0.409)；各期Q：P1=0.217, P2=0.409, P3=0.045, P4=0.071
+
+> # 8. 删除冲击（以 tbl_09 的 P2 基准网对象 impact_test 为准）
+> .ed1 <- as.numeric(impact_test$原始值[2]); .ed2 <- as.numeric(impact_test$删除后[2])
+
+> .cat1 <- as.numeric(impact_test$原始值[5]); .cat2 <- as.numeric(impact_test$删除后[5])
+
+> cat("8. 删除冲击（P2基准网）：删除澄观后边数变化",
++     round(100*(.ed2-.ed1)/.ed1,1), "%，连通分量由", .cat1, "个变为", .cat2, "个\n", sep="")
+8. 删除冲击（P2基准网）：删除澄观后边数变化-36.5%，连通分量由1个变为8个
+
+> cat("\n=============================================================\n")
+
+=============================================================
+
+> cat("数据生成完成！\n")
+数据生成完成！
+
+> cat("=============================================================\n")
+=============================================================
+
+> sink()

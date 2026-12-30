@@ -1,0 +1,616 @@
+source("D:/cgsc_dissertation/_code chapter/ch06/6.1/ch06_352口径重算_ERGM互回归.R", echo = TRUE)
+
+> # ============================================================
+> # 澄观社会资本网络 · ch06 口径重算脚本（主352 + 稳746，统一读 v5_745）
+> # 用途：以 v5_745（746）为权威数据源，输出"主 35 ..." ... [TRUNCATED] 
+
+> # ---------- 0. 所需包 ----------
+> packages <- c(
++     "dplyr", "readr", "readxl", "igraph", "network", "statnet", "intergraph", "ergm"
++ )
+
+> for(pkg in packages){
++     if(!require(pkg, character.only = TRUE, quietly = TRUE)){
++         install.packages(pkg, dependencies = TRUE)
++         .... [TRUNCATED] 
+
+载入程序包：‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+载入程序包：‘igraph’
+
+The following objects are masked from ‘package:dplyr’:
+
+    as_data_frame, groups, union
+
+The following objects are masked from ‘package:stats’:
+
+    decompose, spectrum
+
+The following object is masked from ‘package:base’:
+
+    union
+
+
+‘network’ 1.20.0 (2026-02-06), part of the Statnet Project
+* ‘news(package="network")’ for changes since last version
+* ‘citation("network")’ for citation information
+* ‘https://statnet.org’ for help, support, and other information
+
+
+载入程序包：‘network’
+
+The following objects are masked from ‘package:igraph’:
+
+    %c%, %s%, add.edges, add.vertices, delete.edges, delete.vertices, get.edge.attribute, get.edges,
+    get.vertex.attribute, is.bipartite, is.directed, list.edge.attributes, list.vertex.attributes,
+    set.edge.attribute, set.vertex.attribute
+
+
+‘ergm’ 4.12.0 (2026-02-17), part of the Statnet Project
+* ‘news(package="ergm")’ for changes since last version
+* ‘citation("ergm")’ for citation information
+* ‘https://statnet.org’ for help, support, and other information
+
+‘ergm’ 4 is a major update that introduces some backwards-incompatible changes. Please type
+‘news(package="ergm")’ for a list of major changes.
+
+
+‘networkDynamic’ 0.12.0 (2026-04-08), part of the Statnet Project
+* ‘news(package="networkDynamic")’ for changes since last version
+* ‘citation("networkDynamic")’ for citation information
+* ‘https://statnet.org’ for help, support, and other information
+
+Registered S3 method overwritten by 'tergm':
+  method                   from
+  simulate_formula.network ergm
+
+‘tergm’ 4.2.2 (2025-06-15), part of the Statnet Project
+* ‘news(package="tergm")’ for changes since last version
+* ‘citation("tergm")’ for citation information
+* ‘https://statnet.org’ for help, support, and other information
+
+
+载入程序包：‘tergm’
+
+The following object is masked from ‘package:ergm’:
+
+    snctrl
+
+
+‘ergm.count’ 4.1.3 (2025-09-10), part of the Statnet Project
+* ‘news(package="ergm.count")’ for changes since last version
+* ‘citation("ergm.count")’ for citation information
+* ‘https://statnet.org’ for help, support, and other information
+
+
+载入程序包：‘statnet.common’
+
+The following object is masked from ‘package:ergm’:
+
+    snctrl
+
+The following objects are masked from ‘package:base’:
+
+    attr, order, replace
+
+sna: Tools for Social Network Analysis
+Version 2.8 created on 2024-09-07.
+copyright (c) 2005, Carter T. Butts, University of California-Irvine
+ For citation information, type citation("sna").
+ Type help(package="sna") to get started.
+
+
+载入程序包：‘sna’
+
+The following objects are masked from ‘package:igraph’:
+
+    betweenness, bonpow, closeness, components, degree, dyad.census, evcent, hierarchy, is.connected,
+    neighborhood, triad.census
+
+
+‘statnet’ 2019.6 (2019-06-13), part of the Statnet Project
+* ‘news(package="statnet")’ for changes since last version
+* ‘citation("statnet")’ for citation information
+* ‘https://statnet.org’ for help, support, and other information
+
+
+There are updates for the following statnet packages on CRAN:
+               Installed ReposVer Built                                                          
+ergm           "4.12.0"  "4.12.0" "R 4.6.0; x86_64-w64-mingw32; 2026-05-04 02:49:07 UTC; windows"
+ergm.count     "4.1.3"   "4.1.3"  "R 4.6.0; x86_64-w64-mingw32; 2026-04-27 12:31:40 UTC; windows"
+ndtv           "0.13.4"  "0.13.4" "R 4.6.1; ; 2026-07-11 05:07:58 UTC; windows"                  
+network        "1.20.0"  "1.20.0" "R 4.6.0; x86_64-w64-mingw32; 2026-05-04 02:48:34 UTC; windows"
+networkDynamic "0.12.0"  "0.12.0" "R 4.6.0; x86_64-w64-mingw32; 2026-04-27 12:18:00 UTC; windows"
+sna            "2.8"     "2.8"    "R 4.6.0; x86_64-w64-mingw32; 2026-05-06 03:00:18 UTC; windows"
+statnet        "2019.6"  "2019.6" "R 4.6.0; ; 2026-04-27 13:11:36 UTC; windows"                  
+statnet.common "4.13.0"  "4.13.0" "R 4.6.0; x86_64-w64-mingw32; 2026-04-25 14:33:27 UTC; windows"
+tergm          "4.2.2"   "4.2.2"  "R 4.6.0; x86_64-w64-mingw32; 2026-05-04 03:43:57 UTC; windows"
+tsna           "0.3.6"   "0.3.6"  "R 4.6.0; ; 2026-04-27 12:31:40 UTC; windows"                  
+Restart R and use "statnet::update_statnet()" to get the updates.
+
+> # ---------- 1. 路径配置 ----------
+> script_dir <- "D:/cgsc_dissertation/_code chapter/ch06/6.1"
+
+> out_dir    <- file.path(script_dir, "ch06_352口径重算_ERGM互回归")
+
+> if(!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+> v5_file   <- "D:/cgsc_dissertation/_code chapter/ch06/DW_CGSC_多版本数据库_v5_745.xlsx"  # 权威数据源（746）
+
+> nodes_file <- "D:/cgsc_dissertation/_code chapter/ch06/nodes_total.csv"                    # 85 节点属性
+
+> cat("输出目录:", out_dir, "\n")
+输出目录: D:/cgsc_dissertation/_code chapter/ch06/6.1/ch06_352口径重算_ERGM互回归 
+
+> # ---------- 2. 读取数据（统一读 v5_745 / A0_原始数据_745） ----------
+> edges <- as.data.frame(readxl::read_excel(v5_file, sheet = "A0_原始数据_745"))
+
+> nodes <- read.csv(nodes_file, fileEncoding = "UTF-8-BOM",
++                   stringsAsFactors = FALSE, check.names = FALSE)
+
+> # 维度归属转数值
+> for(col in c("STR", "REL", "COG")){
++     edges[[col]] <- as.integer(edges[[col]])
++ }
+
+> if("Dim_Count" %in% names(edges)) edges$Dim_Count <- as.integer(edges$Dim_Count)
+
+> cat("原始总边表（稳746 口径）:", nrow(edges), "条；节点:", nrow(nodes), "个\n")
+原始总边表（稳746 口径）: 746 条；节点: 85 个
+
+> stopifnot(c("source", "target", "STR", "REL", "COG", "period") %in% names(edges))
+
+> # ---------- 3. 主分析：无向配对去重 → 352 ----------
+> edges$pair_key <- apply(edges[, c("source", "target")], 1,
++                         function(x) paste .... [TRUNCATED] 
+
+> # 同一节点对含多条原始边（多维度归属），聚合维度值：任一维度=1 则合并后仍=1
+> edges_352 <- edges %>%
++     group_by(pair_key) %>%
++     summarise(
++         source = dplyr::first(sou .... [TRUNCATED] 
+
+> cat("主分析无向配对去重后边数:", nrow(edges_352), "\n")
+主分析无向配对去重后边数: 352 
+
+> cat("  STR:", sum(edges_352$STR), "| REL:", sum(edges_352$REL),
++     "| COG:", sum(edges_352$COG), "\n")
+  STR: 243 | REL: 173 | COG: 191 
+
+> # ---------- 4. 节点属性 → type_code ----------
+> nodes$id <- as.character(nodes$id)
+
+> nodes$type_code <- ifelse(nodes$身份 == "皇帝", "EM",
++                    ifelse(nodes$身份 == "官员", "MA",
++                    ifelse(nodes$身份 == "僧人",  .... [TRUNCATED] 
+
+> node_attrs <- nodes
+
+> # nodes_total.csv 表头末尾含空列名，igraph 要求所有顶点属性必须命名，剔除空名列
+> node_attrs <- node_attrs[, nzchar(names(node_attrs)), drop = FALSE]
+
+> cat("身份分布:\n"); print(table(node_attrs$type_code))
+身份分布:
+
+EM MA MO 
+ 9 30 46 
+
+> # 稳746：A0 全量有向原始边（数据总表口径之一，互回归使用）
+> edges_746 <- edges  # 746 条有向原始，全量保留
+
+> # ---------- 5. 数据来源总表（tbl-data-overview 对应口径） ----------
+> overview <- data.frame(
++     指标 = c("原始总边数(稳746)", "无向配对去重边数(主352)",
++              "有向 ..." ... [TRUNCATED] 
+
+> print(overview)
+                             指标 数值
+1               原始总边数(稳746)  746
+2         无向配对去重边数(主352)  352
+3 有向去重边数(ERGM稳746网络实际)  550
+4                          节点数   85
+
+> write.csv(overview, file.path(out_dir, "数据总表_352主746稳.csv"),
++           row.names = FALSE, fileEncoding = "UTF-8")
+
+> # ---------- 可视化公共函数 ----------
+> viz_family <- "Microsoft YaHei"
+
+> if(.Platform$OS.type == "windows"){
++     tryCatch({ windowsFonts(viz_family = windowsFont(viz_family)) }, error = function(e) NULL)
++ }
+
+> save_viz <- function(file, expr){
++     png(file, width = 1600, height = 1200, res = 150,
++         type = "cairo", family = viz_family)
++     on.ex .... [TRUNCATED] 
+
+> type_pal <- c("EM" = "#C00000", "MA" = "#1F4E79", "MO" = "#2E7D32", "OT" = "#7F7F7F")
+
+> node_cols <- function(ids){
++     tc <- ifelse(grepl("^EM", ids), "EM",
++            ifelse(grepl("^MA", ids), "MA",
++            ifelse(grepl("^MO" .... [TRUNCATED] 
+
+> # ============================================================
+> # 6. ERGM 总体网络 —— 主分析（352 无向）
+> # ================================================= .... [TRUNCATED] 
+
+===== ERGM 总体网络（主分析：352 无向去重） =====
+总体网络(主): 85 节点, 352 边, 三角形 708
+【模型A1】edges
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+  A1 edges 系数: -2.212884 
+【模型A2】edges + nodematch(type_code)
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+  A2 nodematch 系数: 0.0580698 
+【模型A3】edges + nodematch + gwesp
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Starting Monte Carlo maximum likelihood estimation (MCMLE):
+Iteration 1 of at most 60:
+1 Optimizing with step length 0.2002.                      
+The log-likelihood improved by 9.9135.
+Estimating equations are not within tolerance region.
+Iteration 2 of at most 60:
+1 Optimizing with step length 0.2128.                      
+The log-likelihood improved by 6.4854.
+Estimating equations are not within tolerance region.
+Iteration 3 of at most 60:
+1 Optimizing with step length 0.0668.                      
+The log-likelihood improved by 14.5560.
+Estimating equations are not within tolerance region.
+Estimating equations did not move closer to tolerance region more than 1 time(s) in 4 steps; increasing sample size.
+Iteration 4 of at most 60:
+1 Optimizing with step length 0.0748.                      
+The log-likelihood improved by 6.6749.
+Estimating equations are not within tolerance region.
+Iteration 5 of at most 60:
+1 Optimizing with step length 0.0786.                      
+The log-likelihood improved by 4.7118.
+Estimating equations are not within tolerance region.
+Iteration 6 of at most 60:
+1 Optimizing with step length 0.0671.
+The log-likelihood improved by 4.5064.
+Estimating equations are not within tolerance region.
+Iteration 7 of at most 60:
+1 Optimizing with step length 0.0859.
+The log-likelihood improved by 6.7849.
+Estimating equations are not within tolerance region.
+Iteration 8 of at most 60:
+1 Optimizing with step length 0.0969.
+The log-likelihood improved by 7.0361.
+Estimating equations are not within tolerance region.
+Iteration 9 of at most 60:
+1 Optimizing with step length 0.1093.
+The log-likelihood improved by 5.3696.
+Estimating equations are not within tolerance region.
+Iteration 10 of at most 60:
+1 Optimizing with step length 0.1363.
+The log-likelihood improved by 4.3236.
+Estimating equations are not within tolerance region.
+Iteration 11 of at most 60:
+1 Optimizing with step length 0.0075.
+The log-likelihood improved by 76.8962.
+Estimating equations are not within tolerance region.
+Iteration 12 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   edges = nodematch.type_code
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length 0.0034.
+The log-likelihood improved by 16.0452.
+Estimating equations are not within tolerance region.
+Iteration 13 of at most 60:
+Post-burnin sample is constant; returning.                 
+  A3 退化，回退 A2
+
+总体网络模型比较（主352）:
+            模型      AIC      BIC  对数似然
+1      A1: edges 2301.042 2307.222 -1149.521
+2 A2: +nodematch 2302.780 2315.141 -1149.390
+3     A3: +gwesp 2302.780 2315.141 -1149.390
+最优模型: A1: edges (AIC=2301.04)
+最优模型系数(主352):
+         项  Estimate Std..Error MCMC..   z.value Pr...z..
+edges edges -2.212884 0.05613966      0 -39.41749        0
+  已保存: fig_总体网络拓扑_352.png
+  已保存: fig_ERGM_AIC对比_352.png
+  已保存: fig_ERGM_最优系数_352.png
+  gof 模拟中（主352 最优模型）...
+  已保存: fig_ERGM_gof_352.png
+
+===== ERGM 总体网络（稳健分析：746 有向原始全量） =====
+稳健网络(746有向): 85 节点, 有向边 550（唯一有向对）
+【模型B1】edges (directed)
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+  B1 edges 系数: -2.48339 
+【模型B2】edges + nodematch(type_code) (directed)
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+  B2 nodematch 系数: -0.3240876 
+【模型B3】edges + nodematch + gwesp (directed)
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Starting Monte Carlo maximum likelihood estimation (MCMLE):
+Iteration 1 of at most 60:
+1 Optimizing with step length 0.0298.                      
+The log-likelihood improved by 8.5785.
+Estimating equations are not within tolerance region.
+Iteration 2 of at most 60:
+1 Optimizing with step length 0.0524.                      
+The log-likelihood improved by 6.0001.
+Estimating equations are not within tolerance region.
+Iteration 3 of at most 60:
+1 Optimizing with step length 0.0417.                      
+The log-likelihood improved by 4.1441.
+Estimating equations are not within tolerance region.
+Iteration 4 of at most 60:
+1 Optimizing with step length 0.0432.                      
+The log-likelihood improved by 4.4078.
+Estimating equations are not within tolerance region.
+Iteration 5 of at most 60:
+1 Optimizing with step length 0.0497.                      
+The log-likelihood improved by 5.3906.
+Estimating equations are not within tolerance region.
+Iteration 6 of at most 60:
+1 Optimizing with step length 0.0544.
+The log-likelihood improved by 4.5209.
+Estimating equations are not within tolerance region.
+Iteration 7 of at most 60:
+1 Optimizing with step length 0.0580.
+The log-likelihood improved by 3.0054.
+Estimating equations are not within tolerance region.
+Iteration 8 of at most 60:
+Model statistics ‘gwesp.OTP.fixed.0.5’ are not varying. This may indicate that the observed data occupies an extreme point in the sample space or that the estimation has reached a dead-end configuration.
+1 Optimizing with step length 0.0019.
+The log-likelihood improved by 2.9054.
+Estimating equations are not within tolerance region.
+Iteration 9 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length 0.0078.
+The log-likelihood improved by 111221979876.7227.
+Estimating equations are not within tolerance region.
+Estimating equations did not move closer to tolerance region more than 1 time(s) in 4 steps; increasing sample size.
+Iteration 10 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length 0.0083.
+The log-likelihood improved by 175725477383.5273.
+Estimating equations are not within tolerance region.
+Iteration 11 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length 0.0106.
+The log-likelihood improved by 364068020312.8789.
+Estimating equations are not within tolerance region.
+Estimating equations did not move closer to tolerance region more than 1 time(s) in 4 steps; increasing sample size.
+Iteration 12 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length 0.0126.
+The log-likelihood improved by < 0.0001.
+Estimating equations are not within tolerance region.
+Iteration 13 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length 0.0125.
+The log-likelihood improved by < 0.0001.
+Estimating equations are not within tolerance region.
+Estimating equations did not move closer to tolerance region more than 1 time(s) in 4 steps; increasing sample size.
+Iteration 14 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length < 0.0001.
+The log-likelihood improved by < 0.0001.
+Estimating equations are not within tolerance region.
+Iteration 15 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length 0.0161.
+The log-likelihood improved by < 0.0001.
+Estimating equations are not within tolerance region.
+Estimating equations did not move closer to tolerance region more than 1 time(s) in 4 steps; increasing sample size.
+Iteration 16 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length 0.0143.
+The log-likelihood improved by < 0.0001.
+Estimating equations are not within tolerance region.
+Iteration 17 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length < 0.0001.
+The log-likelihood improved by < 0.0001.
+Estimating equations are not within tolerance region.
+Estimating equations did not move closer to tolerance region more than 1 time(s) in 4 steps; increasing sample size.
+Iteration 18 of at most 60:
+警告: The following linear dependence has been detected among the model statistics:
+   16568/10049 * edges = gwesp.OTP.fixed.0.5
+This may indicate that the model is nonidentifiable.
+1 Optimizing with step length < 0.0001.
+The log-likelihood improved by < 0.0001.
+Estimating equations are not within tolerance region.
+  B3 退化，回退 B2
+
+稳健网络模型比较（稳746有向）:
+            模型      AIC      BIC  对数似然
+1      B1: edges 3878.406 3885.279 -1938.203
+2 B2: +nodematch 3867.894 3881.641 -1931.947
+3     B3: +gwesp 3867.894 3881.641 -1931.947
+稳健最优模型: B2: +nodematch (AIC=3867.89)
+稳健最优模型系数(稳746):
+                                     项   Estimate Std..Error MCMC..    z.value     Pr...z..
+edges                             edges -2.3573597 0.05537420      0 -42.571449 0.0000000000
+nodematch.type_code nodematch.type_code -0.3240876 0.09274897      0  -3.494245 0.0004754054
+  已保存: fig_总体网络拓扑_746.png
+  已保存: fig_ERGM_AIC对比_746.png
+  已保存: fig_ERGM_最优系数_746.png
+  gof 模拟中（稳746 最优模型）...
+  已保存: fig_ERGM_gof_746.png                                
+
+> # ============================================================
+> # 7. 三维度互回归 —— 主分析（边层面，n=352 无向）
+> # ============================================== .... [TRUNCATED] 
+
+===== 三维度互回归（主分析，n=352） =====
+
+> df_reg <- edges_352
+
+> cat("主互回归样本量 n =", nrow(df_reg), "\n")
+主互回归样本量 n = 352 
+
+> J1 <- lm(STR ~ REL + COG, data = df_reg)
+> J2 <- lm(REL ~ STR + COG, data = df_reg)
+
+> J3 <- lm(COG ~ STR + REL, data = df_reg)
+
+> sJ1 <- summary(J1)$coefficients
+
+> sJ2 <- summary(J2)$coefficients
+
+> sJ3 <- summary(J3)$coefficients
+
+> mutual_res <- data.frame(
++     模型 = c("模型J1: 结构~关系+认知", "模型J2: 关系~结构+认知", "模型J3: 认知~结构+关系"),
++     截距 = c(sJ1["(Intercept)", "Estimate"], sJ2["(Int ..." ... [TRUNCATED] 
+
+> cat("\n三维度互回归结果（主352）:\n"); print(mutual_res)
+
+三维度互回归结果（主352）:
+                    模型      截距       截距_p      系数1 系数1_变量      系数1_p      系数2 系数2_变量      系数2_p
+1 模型J1: 结构~关系+认知 0.9594521 2.077961e-96 -0.1863243       关系 7.826122e-04 -0.3271886       认知 7.297819e-09
+2 模型J2: 关系~结构+认知 0.3083505 6.793318e-08 -0.1709629       结构 7.826122e-04  0.5549979       认知 1.820374e-27
+3 模型J3: 认知~结构+关系 0.4815618 1.305934e-19 -0.2797441       结构 7.297819e-09  0.5171564       关系 1.820374e-27
+        R方 样本量
+1 0.2542010    352
+2 0.4146877    352
+3 0.4507652    352
+
+> write.csv(mutual_res, file.path(out_dir, "三维度互回归_352.csv"),
++           row.names = FALSE, fileEncoding = "UTF-8")
+
+> save_viz(file.path(out_dir, "fig_互回归系数_352.png"), {
++     par(mar = c(8, 5, 3, 2))
++     labels <- c("J1\n结构~关系+认知", "J2\n关系~结构+认知", "J3\n认知~结构+关系") .... [TRUNCATED] 
+
+> cat("  已保存: fig_互回归系数_352.png\n")
+  已保存: fig_互回归系数_352.png
+
+> # ============================================================
+> # 8. 三维度互回归 —— 稳健分析（有向原始全量，n=746）
+> # ============================================= .... [TRUNCATED] 
+
+===== 三维度互回归（稳健分析，n=746 有向原始） =====
+
+> df_746 <- edges_746  # 746 条有向原始边逐条
+
+> cat("稳健互回归样本量 n =", nrow(df_746), "\n")
+稳健互回归样本量 n = 746 
+
+> J1d <- lm(STR ~ REL + COG, data = df_746)
+
+> J2d <- lm(REL ~ STR + COG, data = df_746)
+
+> J3d <- lm(COG ~ STR + REL, data = df_746)
+
+> sJ1d <- summary(J1d)$coefficients
+
+> sJ2d <- summary(J2d)$coefficients
+
+> sJ3d <- summary(J3d)$coefficients
+
+> mutual_res_746 <- data.frame(
++     模型 = c("模型J1: 结构~关系+认知", "模型J2: 关系~结构+认知", "模型J3: 认知~结构+关系"),
++     截距 = c(sJ1d["(Intercept)", "Estimate"], sJ2d .... [TRUNCATED] 
+
+> cat("\n三维度互回归结果（稳746）:\n"); print(mutual_res_746)
+
+三维度互回归结果（稳746）:
+                    模型      截距        截距_p      系数1 系数1_变量      系数1_p      系数2 系数2_变量
+1 模型J1: 结构~关系+认知 0.9856117 1.274439e-251 -0.3621125       关系 1.221242e-20 -0.3767583       认知
+2 模型J2: 关系~结构+认知 0.3838317  1.580842e-26 -0.3045657       结构 1.221242e-20  0.5449087       认知
+3 模型J3: 认知~结构+关系 0.4584362  7.030812e-39 -0.3132608       结构 4.606010e-22  0.5386784       关系
+       系数2_p       R方 样本量
+1 4.606010e-22 0.4981599    746
+2 4.669614e-58 0.5980224    746
+3 4.669614e-58 0.6015179    746
+
+> write.csv(mutual_res_746, file.path(out_dir, "三维度互回归_746.csv"),
++           row.names = FALSE, fileEncoding = "UTF-8")
+
+> save_viz(file.path(out_dir, "fig_互回归系数_746.png"), {
++     par(mar = c(8, 5, 3, 2))
++     labels <- c("J1\n结构~关系+认知", "J2\n关系~结构+认知", "J3\n认知~结构+关系") .... [TRUNCATED] 
+
+> cat("  已保存: fig_互回归系数_746.png\n")
+  已保存: fig_互回归系数_746.png
+
+> cat("\n=============================================\n")
+
+=============================================
+
+> cat("✓ 双口径重算完成。输出目录:", out_dir, "\n")
+✓ 双口径重算完成。输出目录: D:/cgsc_dissertation/_code chapter/ch06/6.1/ch06_352口径重算_ERGM互回归 
+
+> cat("  主分析(352) : 数据总表_352主746稳.csv / ERGM_*_352.csv / 三维度互回归_352.csv\n")
+  主分析(352) : 数据总表_352主746稳.csv / ERGM_*_352.csv / 三维度互回归_352.csv
+
+> cat("  稳健分析(746): ERGM_*_746.csv / 三维度互回归_746.csv\n")
+  稳健分析(746): ERGM_*_746.csv / 三维度互回归_746.csv
+
+> cat("  图表: fig_*_352.png（主）/ fig_*_746.png（稳）\n")
+  图表: fig_*_352.png（主）/ fig_*_746.png（稳）
+
+> cat("=============================================\n")
+=============================================
+警告信息:
+1: 程序包‘dplyr’是用R版本4.6.1 来建造的 
+2: 程序包‘readxl’是用R版本4.6.1 来建造的 
+3: In .available.both(repos, method, ...) :
+  Some listed binary packages have no source
+4: In ergm_MCMC_sample(s, control, theta = mcmc.init, verbose = max(verbose -  :
+  Unable to reach target ESS in iterations alotted.

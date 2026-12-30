@@ -1,0 +1,97 @@
+Warning message:
+package 'readxl' was built under R version 4.6.1 
+New names:
+• `` -> `...15`
+节点  85 ；边  746 ；身份： 官员=30 / 皇帝=9 / 僧人=46 
+澄观标识： MO00 （ 澄观 ） 
+P1 ：边  45 ，密度  0.0063 
+P2 ：边  219 ，密度  0.0307 
+P3 ：边  253 ，密度  0.0354 
+P4 ：边  229 ，密度  0.0321 
+写出： tbl-s8-2-transition .csv   3  行 x  10  列 
+三期合并：前一期有边  517 ；延续  191 （ 0.369 ） 
+消解侧样本  517  dyad-期，延续  191 （ 0.369 ） 
+    消解侧 bootstrap  50  /  500 
+    消解侧 bootstrap  100  /  500 
+    消解侧 bootstrap  150  /  500 
+    消解侧 bootstrap  200  /  500 
+    消解侧 bootstrap  250  /  500 
+    消解侧 bootstrap  300  /  500 
+    消解侧 bootstrap  350  /  500 
+    消解侧 bootstrap  400  /  500 
+    消解侧 bootstrap  450  /  500 
+    消解侧 bootstrap  500  /  500 
+写出： tbl-s8-2-diss .csv   5  行 x  10  列 
+消解侧 Diss_edges =  -0.535 ，基准持续率  0.3694 ；CI [ -0.717 ,  -0.367 ] 
+形成侧 AIC 取自 8.1 输出： D:/cgsc_dissertation/_code chapter/ch08/8.1/_output/tbl-s8-1-tergm-compare.csv 
+写出： tbl-s8-2-diss-aic .csv   5  行 x  5  列 
+写出： tbl-s8-2-core-periphery .csv   8  行 x  5  列 
+三期合计：澄观相关边持续率  0.614 ；其余边  0.234 
+====== 联合模型（全）：edges + mutual + gwesp + nodecov(isCG) + nodecov(isOff) + memory ====== 
+Warning message:
+In btergm(nets ~ edges + mutual + gwesp(0.5, fixed = TRUE) + nodecov("isCG") +  :
+  NAs generated during bootstrap. This may be an indication of collinearity between predictors and/or dependent networks at one or more time steps.
+====== 联合模型（简）：edges + memory ====== 
+Warning message:
+In btergm(nets ~ edges + edgecov(memory), R = R_BOOT, verbose = FALSE) :
+  NAs generated during bootstrap. This may be an indication of collinearity between predictors and/or dependent networks at one or more time steps.
+写出： tbl-s8-2-memory .csv   3  行 x  10  列 
+写出： tbl-s8-2-joint-full .csv   6  行 x  7  列 
+写出： tbl-s8-2-bootstrap-memory .csv   500  行 x  2  列 
+写出： tbl-s8-2-bootstrap-summary .csv   7  行 x  2  列 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+图已写出：fig-s8-2-logistic.png、fig-s8-2-bootstrap-memory.png、 fig-s8-2-persistence.png、fig-s8-2-core-periphery.png 
+
+=== 转移分解 === 
+  转移 前一期边数 当期边数 延续边数 消解边数 新成边数 持续率 消解率
+ P1→P2         45      219       29       16      190 0.6444 0.3556
+ P2→P3        219      253       70      149      183 0.3196 0.6804
+ P3→P4        253      229       92      161      137 0.3636 0.6364
+ 新成边占当期比 净变动
+         0.8676    174
+         0.7233     34
+         0.5983    -24
+
+=== 消解侧（五模型一致） === 
+    模型 Diss_edges bootstrap_SE CI_2.5 CI_97.5 显著 AIC_MPLE 基准持续率 N_dyad
+ M1 基准     -0.535         0.09 -0.717  -0.367    *    683.1     0.3694    517
+ M2 澄观     -0.535         0.09 -0.717  -0.367    *    683.1     0.3694    517
+ M3 官员     -0.535         0.09 -0.717  -0.367    *    683.1     0.3694    517
+ M4 僧人     -0.535         0.09 -0.717  -0.367    *    683.1     0.3694    517
+ M5 完整     -0.535         0.09 -0.717  -0.367    *    683.1     0.3694    517
+ 有效bootstrap
+           500
+           500
+           500
+           500
+           500
+
+=== 记忆效应 === 
+           模型             项   系数 bootstrap均值 bootstrap_SE CI_2.5 CI_97.5
+ 联合模型（全） edgecov_memory  2.329         2.417        0.404  1.564   3.184
+ 联合模型（简） edgecov_memory  3.368         3.459        0.396  2.972   4.682
+ 消解侧仅 edges     Diss_edges -0.535        -0.536        0.090 -0.717  -0.367
+ 有效bootstrap 比值比_OR 持续概率
+           496     10.26   0.9112
+           499     29.02   0.9667
+           500      0.59   0.3694
+
+=== 核心／边缘 === 
+     转移         组 前一期边数 延续边数 持续率
+    P1→P2 澄观相关边         24       16 0.6667
+    P1→P2     其余边         21       13 0.6190
+    P2→P3 澄观相关边         80       44 0.5500
+    P2→P3     其余边        139       26 0.1871
+    P3→P4 澄观相关边         80       53 0.6625
+    P3→P4     其余边        173       39 0.2254
+ 三期合计 澄观相关边        184      113 0.6141
+ 三期合计     其余边        333       78 0.2342
+
+完成。CSV 在： D:/cgsc_dissertation/_code chapter/ch08/8.2/_output 

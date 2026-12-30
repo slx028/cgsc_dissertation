@@ -1,0 +1,5 @@
+"时期","状态","系数_MPLE","标准误_MPLE","p值_MPLE","失败原因"
+"P1（738—768）","MPLE（S4 不可识别）",2.168,0.2088,0,"MCMLE 报“Unconstrained MCMC sampling did not mix at all”，转 MPLE"
+"P2（769—799）","MPLE（S4 不可识别）",1.3214,0.0928,0,"MCMLE 之初始矩阵非正定（negative elements on the diagonal），转 MPLE"
+"P3（800—810）","MPLE（S4 不可识别）",1.0689,0.0773,0,"MCMLE 报“Unconstrained MCMC sampling did not mix at all”，转 MPLE"
+"P4（811—839）","MPLE（S4 不可识别）",1.3861,0.0849,0,"gwesp 与 edges 线性依赖（linear dependence），MLE 不可识别，转 MPLE"

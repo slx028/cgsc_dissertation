@@ -1,0 +1,504 @@
+
+== P1(738-768) 节点 23 == 
+  gof 失败：In term '.gof.deg' in package 'ergm': Term may not be used with networks with directed==TRUE. 
+  P1 拟合完成；ESS=3800 自相关=NA 
+
+== P2(769-799) 节点 65 == 
+  gof 失败：In term '.gof.deg' in package 'ergm': Term may not be used with networks with directed==TRUE. 
+  P2 拟合完成；ESS=1890.8 自相关=NA 
+
+== P3(800-810) 节点 57 == 
+  gof 失败：In term '.gof.deg' in package 'ergm': Term may not be used with networks with directed==TRUE. 
+  P3 拟合完成；ESS=211.4 自相关=NA 
+
+== P4(811-839) 节点 44 == 
+  gof 失败：In term '.gof.deg' in package 'ergm': Term may not be used with networks with directed==TRUE. 
+  P4 拟合完成；ESS=567.9 自相关=NA 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+
+== P1(738-768) 节点 23 == 
+
+== P1(738-768) 节点 23 == 
+  gof：dist1=59.000  dist2=155.000  dist3=56.000  dist4=17.000  dist5=0.000  dist6=0.000  dist7=0.000  dist8=0.000  dist9=0.000  dist10=0.000  dist11=0.000  dist12=0.000  dist13=0.000  dist14=0.000  dist15=0.000  dist16=0.000  dist17=0.000  dist18=0.000  dist19=0.000  dist20=0.000  dist21=0.000  dist22=0.000  dist23=219.000  dist24=45.000  dist25=150.000  dist26=30.000  dist27=0.000  dist28=0.000  dist29=0.000  dist30=0.000  dist31=0.000  dist32=0.000  dist33=0.000  dist34=0.000  dist35=0.000  dist36=0.000  dist37=0.000  dist38=0.000  dist39=0.000  dist40=0.000  dist41=0.000  dist42=0.000  dist43=0.000  dist44=0.000  dist45=0.000  dist46=22.000  dist47=59.810  dist48=234.280  dist49=99.580  dist50=21.020  dist51=3.010  dist52=0.390  dist53=0.010  dist54=0.000  dist55=0.000  dist56=0.000  dist57=0.000  dist58=0.000  dist59=0.000  dist60=0.000  dist61=0.000  dist62=0.000  dist63=0.000  dist64=0.000  dist65=0.000  dist66=0.000  dist67=0.000  dist68=0.000  dist69=87.900  dist70=80.000  dist71=347.000  dist72=174.000  dist73=51.000  dist74=33.000  dist75=7.000  dist76=1.000  dist77=0.000  dist78=0.000  dist79=0.000  dist80=0.000  dist81=0.000  dist82=0.000  dist83=0.000  dist84=0.000  dist85=0.000  dist86=0.000  dist87=0.000  dist88=0.000  dist89=0.000  dist90=0.000  dist91=0.000  dist92=190.000  dist93=0.960  dist94=0.040  dist95=0.080  dist96=0.880  dist97=0.840  dist98=1.000  dist99=1.000  dist100=1.000  dist101=1.000  dist102=1.000  dist103=1.000  dist104=1.000  dist105=1.000  dist106=1.000  dist107=1.000  dist108=1.000  dist109=1.000  dist110=1.000  dist111=1.000  dist112=1.000  dist113=1.000  dist114=1.000  dist115=0.000  espart1=19.000  espart2=11.000  espart3=4.000  espart4=22.000  espart5=2.000  espart6=0.000  espart7=1.000  espart8=0.000  espart9=0.000  espart10=0.000  espart11=0.000  espart12=0.000  espart13=0.000  espart14=0.000  espart15=0.000  espart16=0.000  espart17=0.000  espart18=0.000  espart19=0.000  espart20=0.000  espart21=0.000  espart22=0.000  espart23=11.000  espart24=13.000  espart25=1.000  espart26=0.000  espart27=0.000  espart28=0.000  espart29=0.000  espart30=0.000  espart31=0.000  espart32=0.000  espart33=0.000  espart34=0.000  espart35=0.000  espart36=0.000  espart37=0.000  espart38=0.000  espart39=0.000  espart40=0.000  espart41=0.000  espart42=0.000  espart43=0.000  espart44=0.000  espart45=25.160  espart46=25.950  espart47=6.600  espart48=1.690  espart49=0.320  espart50=0.060  espart51=0.030  espart52=0.000  espart53=0.000  espart54=0.000  espart55=0.000  espart56=0.000  espart57=0.000  espart58=0.000  espart59=0.000  espart60=0.000  espart61=0.000  espart62=0.000  espart63=0.000  espart64=0.000  espart65=0.000  espart66=0.000  espart67=35.000  espart68=43.000  espart69=16.000  espart70=7.000  espart71=4.000  espart72=1.000  espart73=1.000  espart74=0.000  espart75=0.000  espart76=0.000  espart77=0.000  espart78=0.000  espart79=0.000  espart80=0.000  espart81=0.000  espart82=0.000  espart83=0.000  espart84=0.000  espart85=0.000  espart86=0.000  espart87=0.000  espart88=0.000  espart89=0.200  espart90=0.000  espart91=0.640  espart92=0.000  espart93=0.060  espart94=1.000  espart95=0.060  espart96=1.000  espart97=1.000  espart98=1.000  espart99=1.000  espart100=1.000  espart101=1.000  espart102=1.000  espart103=1.000  espart104=1.000  espart105=1.000  espart106=1.000  espart107=1.000  espart108=1.000  espart109=1.000  espart110=1.000  model1=59.000  model2=14.000  model3=1651.000  model4=35014.694  model5=45.000  model6=8.000  model7=1271.000  model8=21592.118  model9=59.810  model10=14.320  model11=1671.020  model12=35562.228  model13=80.000  model14=21.000  model15=2090.000  model16=57178.471  model17=0.960  model18=1.000  model19=0.840  model20=0.920  ideg1=9.000  ideg2=3.000  ideg3=3.000  ideg4=1.000  ideg5=5.000  ideg6=1.000  ideg7=0.000  ideg8=0.000  ideg9=0.000  ideg10=0.000  ideg11=0.000  ideg12=0.000  ideg13=0.000  ideg14=0.000  ideg15=0.000  ideg16=0.000  ideg17=0.000  ideg18=0.000  ideg19=0.000  ideg20=0.000  ideg21=0.000  ideg22=0.000  ideg23=1.000  ideg24=0.000  ideg25=1.000  ideg26=2.000  ideg27=0.000  ideg28=0.000  ideg29=0.000  ideg30=0.000  ideg31=0.000  ideg32=0.000  ideg33=0.000  ideg34=0.000  ideg35=0.000  ideg36=0.000  ideg37=0.000  ideg38=0.000  ideg39=0.000  ideg40=0.000  ideg41=0.000  ideg42=0.000  ideg43=0.000  ideg44=0.000  ideg45=0.000  ideg46=0.000  ideg47=1.960  ideg48=5.940  ideg49=7.080  ideg50=4.420  ideg51=1.930  ideg52=0.520  ideg53=0.080  ideg54=0.060  ideg55=0.010  ideg56=0.000  ideg57=0.020  ideg58=0.040  ideg59=0.060  ideg60=0.120  ideg61=0.140  ideg62=0.180  ideg63=0.120  ideg64=0.200  ideg65=0.060  ideg66=0.040  ideg67=0.010  ideg68=0.010  ideg69=0.000  ideg70=7.000  ideg71=10.000  ideg72=15.000  ideg73=9.000  ideg74=5.000  ideg75=4.000  ideg76=1.000  ideg77=2.000  ideg78=1.000  ideg79=0.000  ideg80=1.000  ideg81=1.000  ideg82=1.000  ideg83=1.000  ideg84=1.000  ideg85=1.000  ideg86=1.000  ideg87=1.000  ideg88=1.000  ideg89=1.000  ideg90=1.000  ideg91=1.000  ideg92=0.000  ideg93=0.000  ideg94=0.220  ideg95=0.120  ideg96=0.120  ideg97=0.020  ideg98=0.780  ideg99=1.000  ideg100=1.000  ideg101=1.000  ideg102=1.000  ideg103=1.000  ideg104=1.000  ideg105=1.000  ideg106=1.000  ideg107=1.000  ideg108=1.000  ideg109=1.000  ideg110=1.000  ideg111=1.000  ideg112=1.000  ideg113=1.000  ideg114=1.000  ideg115=0.000  model1=59.000  model2=14.000  model3=1651.000  model4=35014.694  model5=45.000  model6=8.000  model7=1271.000  model8=21592.118  model9=59.810  model10=14.320  model11=1671.020  model12=35562.228  model13=80.000  model14=21.000  model15=2090.000  model16=57178.471  model17=0.960  model18=1.000  model19=0.840  model20=0.920  odeg1=0.000  odeg2=13.000  odeg3=1.000  odeg4=1.000  odeg5=4.000  odeg6=2.000  odeg7=0.000  odeg8=1.000  odeg9=1.000  odeg10=0.000  odeg11=0.000  odeg12=0.000  odeg13=0.000  odeg14=0.000  odeg15=0.000  odeg16=0.000  odeg17=0.000  odeg18=0.000  odeg19=0.000  odeg20=0.000  odeg21=0.000  odeg22=0.000  odeg23=0.000  odeg24=0.000  odeg25=0.000  odeg26=2.000  odeg27=1.000  odeg28=0.000  odeg29=0.000  odeg30=0.000  odeg31=0.000  odeg32=0.000  odeg33=0.000  odeg34=0.000  odeg35=0.000  odeg36=0.000  odeg37=0.000  odeg38=0.000  odeg39=0.000  odeg40=0.000  odeg41=0.000  odeg42=0.000  odeg43=0.000  odeg44=0.000  odeg45=0.000  odeg46=0.000  odeg47=1.810  odeg48=6.490  odeg49=6.740  odeg50=4.450  odeg51=1.800  odeg52=0.500  odeg53=0.160  odeg54=0.040  odeg55=0.010  odeg56=0.000  odeg57=0.000  odeg58=0.010  odeg59=0.030  odeg60=0.110  odeg61=0.160  odeg62=0.210  odeg63=0.250  odeg64=0.070  odeg65=0.060  odeg66=0.090  odeg67=0.010  odeg68=0.000  odeg69=0.000  odeg70=5.000  odeg71=11.000  odeg72=13.000  odeg73=10.000  odeg74=6.000  odeg75=3.000  odeg76=2.000  odeg77=1.000  odeg78=1.000  odeg79=0.000  odeg80=0.000  odeg81=1.000  odeg82=1.000  odeg83=1.000  odeg84=1.000  odeg85=1.000  odeg86=1.000  odeg87=1.000  odeg88=1.000  odeg89=1.000  odeg90=1.000  odeg91=0.000  odeg92=0.000  odeg93=0.180  odeg94=0.000  odeg95=0.000  odeg96=0.080  odeg97=0.260  odeg98=0.200  odeg99=1.000  odeg100=0.080  odeg101=0.020  odeg102=1.000  odeg103=1.000  odeg104=1.000  odeg105=1.000  odeg106=1.000  odeg107=1.000  odeg108=1.000  odeg109=1.000  odeg110=1.000  odeg111=1.000  odeg112=1.000  odeg113=1.000  odeg114=1.000  odeg115=1.000 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：dist1=395.000  dist2=3110.000  dist3=338.000  dist4=61.000  dist5=0.000  dist6=0.000  dist7=0.000  dist8=0.000  dist9=0.000  dist10=0.000  dist11=0.000  dist12=0.000  dist13=0.000  dist14=0.000  dist15=0.000  dist16=0.000  dist17=0.000  dist18=0.000  dist19=0.000  dist20=0.000  dist21=0.000  dist22=0.000  dist23=0.000  dist24=0.000  dist25=0.000  dist26=0.000  dist27=0.000  dist28=0.000  dist29=0.000  dist30=0.000  dist31=0.000  dist32=0.000  dist33=0.000  dist34=0.000  dist35=0.000  dist36=0.000  dist37=0.000  dist38=0.000  dist39=0.000  dist40=0.000  dist41=0.000  dist42=0.000  dist43=0.000  dist44=0.000  dist45=0.000  dist46=0.000  dist47=0.000  dist48=0.000  dist49=0.000  dist50=0.000  dist51=0.000  dist52=0.000  dist53=0.000  dist54=0.000  dist55=0.000  dist56=0.000  dist57=0.000  dist58=0.000  dist59=0.000  dist60=0.000  dist61=0.000  dist62=0.000  dist63=0.000  dist64=0.000  dist65=256.000  dist66=354.000  dist67=2107.000  dist68=486.000  dist69=6.000  dist70=0.000  dist71=0.000  dist72=0.000  dist73=0.000  dist74=0.000  dist75=0.000  dist76=0.000  dist77=0.000  dist78=0.000  dist79=0.000  dist80=0.000  dist81=0.000  dist82=0.000  dist83=0.000  dist84=0.000  dist85=0.000  dist86=0.000  dist87=0.000  dist88=0.000  dist89=0.000  dist90=0.000  dist91=0.000  dist92=0.000  dist93=0.000  dist94=0.000  dist95=0.000  dist96=0.000  dist97=0.000  dist98=0.000  dist99=0.000  dist100=0.000  dist101=0.000  dist102=0.000  dist103=0.000  dist104=0.000  dist105=0.000  dist106=0.000  dist107=0.000  dist108=0.000  dist109=0.000  dist110=0.000  dist111=0.000  dist112=0.000  dist113=0.000  dist114=0.000  dist115=0.000  dist116=0.000  dist117=0.000  dist118=0.000  dist119=0.000  dist120=0.000  dist121=0.000  dist122=0.000  dist123=0.000  dist124=0.000  dist125=0.000  dist126=0.000  dist127=0.000  dist128=0.000  dist129=0.000  dist130=0.000  dist131=397.790  dist132=2663.330  dist133=804.350  dist134=66.510  dist135=3.500  dist136=0.180  dist137=0.000  dist138=0.000  dist139=0.000  dist140=0.000  dist141=0.000  dist142=0.000  dist143=0.000  dist144=0.000  dist145=0.000  dist146=0.000  dist147=0.000  dist148=0.000  dist149=0.000  dist150=0.000  dist151=0.000  dist152=0.000  dist153=0.000  dist154=0.000  dist155=0.000  dist156=0.000  dist157=0.000  dist158=0.000  dist159=0.000  dist160=0.000  dist161=0.000  dist162=0.000  dist163=0.000  dist164=0.000  dist165=0.000  dist166=0.000  dist167=0.000  dist168=0.000  dist169=0.000  dist170=0.000  dist171=0.000  dist172=0.000  dist173=0.000  dist174=0.000  dist175=0.000  dist176=0.000  dist177=0.000  dist178=0.000  dist179=0.000  dist180=0.000  dist181=0.000  dist182=0.000  dist183=0.000  dist184=0.000  dist185=0.000  dist186=0.000  dist187=0.000  dist188=0.000  dist189=0.000  dist190=0.000  dist191=0.000  dist192=0.000  dist193=0.000  dist194=0.000  dist195=224.340  dist196=461.000  dist197=3098.000  dist198=1152.000  dist199=213.000  dist200=105.000  dist201=14.000  dist202=0.000  dist203=0.000  dist204=0.000  dist205=0.000  dist206=0.000  dist207=0.000  dist208=0.000  dist209=0.000  dist210=0.000  dist211=0.000  dist212=0.000  dist213=0.000  dist214=0.000  dist215=0.000  dist216=0.000  dist217=0.000  dist218=0.000  dist219=0.000  dist220=0.000  dist221=0.000  dist222=0.000  dist223=0.000  dist224=0.000  dist225=0.000  dist226=0.000  dist227=0.000  dist228=0.000  dist229=0.000  dist230=0.000  dist231=0.000  dist232=0.000  dist233=0.000  dist234=0.000  dist235=0.000  dist236=0.000  dist237=0.000  dist238=0.000  dist239=0.000  dist240=0.000  dist241=0.000  dist242=0.000  dist243=0.000  dist244=0.000  dist245=0.000  dist246=0.000  dist247=0.000  dist248=0.000  dist249=0.000  dist250=0.000  dist251=0.000  dist252=0.000  dist253=0.000  dist254=0.000  dist255=0.000  dist256=0.000  dist257=0.000  dist258=0.000  dist259=0.000  dist260=620.000  dist261=0.960  dist262=0.000  dist263=0.000  dist264=1.000  dist265=1.000  dist266=1.000  dist267=1.000  dist268=1.000  dist269=1.000  dist270=1.000  dist271=1.000  dist272=1.000  dist273=1.000  dist274=1.000  dist275=1.000  dist276=1.000  dist277=1.000  dist278=1.000  dist279=1.000  dist280=1.000  dist281=1.000  dist282=1.000  dist283=1.000  dist284=1.000  dist285=1.000  dist286=1.000  dist287=1.000  dist288=1.000  dist289=1.000  dist290=1.000  dist291=1.000  dist292=1.000  dist293=1.000  dist294=1.000  dist295=1.000  dist296=1.000  dist297=1.000  dist298=1.000  dist299=1.000  dist300=1.000  dist301=1.000  dist302=1.000  dist303=1.000  dist304=1.000  dist305=1.000  dist306=1.000  dist307=1.000  dist308=1.000  dist309=1.000  dist310=1.000  dist311=1.000  dist312=1.000  dist313=1.000  dist314=1.000  dist315=1.000  dist316=1.000  dist317=1.000  dist318=1.000  dist319=1.000  dist320=1.000  dist321=1.000  dist322=1.000  dist323=1.000  dist324=1.000  dist325=0.460  espart1=22.000  espart2=51.000  espart3=53.000  espart4=57.000  espart5=45.000  espart6=17.000  espart7=12.000  espart8=1.000  espart9=1.000  espart10=100.000  espart11=11.000  espart12=17.000  espart13=1.000  espart14=2.000  espart15=0.000  espart16=0.000  espart17=0.000  espart18=0.000  espart19=0.000  espart20=0.000  espart21=0.000  espart22=0.000  espart23=3.000  espart24=1.000  espart25=0.000  espart26=0.000  espart27=0.000  espart28=0.000  espart29=0.000  espart30=0.000  espart31=0.000  espart32=0.000  espart33=0.000  espart34=0.000  espart35=0.000  espart36=0.000  espart37=0.000  espart38=0.000  espart39=0.000  espart40=0.000  espart41=1.000  espart42=0.000  espart43=0.000  espart44=0.000  espart45=0.000  espart46=0.000  espart47=0.000  espart48=0.000  espart49=0.000  espart50=0.000  espart51=0.000  espart52=0.000  espart53=0.000  espart54=0.000  espart55=0.000  espart56=0.000  espart57=0.000  espart58=0.000  espart59=0.000  espart60=0.000  espart61=0.000  espart62=0.000  espart63=0.000  espart64=0.000  espart65=17.000  espart66=76.000  espart67=65.000  espart68=38.000  espart69=18.000  espart70=11.000  espart71=4.000  espart72=2.000  espart73=0.000  espart74=0.000  espart75=0.000  espart76=0.000  espart77=0.000  espart78=0.000  espart79=0.000  espart80=0.000  espart81=0.000  espart82=0.000  espart83=0.000  espart84=0.000  espart85=0.000  espart86=0.000  espart87=0.000  espart88=0.000  espart89=0.000  espart90=0.000  espart91=0.000  espart92=0.000  espart93=0.000  espart94=0.000  espart95=0.000  espart96=0.000  espart97=0.000  espart98=0.000  espart99=0.000  espart100=0.000  espart101=0.000  espart102=0.000  espart103=0.000  espart104=0.000  espart105=0.000  espart106=0.000  espart107=0.000  espart108=0.000  espart109=0.000  espart110=0.000  espart111=0.000  espart112=0.000  espart113=0.000  espart114=0.000  espart115=0.000  espart116=0.000  espart117=0.000  espart118=0.000  espart119=0.000  espart120=0.000  espart121=0.000  espart122=0.000  espart123=0.000  espart124=0.000  espart125=0.000  espart126=0.000  espart127=0.000  espart128=0.000  espart129=42.790  espart130=102.440  espart131=91.380  espart132=61.240  espart133=36.810  espart134=23.070  espart135=13.460  espart136=8.690  espart137=5.320  espart138=3.540  espart139=1.980  espart140=1.460  espart141=0.780  espart142=0.580  espart143=0.300  espart144=0.360  espart145=0.270  espart146=0.350  espart147=0.240  espart148=0.370  espart149=0.440  espart150=0.340  espart151=0.300  espart152=0.310  espart153=0.400  espart154=0.270  espart155=0.160  espart156=0.070  espart157=0.020  espart158=0.020  espart159=0.030  espart160=0.000  espart161=0.000  espart162=0.000  espart163=0.000  espart164=0.000  espart165=0.000  espart166=0.000  espart167=0.000  espart168=0.000  espart169=0.000  espart170=0.000  espart171=0.000  espart172=0.000  espart173=0.000  espart174=0.000  espart175=0.000  espart176=0.000  espart177=0.000  espart178=0.000  espart179=0.000  espart180=0.000  espart181=0.000  espart182=0.000  espart183=0.000  espart184=0.000  espart185=0.000  espart186=0.000  espart187=0.000  espart188=0.000  espart189=0.000  espart190=0.000  espart191=0.000  espart192=0.000  espart193=77.000  espart194=141.000  espart195=117.000  espart196=84.000  espart197=65.000  espart198=36.000  espart199=23.000  espart200=20.000  espart201=13.000  espart202=9.000  espart203=7.000  espart204=5.000  espart205=3.000  espart206=2.000  espart207=2.000  espart208=2.000  espart209=2.000  espart210=2.000  espart211=2.000  espart212=3.000  espart213=3.000  espart214=2.000  espart215=2.000  espart216=2.000  espart217=2.000  espart218=2.000  espart219=1.000  espart220=2.000  espart221=1.000  espart222=1.000  espart223=1.000  espart224=0.000  espart225=0.000  espart226=0.000  espart227=0.000  espart228=0.000  espart229=0.000  espart230=0.000  espart231=0.000  espart232=0.000  espart233=0.000  espart234=0.000  espart235=0.000  espart236=0.000  espart237=0.000  espart238=0.000  espart239=0.000  espart240=0.000  espart241=0.000  espart242=0.000  espart243=0.000  espart244=0.000  espart245=0.000  espart246=0.000  espart247=0.000  espart248=0.000  espart249=0.000  espart250=0.000  espart251=0.000  espart252=0.000  espart253=0.000  espart254=0.000  espart255=0.000  espart256=0.000  espart257=0.020  espart258=0.000  espart259=0.000  espart260=0.760  espart261=0.360  espart262=0.300  espart263=0.940  espart264=0.000  espart265=0.140  espart266=0.000  espart267=0.000  espart268=0.000  espart269=1.000  espart270=0.240  espart271=1.000  espart272=1.000  espart273=1.000  espart274=1.000  espart275=1.000  espart276=1.000  espart277=1.000  espart278=1.000  espart279=0.000  espart280=0.560  espart281=1.000  espart282=1.000  espart283=1.000  espart284=1.000  espart285=1.000  espart286=1.000  espart287=1.000  espart288=1.000  espart289=1.000  espart290=1.000  espart291=1.000  espart292=1.000  espart293=1.000  espart294=1.000  espart295=1.000  espart296=1.000  espart297=0.000  espart298=1.000  espart299=1.000  espart300=1.000  espart301=1.000  espart302=1.000  espart303=1.000  espart304=1.000  espart305=1.000  espart306=1.000  espart307=1.000  espart308=1.000  espart309=1.000  espart310=1.000  espart311=1.000  espart312=1.000  espart313=1.000  espart314=1.000  espart315=1.000  espart316=1.000  espart317=1.000  espart318=1.000  espart319=1.000  espart320=1.000  model1=395.000  model2=168.000  model3=12247.000  model4=118522.307  model5=354.000  model6=146.000  model7=10876.000  model8=94171.548  model9=397.790  model10=169.510  model11=12292.910  model12=117744.466  model13=461.000  model14=200.000  model15=13645.000  model16=151705.133  model17=0.960  model18=1.000  model19=1.000  model20=0.880  ideg1=4.000  ideg2=8.000  ideg3=9.000  ideg4=11.000  ideg5=8.000  ideg6=7.000  ideg7=1.000  ideg8=4.000  ideg9=0.000  ideg10=0.000  ideg11=0.000  ideg12=0.000  ideg13=8.000  ideg14=1.000  ideg15=1.000  ideg16=0.000  ideg17=0.000  ideg18=0.000  ideg19=0.000  ideg20=0.000  ideg21=0.000  ideg22=0.000  ideg23=0.000  ideg24=1.000  ideg25=0.000  ideg26=1.000  ideg27=0.000  ideg28=0.000  ideg29=0.000  ideg30=0.000  ideg31=0.000  ideg32=0.000  ideg33=0.000  ideg34=0.000  ideg35=0.000  ideg36=0.000  ideg37=0.000  ideg38=0.000  ideg39=0.000  ideg40=0.000  ideg41=0.000  ideg42=0.000  ideg43=0.000  ideg44=0.000  ideg45=0.000  ideg46=0.000  ideg47=0.000  ideg48=0.000  ideg49=0.000  ideg50=0.000  ideg51=0.000  ideg52=0.000  ideg53=0.000  ideg54=0.000  ideg55=0.000  ideg56=0.000  ideg57=0.000  ideg58=0.000  ideg59=0.000  ideg60=0.000  ideg61=0.000  ideg62=0.000  ideg63=0.000  ideg64=0.000  ideg65=1.000  ideg66=0.000  ideg67=1.000  ideg68=3.000  ideg69=2.000  ideg70=4.000  ideg71=2.000  ideg72=1.000  ideg73=0.000  ideg74=0.000  ideg75=0.000  ideg76=0.000  ideg77=0.000  ideg78=0.000  ideg79=0.000  ideg80=0.000  ideg81=0.000  ideg82=0.000  ideg83=0.000  ideg84=0.000  ideg85=0.000  ideg86=0.000  ideg87=0.000  ideg88=0.000  ideg89=0.000  ideg90=0.000  ideg91=0.000  ideg92=0.000  ideg93=0.000  ideg94=0.000  ideg95=0.000  ideg96=0.000  ideg97=0.000  ideg98=0.000  ideg99=0.000  ideg100=0.000  ideg101=0.000  ideg102=0.000  ideg103=0.000  ideg104=0.000  ideg105=0.000  ideg106=0.000  ideg107=0.000  ideg108=0.000  ideg109=0.000  ideg110=0.000  ideg111=0.000  ideg112=0.000  ideg113=0.000  ideg114=0.000  ideg115=0.000  ideg116=0.000  ideg117=0.000  ideg118=0.000  ideg119=0.000  ideg120=0.000  ideg121=0.000  ideg122=0.000  ideg123=0.000  ideg124=0.000  ideg125=0.000  ideg126=0.000  ideg127=0.000  ideg128=0.000  ideg129=0.000  ideg130=0.000  ideg131=1.670  ideg132=5.330  ideg133=8.020  ideg134=9.200  ideg135=8.820  ideg136=7.430  ideg137=6.230  ideg138=4.410  ideg139=3.250  ideg140=2.370  ideg141=1.800  ideg142=1.340  ideg143=0.840  ideg144=0.540  ideg145=0.330  ideg146=0.260  ideg147=0.100  ideg148=0.100  ideg149=0.120  ideg150=0.060  ideg151=0.100  ideg152=0.150  ideg153=0.110  ideg154=0.110  ideg155=0.150  ideg156=0.140  ideg157=0.230  ideg158=0.180  ideg159=0.150  ideg160=0.160  ideg161=0.120  ideg162=0.060  ideg163=0.050  ideg164=0.040  ideg165=0.030  ideg166=0.000  ideg167=0.000  ideg168=0.000  ideg169=0.000  ideg170=0.000  ideg171=0.010  ideg172=0.000  ideg173=0.000  ideg174=0.030  ideg175=0.050  ideg176=0.020  ideg177=0.050  ideg178=0.070  ideg179=0.100  ideg180=0.100  ideg181=0.170  ideg182=0.110  ideg183=0.100  ideg184=0.110  ideg185=0.050  ideg186=0.030  ideg187=0.000  ideg188=0.000  ideg189=0.000  ideg190=0.000  ideg191=0.000  ideg192=0.000  ideg193=0.000  ideg194=0.000  ideg195=0.000  ideg196=6.000  ideg197=11.000  ideg198=14.000  ideg199=17.000  ideg200=15.000  ideg201=16.000  ideg202=13.000  ideg203=10.000  ideg204=8.000  ideg205=6.000  ideg206=6.000  ideg207=4.000  ideg208=4.000  ideg209=3.000  ideg210=2.000  ideg211=2.000  ideg212=2.000  ideg213=2.000  ideg214=2.000  ideg215=1.000  ideg216=2.000  ideg217=1.000  ideg218=1.000  ideg219=2.000  ideg220=2.000  ideg221=1.000  ideg222=2.000  ideg223=1.000  ideg224=1.000  ideg225=1.000  ideg226=1.000  ideg227=1.000  ideg228=1.000  ideg229=1.000  ideg230=1.000  ideg231=0.000  ideg232=0.000  ideg233=0.000  ideg234=0.000  ideg235=0.000  ideg236=1.000  ideg237=0.000  ideg238=0.000  ideg239=1.000  ideg240=1.000  ideg241=1.000  ideg242=1.000  ideg243=1.000  ideg244=1.000  ideg245=1.000  ideg246=1.000  ideg247=1.000  ideg248=1.000  ideg249=1.000  ideg250=1.000  ideg251=1.000  ideg252=0.000  ideg253=0.000  ideg254=0.000  ideg255=0.000  ideg256=0.000  ideg257=0.000  ideg258=0.000  ideg259=0.000  ideg260=0.000  ideg261=0.140  ideg262=0.260  ideg263=0.940  ideg264=0.680  ideg265=0.960  ideg266=1.000  ideg267=0.020  ideg268=1.000  ideg269=0.060  ideg270=0.220  ideg271=0.300  ideg272=0.500  ideg273=0.000  ideg274=0.860  ideg275=0.580  ideg276=1.000  ideg277=1.000  ideg278=1.000  ideg279=1.000  ideg280=1.000  ideg281=1.000  ideg282=1.000  ideg283=1.000  ideg284=0.200  ideg285=1.000  ideg286=0.280  ideg287=1.000  ideg288=1.000  ideg289=1.000  ideg290=1.000  ideg291=1.000  ideg292=1.000  ideg293=1.000  ideg294=1.000  ideg295=1.000  ideg296=1.000  ideg297=1.000  ideg298=1.000  ideg299=1.000  ideg300=1.000  ideg301=1.000  ideg302=1.000  ideg303=1.000  ideg304=1.000  ideg305=1.000  ideg306=1.000  ideg307=1.000  ideg308=1.000  ideg309=1.000  ideg310=1.000  ideg311=1.000  ideg312=1.000  ideg313=1.000  ideg314=1.000  ideg315=1.000  ideg316=1.000  ideg317=1.000  ideg318=1.000  ideg319=1.000  ideg320=1.000  ideg321=1.000  ideg322=1.000  ideg323=1.000  ideg324=1.000  ideg325=0.000  model1=395.000  model2=168.000  model3=12247.000  model4=118522.307  model5=354.000  model6=146.000  model7=10876.000  model8=94171.548  model9=397.790  model10=169.510  model11=12292.910  model12=117744.466  model13=461.000  model14=200.000  model15=13645.000  model16=151705.133  model17=0.960  model18=1.000  model19=1.000  model20=0.880  odeg1=0.000  odeg2=12.000  odeg3=6.000  odeg4=13.000  odeg5=8.000  odeg6=6.000  odeg7=2.000  odeg8=2.000  odeg9=1.000  odeg10=1.000  odeg11=10.000  odeg12=1.000  odeg13=0.000  odeg14=0.000  odeg15=0.000  odeg16=0.000  odeg17=0.000  odeg18=0.000  odeg19=0.000  odeg20=0.000  odeg21=0.000  odeg22=0.000  odeg23=0.000  odeg24=1.000  odeg25=0.000  odeg26=0.000  odeg27=0.000  odeg28=0.000  odeg29=0.000  odeg30=0.000  odeg31=0.000  odeg32=0.000  odeg33=0.000  odeg34=0.000  odeg35=0.000  odeg36=0.000  odeg37=0.000  odeg38=0.000  odeg39=0.000  odeg40=0.000  odeg41=0.000  odeg42=1.000  odeg43=0.000  odeg44=0.000  odeg45=0.000  odeg46=0.000  odeg47=0.000  odeg48=0.000  odeg49=0.000  odeg50=0.000  odeg51=0.000  odeg52=0.000  odeg53=1.000  odeg54=0.000  odeg55=0.000  odeg56=0.000  odeg57=0.000  odeg58=0.000  odeg59=0.000  odeg60=0.000  odeg61=0.000  odeg62=0.000  odeg63=0.000  odeg64=0.000  odeg65=0.000  odeg66=0.000  odeg67=1.000  odeg68=1.000  odeg69=4.000  odeg70=2.000  odeg71=1.000  odeg72=1.000  odeg73=0.000  odeg74=0.000  odeg75=0.000  odeg76=0.000  odeg77=0.000  odeg78=0.000  odeg79=0.000  odeg80=0.000  odeg81=0.000  odeg82=0.000  odeg83=0.000  odeg84=0.000  odeg85=0.000  odeg86=0.000  odeg87=0.000  odeg88=0.000  odeg89=0.000  odeg90=0.000  odeg91=0.000  odeg92=0.000  odeg93=0.000  odeg94=0.000  odeg95=0.000  odeg96=0.000  odeg97=0.000  odeg98=0.000  odeg99=0.000  odeg100=0.000  odeg101=0.000  odeg102=0.000  odeg103=0.000  odeg104=0.000  odeg105=0.000  odeg106=0.000  odeg107=0.000  odeg108=0.000  odeg109=0.000  odeg110=0.000  odeg111=0.000  odeg112=0.000  odeg113=0.000  odeg114=0.000  odeg115=0.000  odeg116=0.000  odeg117=0.000  odeg118=0.000  odeg119=0.000  odeg120=0.000  odeg121=0.000  odeg122=0.000  odeg123=0.000  odeg124=0.000  odeg125=0.000  odeg126=0.000  odeg127=0.000  odeg128=0.000  odeg129=0.000  odeg130=0.000  odeg131=1.810  odeg132=5.210  odeg133=7.850  odeg134=9.300  odeg135=9.110  odeg136=7.120  odeg137=5.880  odeg138=4.540  odeg139=3.500  odeg140=2.530  odeg141=1.620  odeg142=1.250  odeg143=1.040  odeg144=0.500  odeg145=0.410  odeg146=0.210  odeg147=0.070  odeg148=0.080  odeg149=0.110  odeg150=0.090  odeg151=0.110  odeg152=0.090  odeg153=0.130  odeg154=0.140  odeg155=0.160  odeg156=0.210  odeg157=0.220  odeg158=0.180  odeg159=0.160  odeg160=0.150  odeg161=0.060  odeg162=0.060  odeg163=0.050  odeg164=0.030  odeg165=0.020  odeg166=0.000  odeg167=0.000  odeg168=0.000  odeg169=0.000  odeg170=0.000  odeg171=0.010  odeg172=0.010  odeg173=0.010  odeg174=0.010  odeg175=0.040  odeg176=0.030  odeg177=0.060  odeg178=0.070  odeg179=0.100  odeg180=0.090  odeg181=0.150  odeg182=0.160  odeg183=0.110  odeg184=0.080  odeg185=0.010  odeg186=0.030  odeg187=0.030  odeg188=0.000  odeg189=0.000  odeg190=0.000  odeg191=0.000  odeg192=0.000  odeg193=0.000  odeg194=0.000  odeg195=0.000  odeg196=6.000  odeg197=11.000  odeg198=15.000  odeg199=17.000  odeg200=17.000  odeg201=12.000  odeg202=11.000  odeg203=10.000  odeg204=12.000  odeg205=8.000  odeg206=5.000  odeg207=7.000  odeg208=4.000  odeg209=4.000  odeg210=3.000  odeg211=2.000  odeg212=1.000  odeg213=1.000  odeg214=2.000  odeg215=1.000  odeg216=1.000  odeg217=1.000  odeg218=1.000  odeg219=2.000  odeg220=2.000  odeg221=2.000  odeg222=2.000  odeg223=2.000  odeg224=1.000  odeg225=1.000  odeg226=1.000  odeg227=1.000  odeg228=1.000  odeg229=1.000  odeg230=1.000  odeg231=0.000  odeg232=0.000  odeg233=0.000  odeg234=0.000  odeg235=0.000  odeg236=1.000  odeg237=1.000  odeg238=1.000  odeg239=1.000  odeg240=1.000  odeg241=1.000  odeg242=1.000  odeg243=1.000  odeg244=1.000  odeg245=1.000  odeg246=1.000  odeg247=1.000  odeg248=1.000  odeg249=1.000  odeg250=1.000  odeg251=1.000  odeg252=1.000  odeg253=0.000  odeg254=0.000  odeg255=0.000  odeg256=0.000  odeg257=0.000  odeg258=0.000  odeg259=0.000  odeg260=0.000  odeg261=0.220  odeg262=0.000  odeg263=0.640  odeg264=0.180  odeg265=0.800  odeg266=0.780  odeg267=0.180  odeg268=0.340  odeg269=0.160  odeg270=0.640  odeg271=0.000  odeg272=1.000  odeg273=0.680  odeg274=1.000  odeg275=1.000  odeg276=1.000  odeg277=1.000  odeg278=1.000  odeg279=1.000  odeg280=1.000  odeg281=1.000  odeg282=1.000  odeg283=1.000  odeg284=0.240  odeg285=1.000  odeg286=1.000  odeg287=1.000  odeg288=1.000  odeg289=1.000  odeg290=1.000  odeg291=1.000  odeg292=1.000  odeg293=1.000  odeg294=1.000  odeg295=1.000  odeg296=1.000  odeg297=1.000  odeg298=1.000  odeg299=1.000  odeg300=1.000  odeg301=1.000  odeg302=0.020  odeg303=1.000  odeg304=1.000  odeg305=1.000  odeg306=1.000  odeg307=1.000  odeg308=1.000  odeg309=1.000  odeg310=1.000  odeg311=1.000  odeg312=1.000  odeg313=0.220  odeg314=1.000  odeg315=1.000  odeg316=1.000  odeg317=1.000  odeg318=1.000  odeg319=1.000  odeg320=1.000  odeg321=1.000  odeg322=1.000  odeg323=1.000  odeg324=1.000  odeg325=1.000 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：dist1=407.000  dist2=2729.000  dist3=0.000  dist4=0.000  dist5=0.000  dist6=0.000  dist7=0.000  dist8=0.000  dist9=0.000  dist10=0.000  dist11=0.000  dist12=0.000  dist13=0.000  dist14=0.000  dist15=0.000  dist16=0.000  dist17=0.000  dist18=0.000  dist19=0.000  dist20=0.000  dist21=0.000  dist22=0.000  dist23=0.000  dist24=0.000  dist25=0.000  dist26=0.000  dist27=0.000  dist28=0.000  dist29=0.000  dist30=0.000  dist31=0.000  dist32=0.000  dist33=0.000  dist34=0.000  dist35=0.000  dist36=0.000  dist37=0.000  dist38=0.000  dist39=0.000  dist40=0.000  dist41=0.000  dist42=0.000  dist43=0.000  dist44=0.000  dist45=0.000  dist46=0.000  dist47=0.000  dist48=0.000  dist49=0.000  dist50=0.000  dist51=0.000  dist52=0.000  dist53=0.000  dist54=0.000  dist55=0.000  dist56=0.000  dist57=56.000  dist58=360.000  dist59=1979.000  dist60=41.000  dist61=0.000  dist62=0.000  dist63=0.000  dist64=0.000  dist65=0.000  dist66=0.000  dist67=0.000  dist68=0.000  dist69=0.000  dist70=0.000  dist71=0.000  dist72=0.000  dist73=0.000  dist74=0.000  dist75=0.000  dist76=0.000  dist77=0.000  dist78=0.000  dist79=0.000  dist80=0.000  dist81=0.000  dist82=0.000  dist83=0.000  dist84=0.000  dist85=0.000  dist86=0.000  dist87=0.000  dist88=0.000  dist89=0.000  dist90=0.000  dist91=0.000  dist92=0.000  dist93=0.000  dist94=0.000  dist95=0.000  dist96=0.000  dist97=0.000  dist98=0.000  dist99=0.000  dist100=0.000  dist101=0.000  dist102=0.000  dist103=0.000  dist104=0.000  dist105=0.000  dist106=0.000  dist107=0.000  dist108=0.000  dist109=0.000  dist110=0.000  dist111=0.000  dist112=0.000  dist113=0.000  dist114=0.000  dist115=407.590  dist116=2357.570  dist117=295.490  dist118=8.650  dist119=0.140  dist120=0.000  dist121=0.000  dist122=0.000  dist123=0.000  dist124=0.000  dist125=0.000  dist126=0.000  dist127=0.000  dist128=0.000  dist129=0.000  dist130=0.000  dist131=0.000  dist132=0.000  dist133=0.000  dist134=0.000  dist135=0.000  dist136=0.000  dist137=0.000  dist138=0.000  dist139=0.000  dist140=0.000  dist141=0.000  dist142=0.000  dist143=0.000  dist144=0.000  dist145=0.000  dist146=0.000  dist147=0.000  dist148=0.000  dist149=0.000  dist150=0.000  dist151=0.000  dist152=0.000  dist153=0.000  dist154=0.000  dist155=0.000  dist156=0.000  dist157=0.000  dist158=0.000  dist159=0.000  dist160=0.000  dist161=0.000  dist162=0.000  dist163=0.000  dist164=0.000  dist165=0.000  dist166=0.000  dist167=0.000  dist168=0.000  dist169=0.000  dist170=0.000  dist171=122.560  dist172=455.000  dist173=2691.000  dist174=587.000  dist175=80.000  dist176=4.000  dist177=0.000  dist178=0.000  dist179=0.000  dist180=0.000  dist181=0.000  dist182=0.000  dist183=0.000  dist184=0.000  dist185=0.000  dist186=0.000  dist187=0.000  dist188=0.000  dist189=0.000  dist190=0.000  dist191=0.000  dist192=0.000  dist193=0.000  dist194=0.000  dist195=0.000  dist196=0.000  dist197=0.000  dist198=0.000  dist199=0.000  dist200=0.000  dist201=0.000  dist202=0.000  dist203=0.000  dist204=0.000  dist205=0.000  dist206=0.000  dist207=0.000  dist208=0.000  dist209=0.000  dist210=0.000  dist211=0.000  dist212=0.000  dist213=0.000  dist214=0.000  dist215=0.000  dist216=0.000  dist217=0.000  dist218=0.000  dist219=0.000  dist220=0.000  dist221=0.000  dist222=0.000  dist223=0.000  dist224=0.000  dist225=0.000  dist226=0.000  dist227=0.000  dist228=436.000  dist229=0.920  dist230=0.000  dist231=0.000  dist232=0.480  dist233=1.000  dist234=1.000  dist235=1.000  dist236=1.000  dist237=1.000  dist238=1.000  dist239=1.000  dist240=1.000  dist241=1.000  dist242=1.000  dist243=1.000  dist244=1.000  dist245=1.000  dist246=1.000  dist247=1.000  dist248=1.000  dist249=1.000  dist250=1.000  dist251=1.000  dist252=1.000  dist253=1.000  dist254=1.000  dist255=1.000  dist256=1.000  dist257=1.000  dist258=1.000  dist259=1.000  dist260=1.000  dist261=1.000  dist262=1.000  dist263=1.000  dist264=1.000  dist265=1.000  dist266=1.000  dist267=1.000  dist268=1.000  dist269=1.000  dist270=1.000  dist271=1.000  dist272=1.000  dist273=1.000  dist274=1.000  dist275=1.000  dist276=1.000  dist277=1.000  dist278=1.000  dist279=1.000  dist280=1.000  dist281=1.000  dist282=1.000  dist283=1.000  dist284=1.000  dist285=0.760  espart1=9.000  espart2=42.000  espart3=59.000  espart4=66.000  espart5=58.000  espart6=51.000  espart7=13.000  espart8=73.000  espart9=12.000  espart10=13.000  espart11=1.000  espart12=1.000  espart13=1.000  espart14=0.000  espart15=0.000  espart16=0.000  espart17=0.000  espart18=0.000  espart19=0.000  espart20=0.000  espart21=0.000  espart22=0.000  espart23=0.000  espart24=0.000  espart25=4.000  espart26=1.000  espart27=1.000  espart28=1.000  espart29=0.000  espart30=0.000  espart31=0.000  espart32=0.000  espart33=0.000  espart34=0.000  espart35=0.000  espart36=0.000  espart37=1.000  espart38=0.000  espart39=0.000  espart40=0.000  espart41=0.000  espart42=0.000  espart43=0.000  espart44=0.000  espart45=0.000  espart46=0.000  espart47=0.000  espart48=0.000  espart49=0.000  espart50=0.000  espart51=0.000  espart52=0.000  espart53=0.000  espart54=0.000  espart55=0.000  espart56=0.000  espart57=4.000  espart58=33.000  espart59=48.000  espart60=45.000  espart61=32.000  espart62=18.000  espart63=10.000  espart64=4.000  espart65=2.000  espart66=0.000  espart67=0.000  espart68=0.000  espart69=0.000  espart70=0.000  espart71=0.000  espart72=0.000  espart73=0.000  espart74=0.000  espart75=0.000  espart76=0.000  espart77=0.000  espart78=0.000  espart79=0.000  espart80=0.000  espart81=0.000  espart82=0.000  espart83=0.000  espart84=0.000  espart85=0.000  espart86=0.000  espart87=0.000  espart88=0.000  espart89=0.000  espart90=0.000  espart91=0.000  espart92=0.000  espart93=0.000  espart94=0.000  espart95=0.000  espart96=0.000  espart97=0.000  espart98=0.000  espart99=0.000  espart100=0.000  espart101=0.000  espart102=0.000  espart103=0.000  espart104=0.000  espart105=0.000  espart106=0.000  espart107=0.000  espart108=0.000  espart109=0.000  espart110=0.000  espart111=0.000  espart112=0.000  espart113=16.750  espart114=62.850  espart115=85.410  espart116=74.700  espart117=55.890  espart118=36.700  espart119=23.640  espart120=15.940  espart121=9.810  espart122=6.280  espart123=4.010  espart124=2.460  espart125=1.830  espart126=1.290  espart127=1.180  espart128=1.010  espart129=0.580  espart130=0.670  espart131=0.650  espart132=0.630  espart133=0.560  espart134=0.630  espart135=0.590  espart136=0.640  espart137=0.630  espart138=0.540  espart139=0.530  espart140=0.380  espart141=0.430  espart142=0.150  espart143=0.080  espart144=0.060  espart145=0.050  espart146=0.020  espart147=0.020  espart148=0.000  espart149=0.000  espart150=0.000  espart151=0.000  espart152=0.000  espart153=0.000  espart154=0.000  espart155=0.000  espart156=0.000  espart157=0.000  espart158=0.000  espart159=0.000  espart160=0.000  espart161=0.000  espart162=0.000  espart163=0.000  espart164=0.000  espart165=0.000  espart166=0.000  espart167=0.000  espart168=0.000  espart169=39.000  espart170=101.000  espart171=107.000  espart172=102.000  espart173=85.000  espart174=58.000  espart175=40.000  espart176=28.000  espart177=21.000  espart178=17.000  espart179=12.000  espart180=9.000  espart181=6.000  espart182=7.000  espart183=5.000  espart184=6.000  espart185=3.000  espart186=3.000  espart187=3.000  espart188=3.000  espart189=5.000  espart190=3.000  espart191=3.000  espart192=4.000  espart193=4.000  espart194=3.000  espart195=3.000  espart196=2.000  espart197=3.000  espart198=1.000  espart199=1.000  espart200=2.000  espart201=2.000  espart202=1.000  espart203=1.000  espart204=0.000  espart205=0.000  espart206=0.000  espart207=0.000  espart208=0.000  espart209=0.000  espart210=0.000  espart211=0.000  espart212=0.000  espart213=0.000  espart214=0.000  espart215=0.000  espart216=0.000  espart217=0.000  espart218=0.000  espart219=0.000  espart220=0.000  espart221=0.000  espart222=0.000  espart223=0.000  espart224=0.000  espart225=0.340  espart226=0.060  espart227=0.080  espart228=0.540  espart229=0.820  espart230=0.100  espart231=0.160  espart232=0.000  espart233=0.640  espart234=0.160  espart235=0.200  espart236=0.840  espart237=0.820  espart238=0.620  espart239=0.640  espart240=0.800  espart241=1.000  espart242=1.000  espart243=1.000  espart244=1.000  espart245=1.000  espart246=1.000  espart247=1.000  espart248=1.000  espart249=0.020  espart250=0.760  espart251=0.780  espart252=0.620  espart253=1.000  espart254=1.000  espart255=1.000  espart256=1.000  espart257=1.000  espart258=1.000  espart259=1.000  espart260=1.000  espart261=0.000  espart262=1.000  espart263=1.000  espart264=1.000  espart265=1.000  espart266=1.000  espart267=1.000  espart268=1.000  espart269=1.000  espart270=1.000  espart271=1.000  espart272=1.000  espart273=1.000  espart274=1.000  espart275=1.000  espart276=1.000  espart277=1.000  espart278=1.000  espart279=1.000  espart280=1.000  model1=407.000  model2=186.000  model3=13990.000  model4=96404.967  model5=360.000  model6=160.000  model7=12263.000  model8=71759.581  model9=407.590  model10=185.780  model11=13986.400  model12=94268.701  model13=455.000  model14=208.000  model15=15425.000  model16=113627.538  model17=0.920  model18=1.000  model19=0.980  model20=0.860  ideg1=1.000  ideg2=4.000  ideg3=5.000  ideg4=3.000  ideg5=15.000  ideg6=3.000  ideg7=9.000  ideg8=2.000  ideg9=3.000  ideg10=0.000  ideg11=6.000  ideg12=1.000  ideg13=0.000  ideg14=1.000  ideg15=0.000  ideg16=0.000  ideg17=0.000  ideg18=0.000  ideg19=0.000  ideg20=0.000  ideg21=0.000  ideg22=0.000  ideg23=0.000  ideg24=0.000  ideg25=0.000  ideg26=2.000  ideg27=0.000  ideg28=1.000  ideg29=0.000  ideg30=0.000  ideg31=0.000  ideg32=0.000  ideg33=0.000  ideg34=0.000  ideg35=0.000  ideg36=0.000  ideg37=0.000  ideg38=0.000  ideg39=0.000  ideg40=0.000  ideg41=0.000  ideg42=0.000  ideg43=0.000  ideg44=0.000  ideg45=0.000  ideg46=0.000  ideg47=0.000  ideg48=0.000  ideg49=0.000  ideg50=0.000  ideg51=0.000  ideg52=0.000  ideg53=0.000  ideg54=0.000  ideg55=0.000  ideg56=0.000  ideg57=1.000  ideg58=0.000  ideg59=0.000  ideg60=1.000  ideg61=3.000  ideg62=3.000  ideg63=2.000  ideg64=1.000  ideg65=0.000  ideg66=0.000  ideg67=0.000  ideg68=0.000  ideg69=0.000  ideg70=0.000  ideg71=0.000  ideg72=0.000  ideg73=0.000  ideg74=0.000  ideg75=0.000  ideg76=0.000  ideg77=0.000  ideg78=0.000  ideg79=0.000  ideg80=0.000  ideg81=0.000  ideg82=0.000  ideg83=0.000  ideg84=0.000  ideg85=0.000  ideg86=0.000  ideg87=0.000  ideg88=0.000  ideg89=0.000  ideg90=0.000  ideg91=0.000  ideg92=0.000  ideg93=0.000  ideg94=0.000  ideg95=0.000  ideg96=0.000  ideg97=0.000  ideg98=0.000  ideg99=0.000  ideg100=0.000  ideg101=0.000  ideg102=0.000  ideg103=0.000  ideg104=0.000  ideg105=0.000  ideg106=0.000  ideg107=0.000  ideg108=0.000  ideg109=0.000  ideg110=0.000  ideg111=0.000  ideg112=0.000  ideg113=0.000  ideg114=0.000  ideg115=1.020  ideg116=3.380  ideg117=5.740  ideg118=7.370  ideg119=7.690  ideg120=6.830  ideg121=5.360  ideg122=3.980  ideg123=3.190  ideg124=2.540  ideg125=1.870  ideg126=1.430  ideg127=1.060  ideg128=0.650  ideg129=0.450  ideg130=0.180  ideg131=0.180  ideg132=0.070  ideg133=0.080  ideg134=0.050  ideg135=0.110  ideg136=0.030  ideg137=0.100  ideg138=0.230  ideg139=0.250  ideg140=0.280  ideg141=0.340  ideg142=0.330  ideg143=0.270  ideg144=0.230  ideg145=0.200  ideg146=0.220  ideg147=0.110  ideg148=0.050  ideg149=0.040  ideg150=0.060  ideg151=0.020  ideg152=0.010  ideg153=0.000  ideg154=0.000  ideg155=0.000  ideg156=0.000  ideg157=0.000  ideg158=0.020  ideg159=0.020  ideg160=0.070  ideg161=0.100  ideg162=0.130  ideg163=0.160  ideg164=0.190  ideg165=0.130  ideg166=0.090  ideg167=0.050  ideg168=0.030  ideg169=0.010  ideg170=0.000  ideg171=0.000  ideg172=4.000  ideg173=8.000  ideg174=11.000  ideg175=14.000  ideg176=13.000  ideg177=14.000  ideg178=10.000  ideg179=9.000  ideg180=7.000  ideg181=6.000  ideg182=5.000  ideg183=5.000  ideg184=4.000  ideg185=3.000  ideg186=3.000  ideg187=2.000  ideg188=2.000  ideg189=1.000  ideg190=1.000  ideg191=2.000  ideg192=1.000  ideg193=1.000  ideg194=1.000  ideg195=2.000  ideg196=2.000  ideg197=2.000  ideg198=2.000  ideg199=2.000  ideg200=2.000  ideg201=2.000  ideg202=2.000  ideg203=2.000  ideg204=1.000  ideg205=1.000  ideg206=1.000  ideg207=1.000  ideg208=1.000  ideg209=1.000  ideg210=0.000  ideg211=0.000  ideg212=0.000  ideg213=0.000  ideg214=0.000  ideg215=1.000  ideg216=1.000  ideg217=1.000  ideg218=1.000  ideg219=1.000  ideg220=1.000  ideg221=1.000  ideg222=1.000  ideg223=1.000  ideg224=1.000  ideg225=1.000  ideg226=1.000  ideg227=0.000  ideg228=0.000  ideg229=1.000  ideg230=0.860  ideg231=1.000  ideg232=0.060  ideg233=0.000  ideg234=0.140  ideg235=0.140  ideg236=0.400  ideg237=1.000  ideg238=0.140  ideg239=0.000  ideg240=1.000  ideg241=0.640  ideg242=1.000  ideg243=1.000  ideg244=1.000  ideg245=1.000  ideg246=1.000  ideg247=1.000  ideg248=1.000  ideg249=1.000  ideg250=1.000  ideg251=1.000  ideg252=1.000  ideg253=1.000  ideg254=0.040  ideg255=1.000  ideg256=0.620  ideg257=1.000  ideg258=1.000  ideg259=1.000  ideg260=1.000  ideg261=1.000  ideg262=1.000  ideg263=1.000  ideg264=1.000  ideg265=1.000  ideg266=1.000  ideg267=1.000  ideg268=1.000  ideg269=1.000  ideg270=1.000  ideg271=1.000  ideg272=1.000  ideg273=1.000  ideg274=1.000  ideg275=1.000  ideg276=1.000  ideg277=1.000  ideg278=1.000  ideg279=1.000  ideg280=1.000  ideg281=1.000  ideg282=1.000  ideg283=1.000  ideg284=1.000  ideg285=0.000  model1=407.000  model2=186.000  model3=13990.000  model4=96404.967  model5=360.000  model6=160.000  model7=12263.000  model8=71759.581  model9=407.590  model10=185.780  model11=13986.400  model12=94268.701  model13=455.000  model14=208.000  model15=15425.000  model16=113627.538  model17=0.920  model18=1.000  model19=0.980  model20=0.860  odeg1=0.000  odeg2=5.000  odeg3=4.000  odeg4=5.000  odeg5=13.000  odeg6=4.000  odeg7=8.000  odeg8=2.000  odeg9=9.000  odeg10=3.000  odeg11=0.000  odeg12=0.000  odeg13=0.000  odeg14=0.000  odeg15=0.000  odeg16=0.000  odeg17=0.000  odeg18=0.000  odeg19=0.000  odeg20=0.000  odeg21=0.000  odeg22=0.000  odeg23=0.000  odeg24=0.000  odeg25=0.000  odeg26=0.000  odeg27=1.000  odeg28=0.000  odeg29=1.000  odeg30=0.000  odeg31=0.000  odeg32=0.000  odeg33=0.000  odeg34=0.000  odeg35=0.000  odeg36=0.000  odeg37=0.000  odeg38=1.000  odeg39=0.000  odeg40=0.000  odeg41=0.000  odeg42=0.000  odeg43=0.000  odeg44=0.000  odeg45=0.000  odeg46=0.000  odeg47=0.000  odeg48=0.000  odeg49=0.000  odeg50=0.000  odeg51=0.000  odeg52=0.000  odeg53=0.000  odeg54=0.000  odeg55=0.000  odeg56=1.000  odeg57=0.000  odeg58=0.000  odeg59=0.000  odeg60=1.000  odeg61=1.000  odeg62=0.000  odeg63=2.000  odeg64=0.000  odeg65=1.000  odeg66=0.000  odeg67=0.000  odeg68=0.000  odeg69=0.000  odeg70=0.000  odeg71=0.000  odeg72=0.000  odeg73=0.000  odeg74=0.000  odeg75=0.000  odeg76=0.000  odeg77=0.000  odeg78=0.000  odeg79=0.000  odeg80=0.000  odeg81=0.000  odeg82=0.000  odeg83=0.000  odeg84=0.000  odeg85=0.000  odeg86=0.000  odeg87=0.000  odeg88=0.000  odeg89=0.000  odeg90=0.000  odeg91=0.000  odeg92=0.000  odeg93=0.000  odeg94=0.000  odeg95=0.000  odeg96=0.000  odeg97=0.000  odeg98=0.000  odeg99=0.000  odeg100=0.000  odeg101=0.000  odeg102=0.000  odeg103=0.000  odeg104=0.000  odeg105=0.000  odeg106=0.000  odeg107=0.000  odeg108=0.000  odeg109=0.000  odeg110=0.000  odeg111=0.000  odeg112=0.000  odeg113=0.000  odeg114=0.000  odeg115=1.150  odeg116=3.200  odeg117=5.910  odeg118=7.200  odeg119=7.770  odeg120=6.780  odeg121=5.330  odeg122=3.990  odeg123=3.300  odeg124=2.450  odeg125=1.930  odeg126=1.430  odeg127=1.080  odeg128=0.580  odeg129=0.410  odeg130=0.230  odeg131=0.220  odeg132=0.030  odeg133=0.040  odeg134=0.080  odeg135=0.070  odeg136=0.090  odeg137=0.190  odeg138=0.170  odeg139=0.210  odeg140=0.270  odeg141=0.300  odeg142=0.320  odeg143=0.300  odeg144=0.210  odeg145=0.250  odeg146=0.170  odeg147=0.180  odeg148=0.050  odeg149=0.050  odeg150=0.040  odeg151=0.000  odeg152=0.020  odeg153=0.000  odeg154=0.000  odeg155=0.000  odeg156=0.000  odeg157=0.010  odeg158=0.000  odeg159=0.040  odeg160=0.050  odeg161=0.060  odeg162=0.150  odeg163=0.190  odeg164=0.200  odeg165=0.110  odeg166=0.100  odeg167=0.050  odeg168=0.020  odeg169=0.000  odeg170=0.020  odeg171=0.000  odeg172=5.000  odeg173=9.000  odeg174=16.000  odeg175=15.000  odeg176=15.000  odeg177=13.000  odeg178=11.000  odeg179=9.000  odeg180=8.000  odeg181=6.000  odeg182=5.000  odeg183=5.000  odeg184=3.000  odeg185=4.000  odeg186=3.000  odeg187=2.000  odeg188=2.000  odeg189=1.000  odeg190=1.000  odeg191=1.000  odeg192=2.000  odeg193=2.000  odeg194=2.000  odeg195=2.000  odeg196=1.000  odeg197=2.000  odeg198=2.000  odeg199=2.000  odeg200=2.000  odeg201=2.000  odeg202=2.000  odeg203=1.000  odeg204=1.000  odeg205=1.000  odeg206=1.000  odeg207=1.000  odeg208=0.000  odeg209=1.000  odeg210=0.000  odeg211=0.000  odeg212=0.000  odeg213=0.000  odeg214=1.000  odeg215=0.000  odeg216=1.000  odeg217=1.000  odeg218=1.000  odeg219=1.000  odeg220=1.000  odeg221=1.000  odeg222=1.000  odeg223=1.000  odeg224=1.000  odeg225=1.000  odeg226=0.000  odeg227=1.000  odeg228=0.000  odeg229=0.660  odeg230=0.440  odeg231=0.620  odeg232=0.580  odeg233=0.120  odeg234=0.340  odeg235=0.340  odeg236=0.440  odeg237=0.000  odeg238=0.920  odeg239=0.300  odeg240=0.460  odeg241=0.520  odeg242=1.000  odeg243=1.000  odeg244=1.000  odeg245=1.000  odeg246=1.000  odeg247=1.000  odeg248=1.000  odeg249=1.000  odeg250=1.000  odeg251=1.000  odeg252=1.000  odeg253=1.000  odeg254=1.000  odeg255=0.500  odeg256=1.000  odeg257=0.500  odeg258=1.000  odeg259=1.000  odeg260=1.000  odeg261=1.000  odeg262=1.000  odeg263=1.000  odeg264=1.000  odeg265=1.000  odeg266=0.040  odeg267=1.000  odeg268=1.000  odeg269=1.000  odeg270=1.000  odeg271=1.000  odeg272=1.000  odeg273=1.000  odeg274=1.000  odeg275=1.000  odeg276=1.000  odeg277=1.000  odeg278=1.000  odeg279=1.000  odeg280=1.000  odeg281=1.000  odeg282=1.000  odeg283=1.000  odeg284=0.040  odeg285=1.000 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：dist1=293.000  dist2=1515.000  dist3=41.000  dist4=0.000  dist5=0.000  dist6=0.000  dist7=0.000  dist8=0.000  dist9=0.000  dist10=0.000  dist11=0.000  dist12=0.000  dist13=0.000  dist14=0.000  dist15=0.000  dist16=0.000  dist17=0.000  dist18=0.000  dist19=0.000  dist20=0.000  dist21=0.000  dist22=0.000  dist23=0.000  dist24=0.000  dist25=0.000  dist26=0.000  dist27=0.000  dist28=0.000  dist29=0.000  dist30=0.000  dist31=0.000  dist32=0.000  dist33=0.000  dist34=0.000  dist35=0.000  dist36=0.000  dist37=0.000  dist38=0.000  dist39=0.000  dist40=0.000  dist41=0.000  dist42=0.000  dist43=0.000  dist44=43.000  dist45=255.000  dist46=1360.000  dist47=0.000  dist48=0.000  dist49=0.000  dist50=0.000  dist51=0.000  dist52=0.000  dist53=0.000  dist54=0.000  dist55=0.000  dist56=0.000  dist57=0.000  dist58=0.000  dist59=0.000  dist60=0.000  dist61=0.000  dist62=0.000  dist63=0.000  dist64=0.000  dist65=0.000  dist66=0.000  dist67=0.000  dist68=0.000  dist69=0.000  dist70=0.000  dist71=0.000  dist72=0.000  dist73=0.000  dist74=0.000  dist75=0.000  dist76=0.000  dist77=0.000  dist78=0.000  dist79=0.000  dist80=0.000  dist81=0.000  dist82=0.000  dist83=0.000  dist84=0.000  dist85=0.000  dist86=0.000  dist87=0.000  dist88=0.000  dist89=293.930  dist90=1530.770  dist91=39.350  dist92=0.110  dist93=0.000  dist94=0.000  dist95=0.000  dist96=0.000  dist97=0.000  dist98=0.000  dist99=0.000  dist100=0.000  dist101=0.000  dist102=0.000  dist103=0.000  dist104=0.000  dist105=0.000  dist106=0.000  dist107=0.000  dist108=0.000  dist109=0.000  dist110=0.000  dist111=0.000  dist112=0.000  dist113=0.000  dist114=0.000  dist115=0.000  dist116=0.000  dist117=0.000  dist118=0.000  dist119=0.000  dist120=0.000  dist121=0.000  dist122=0.000  dist123=0.000  dist124=0.000  dist125=0.000  dist126=0.000  dist127=0.000  dist128=0.000  dist129=0.000  dist130=0.000  dist131=0.000  dist132=27.840  dist133=336.000  dist134=1637.000  dist135=147.000  dist136=2.000  dist137=0.000  dist138=0.000  dist139=0.000  dist140=0.000  dist141=0.000  dist142=0.000  dist143=0.000  dist144=0.000  dist145=0.000  dist146=0.000  dist147=0.000  dist148=0.000  dist149=0.000  dist150=0.000  dist151=0.000  dist152=0.000  dist153=0.000  dist154=0.000  dist155=0.000  dist156=0.000  dist157=0.000  dist158=0.000  dist159=0.000  dist160=0.000  dist161=0.000  dist162=0.000  dist163=0.000  dist164=0.000  dist165=0.000  dist166=0.000  dist167=0.000  dist168=0.000  dist169=0.000  dist170=0.000  dist171=0.000  dist172=0.000  dist173=0.000  dist174=0.000  dist175=0.000  dist176=170.000  dist177=1.000  dist178=0.720  dist179=0.920  dist180=1.000  dist181=1.000  dist182=1.000  dist183=1.000  dist184=1.000  dist185=1.000  dist186=1.000  dist187=1.000  dist188=1.000  dist189=1.000  dist190=1.000  dist191=1.000  dist192=1.000  dist193=1.000  dist194=1.000  dist195=1.000  dist196=1.000  dist197=1.000  dist198=1.000  dist199=1.000  dist200=1.000  dist201=1.000  dist202=1.000  dist203=1.000  dist204=1.000  dist205=1.000  dist206=1.000  dist207=1.000  dist208=1.000  dist209=1.000  dist210=1.000  dist211=1.000  dist212=1.000  dist213=1.000  dist214=1.000  dist215=1.000  dist216=1.000  dist217=1.000  dist218=1.000  dist219=1.000  dist220=0.680  espart1=7.000  espart2=44.000  espart3=76.000  espart4=36.000  espart5=44.000  espart6=23.000  espart7=32.000  espart8=14.000  espart9=6.000  espart10=0.000  espart11=0.000  espart12=0.000  espart13=0.000  espart14=0.000  espart15=0.000  espart16=0.000  espart17=0.000  espart18=6.000  espart19=3.000  espart20=0.000  espart21=0.000  espart22=1.000  espart23=0.000  espart24=0.000  espart25=1.000  espart26=0.000  espart27=0.000  espart28=0.000  espart29=0.000  espart30=0.000  espart31=0.000  espart32=0.000  espart33=0.000  espart34=0.000  espart35=0.000  espart36=0.000  espart37=0.000  espart38=0.000  espart39=0.000  espart40=0.000  espart41=0.000  espart42=0.000  espart43=0.000  espart44=1.000  espart45=24.000  espart46=30.000  espart47=29.000  espart48=24.000  espart49=13.000  espart50=5.000  espart51=2.000  espart52=2.000  espart53=0.000  espart54=0.000  espart55=0.000  espart56=0.000  espart57=0.000  espart58=0.000  espart59=0.000  espart60=0.000  espart61=0.000  espart62=0.000  espart63=0.000  espart64=0.000  espart65=0.000  espart66=0.000  espart67=0.000  espart68=0.000  espart69=0.000  espart70=0.000  espart71=0.000  espart72=0.000  espart73=0.000  espart74=0.000  espart75=0.000  espart76=0.000  espart77=0.000  espart78=0.000  espart79=0.000  espart80=0.000  espart81=0.000  espart82=0.000  espart83=0.000  espart84=0.000  espart85=0.000  espart86=0.000  espart87=10.770  espart88=45.860  espart89=56.660  espart90=49.640  espart91=38.930  espart92=28.610  espart93=19.320  espart94=12.910  espart95=9.540  espart96=6.810  espart97=4.670  espart98=2.630  espart99=2.130  espart100=1.410  espart101=0.860  espart102=0.590  espart103=0.280  espart104=0.150  espart105=0.100  espart106=0.040  espart107=0.060  espart108=0.080  espart109=0.190  espart110=0.170  espart111=0.270  espart112=0.280  espart113=0.330  espart114=0.170  espart115=0.180  espart116=0.150  espart117=0.100  espart118=0.010  espart119=0.030  espart120=0.000  espart121=0.000  espart122=0.000  espart123=0.000  espart124=0.000  espart125=0.000  espart126=0.000  espart127=0.000  espart128=0.000  espart129=0.000  espart130=21.000  espart131=66.000  espart132=87.000  espart133=71.000  espart134=56.000  espart135=47.000  espart136=36.000  espart137=25.000  espart138=19.000  espart139=20.000  espart140=16.000  espart141=7.000  espart142=7.000  espart143=6.000  espart144=4.000  espart145=4.000  espart146=3.000  espart147=3.000  espart148=1.000  espart149=2.000  espart150=1.000  espart151=2.000  espart152=2.000  espart153=2.000  espart154=2.000  espart155=2.000  espart156=2.000  espart157=2.000  espart158=2.000  espart159=2.000  espart160=2.000  espart161=1.000  espart162=2.000  espart163=0.000  espart164=0.000  espart165=0.000  espart166=0.000  espart167=0.000  espart168=0.000  espart169=0.000  espart170=0.000  espart171=0.000  espart172=0.000  espart173=0.360  espart174=0.920  espart175=0.080  espart176=0.120  espart177=0.580  espart178=0.480  espart179=0.060  espart180=0.840  espart181=0.400  espart182=0.060  espart183=0.060  espart184=0.140  espart185=0.260  espart186=0.620  espart187=0.920  espart188=1.000  espart189=1.000  espart190=0.000  espart191=0.000  espart192=1.000  espart193=1.000  espart194=0.140  espart195=1.000  espart196=1.000  espart197=0.440  espart198=1.000  espart199=1.000  espart200=1.000  espart201=1.000  espart202=1.000  espart203=1.000  espart204=1.000  espart205=1.000  espart206=1.000  espart207=1.000  espart208=1.000  espart209=1.000  espart210=1.000  espart211=1.000  espart212=1.000  espart213=1.000  espart214=1.000  espart215=1.000  model1=293.000  model2=138.000  model3=10833.000  model4=84614.607  model5=255.000  model6=119.000  model7=9787.000  model8=67826.913  model9=293.930  model10=138.310  model11=10864.300  model12=84157.389  model13=336.000  model14=159.000  model15=12126.000  model16=97937.269  model17=1.000  model18=1.000  model19=0.960  model20=0.880  ideg1=1.000  ideg2=4.000  ideg3=6.000  ideg4=5.000  ideg5=3.000  ideg6=7.000  ideg7=2.000  ideg8=7.000  ideg9=2.000  ideg10=2.000  ideg11=0.000  ideg12=0.000  ideg13=0.000  ideg14=0.000  ideg15=0.000  ideg16=0.000  ideg17=0.000  ideg18=0.000  ideg19=2.000  ideg20=1.000  ideg21=0.000  ideg22=0.000  ideg23=1.000  ideg24=0.000  ideg25=0.000  ideg26=0.000  ideg27=0.000  ideg28=0.000  ideg29=0.000  ideg30=0.000  ideg31=0.000  ideg32=0.000  ideg33=0.000  ideg34=0.000  ideg35=0.000  ideg36=0.000  ideg37=0.000  ideg38=0.000  ideg39=0.000  ideg40=0.000  ideg41=0.000  ideg42=0.000  ideg43=0.000  ideg44=1.000  ideg45=0.000  ideg46=1.000  ideg47=2.000  ideg48=0.000  ideg49=0.000  ideg50=0.000  ideg51=0.000  ideg52=0.000  ideg53=0.000  ideg54=0.000  ideg55=0.000  ideg56=0.000  ideg57=0.000  ideg58=0.000  ideg59=0.000  ideg60=0.000  ideg61=0.000  ideg62=0.000  ideg63=0.000  ideg64=0.000  ideg65=0.000  ideg66=0.000  ideg67=0.000  ideg68=0.000  ideg69=0.000  ideg70=0.000  ideg71=0.000  ideg72=0.000  ideg73=0.000  ideg74=0.000  ideg75=0.000  ideg76=0.000  ideg77=0.000  ideg78=0.000  ideg79=0.000  ideg80=0.000  ideg81=0.000  ideg82=0.000  ideg83=0.000  ideg84=0.000  ideg85=0.000  ideg86=0.000  ideg87=0.000  ideg88=0.000  ideg89=0.280  ideg90=4.950  ideg91=6.690  ideg92=5.660  ideg93=4.030  ideg94=3.020  ideg95=3.160  ideg96=2.720  ideg97=2.730  ideg98=2.280  ideg99=1.940  ideg100=1.380  ideg101=0.930  ideg102=0.770  ideg103=0.510  ideg104=0.420  ideg105=0.200  ideg106=0.110  ideg107=0.100  ideg108=0.080  ideg109=0.030  ideg110=0.010  ideg111=0.040  ideg112=0.070  ideg113=0.090  ideg114=0.110  ideg115=0.110  ideg116=0.170  ideg117=0.170  ideg118=0.080  ideg119=0.060  ideg120=0.060  ideg121=0.010  ideg122=0.020  ideg123=0.010  ideg124=0.000  ideg125=0.000  ideg126=0.000  ideg127=0.000  ideg128=0.020  ideg129=0.070  ideg130=0.310  ideg131=0.350  ideg132=0.250  ideg133=2.000  ideg134=11.000  ideg135=12.000  ideg136=12.000  ideg137=8.000  ideg138=8.000  ideg139=9.000  ideg140=7.000  ideg141=8.000  ideg142=6.000  ideg143=6.000  ideg144=6.000  ideg145=4.000  ideg146=4.000  ideg147=2.000  ideg148=2.000  ideg149=2.000  ideg150=1.000  ideg151=1.000  ideg152=1.000  ideg153=1.000  ideg154=1.000  ideg155=1.000  ideg156=1.000  ideg157=1.000  ideg158=1.000  ideg159=1.000  ideg160=1.000  ideg161=1.000  ideg162=1.000  ideg163=1.000  ideg164=1.000  ideg165=1.000  ideg166=1.000  ideg167=1.000  ideg168=0.000  ideg169=0.000  ideg170=0.000  ideg171=0.000  ideg172=1.000  ideg173=1.000  ideg174=1.000  ideg175=1.000  ideg176=1.000  ideg177=0.500  ideg178=0.900  ideg179=0.880  ideg180=0.940  ideg181=0.880  ideg182=0.060  ideg183=0.700  ideg184=0.060  ideg185=1.000  ideg186=1.000  ideg187=0.140  ideg188=0.500  ideg189=0.760  ideg190=0.820  ideg191=1.000  ideg192=1.000  ideg193=1.000  ideg194=1.000  ideg195=0.000  ideg196=0.160  ideg197=1.000  ideg198=1.000  ideg199=0.080  ideg200=1.000  ideg201=1.000  ideg202=1.000  ideg203=1.000  ideg204=1.000  ideg205=1.000  ideg206=1.000  ideg207=1.000  ideg208=1.000  ideg209=1.000  ideg210=1.000  ideg211=1.000  ideg212=1.000  ideg213=1.000  ideg214=1.000  ideg215=1.000  ideg216=1.000  ideg217=1.000  ideg218=1.000  ideg219=1.000  ideg220=0.500  model1=293.000  model2=138.000  model3=10833.000  model4=84614.607  model5=255.000  model6=119.000  model7=9787.000  model8=67826.913  model9=293.930  model10=138.310  model11=10864.300  model12=84157.389  model13=336.000  model14=159.000  model15=12126.000  model16=97937.269  model17=1.000  model18=1.000  model19=0.960  model20=0.880  odeg1=0.000  odeg2=2.000  odeg3=10.000  odeg4=7.000  odeg5=2.000  odeg6=6.000  odeg7=1.000  odeg8=5.000  odeg9=4.000  odeg10=2.000  odeg11=0.000  odeg12=0.000  odeg13=0.000  odeg14=0.000  odeg15=0.000  odeg16=0.000  odeg17=0.000  odeg18=0.000  odeg19=2.000  odeg20=1.000  odeg21=0.000  odeg22=0.000  odeg23=0.000  odeg24=0.000  odeg25=0.000  odeg26=1.000  odeg27=0.000  odeg28=0.000  odeg29=0.000  odeg30=0.000  odeg31=0.000  odeg32=0.000  odeg33=0.000  odeg34=0.000  odeg35=0.000  odeg36=0.000  odeg37=0.000  odeg38=0.000  odeg39=0.000  odeg40=0.000  odeg41=0.000  odeg42=1.000  odeg43=0.000  odeg44=0.000  odeg45=0.000  odeg46=0.000  odeg47=3.000  odeg48=1.000  odeg49=0.000  odeg50=0.000  odeg51=0.000  odeg52=0.000  odeg53=0.000  odeg54=0.000  odeg55=0.000  odeg56=0.000  odeg57=0.000  odeg58=0.000  odeg59=0.000  odeg60=0.000  odeg61=0.000  odeg62=0.000  odeg63=0.000  odeg64=0.000  odeg65=0.000  odeg66=0.000  odeg67=0.000  odeg68=0.000  odeg69=0.000  odeg70=0.000  odeg71=0.000  odeg72=0.000  odeg73=0.000  odeg74=0.000  odeg75=0.000  odeg76=0.000  odeg77=0.000  odeg78=0.000  odeg79=0.000  odeg80=0.000  odeg81=0.000  odeg82=0.000  odeg83=0.000  odeg84=0.000  odeg85=0.000  odeg86=0.000  odeg87=0.000  odeg88=0.000  odeg89=0.370  odeg90=4.720  odeg91=7.060  odeg92=5.410  odeg93=3.930  odeg94=3.150  odeg95=3.150  odeg96=2.800  odeg97=2.550  odeg98=2.190  odeg99=2.090  odeg100=1.530  odeg101=0.820  odeg102=0.760  odeg103=0.520  odeg104=0.390  odeg105=0.230  odeg106=0.160  odeg107=0.100  odeg108=0.030  odeg109=0.030  odeg110=0.010  odeg111=0.070  odeg112=0.030  odeg113=0.070  odeg114=0.160  odeg115=0.120  odeg116=0.140  odeg117=0.100  odeg118=0.140  odeg119=0.050  odeg120=0.090  odeg121=0.010  odeg122=0.020  odeg123=0.000  odeg124=0.000  odeg125=0.000  odeg126=0.000  odeg127=0.000  odeg128=0.020  odeg129=0.120  odeg130=0.250  odeg131=0.380  odeg132=0.230  odeg133=2.000  odeg134=10.000  odeg135=12.000  odeg136=11.000  odeg137=11.000  odeg138=8.000  odeg139=9.000  odeg140=7.000  odeg141=8.000  odeg142=5.000  odeg143=7.000  odeg144=5.000  odeg145=3.000  odeg146=3.000  odeg147=2.000  odeg148=2.000  odeg149=2.000  odeg150=2.000  odeg151=2.000  odeg152=1.000  odeg153=1.000  odeg154=1.000  odeg155=2.000  odeg156=1.000  odeg157=1.000  odeg158=1.000  odeg159=1.000  odeg160=1.000  odeg161=1.000  odeg162=1.000  odeg163=1.000  odeg164=1.000  odeg165=1.000  odeg166=1.000  odeg167=0.000  odeg168=0.000  odeg169=0.000  odeg170=0.000  odeg171=0.000  odeg172=1.000  odeg173=1.000  odeg174=1.000  odeg175=1.000  odeg176=1.000  odeg177=1.000  odeg178=0.260  odeg179=0.240  odeg180=0.660  odeg181=0.500  odeg182=0.140  odeg183=0.280  odeg184=0.240  odeg185=0.460  odeg186=1.000  odeg187=0.240  odeg188=0.480  odeg189=0.900  odeg190=0.860  odeg191=1.000  odeg192=1.000  odeg193=1.000  odeg194=1.000  odeg195=0.020  odeg196=0.060  odeg197=1.000  odeg198=1.000  odeg199=1.000  odeg200=1.000  odeg201=1.000  odeg202=0.320  odeg203=1.000  odeg204=1.000  odeg205=1.000  odeg206=1.000  odeg207=1.000  odeg208=1.000  odeg209=1.000  odeg210=1.000  odeg211=1.000  odeg212=1.000  odeg213=1.000  odeg214=1.000  odeg215=1.000  odeg216=1.000  odeg217=1.000  odeg218=0.500  odeg219=1.000  odeg220=1.000 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：统计量1=59.000  统计量2=14.000  统计量3=1651.000  统计量4=35014.694  统计量5=45.000  统计量6=8.000  统计量7=1271.000  统计量8=21592.118  统计量9=59.810  统计量10=14.320  统计量11=1671.020  统计量12=35562.228  统计量13=80.000  统计量14=21.000  统计量15=2090.000  统计量16=57178.471  统计量17=0.960  统计量18=1.000  统计量19=0.840  统计量20=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：统计量1=395.000  统计量2=168.000  统计量3=12247.000  统计量4=118522.307  统计量5=354.000  统计量6=146.000  统计量7=10876.000  统计量8=94171.548  统计量9=397.790  统计量10=169.510  统计量11=12292.910  统计量12=117744.466  统计量13=461.000  统计量14=200.000  统计量15=13645.000  统计量16=151705.133  统计量17=0.960  统计量18=1.000  统计量19=1.000  统计量20=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：统计量1=407.000  统计量2=186.000  统计量3=13990.000  统计量4=96404.967  统计量5=360.000  统计量6=160.000  统计量7=12263.000  统计量8=71759.581  统计量9=407.590  统计量10=185.780  统计量11=13986.400  统计量12=94268.701  统计量13=455.000  统计量14=208.000  统计量15=15425.000  统计量16=113627.538  统计量17=0.920  统计量18=1.000  统计量19=0.980  统计量20=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：统计量1=293.000  统计量2=138.000  统计量3=10833.000  统计量4=84614.607  统计量5=255.000  统计量6=119.000  统计量7=9787.000  统计量8=67826.913  统计量9=293.930  统计量10=138.310  统计量11=10864.300  统计量12=84157.389  统计量13=336.000  统计量14=159.000  统计量15=12126.000  统计量16=97937.269  统计量17=1.000  统计量18=1.000  统计量19=0.960  统计量20=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号 

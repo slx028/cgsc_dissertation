@@ -1,0 +1,78 @@
+
+
+processing file: ch08-第九节-可分模型复核.qmd
+1/17                        
+2/17 [setup-sec9]           
+3/17                        
+4/17 [tbl-s8-9-design]      
+5/17                        
+6/17 [tbl-s8-9-pooled]      
+7/17                        
+8/17 [tbl-s8-9-persist-prob]
+9/17                        
+10/17 [tbl-s8-9-transition]  
+11/17                        
+12/17 [fig-s8-9-cg-forest]   
+13/17                        
+14/17 [tbl-s8-9-dim]         
+15/17                        
+16/17 [fig-s8-9-persist]     
+17/17                        
+output file: ch08-第九节-可分模型复核.knit.md
+
+pandoc 
+  to: docx
+  from: markdown+autolink_bare_uris
+  output-file: ch08-第九节-可分模型复核.docx
+  default-image-extension: png
+  toc: false
+  toc-depth: 3
+  number-sections: false
+  reference-doc: custom-reference.docx
+  variables: {}
+  
+metadata
+  crossref:
+    chapters: true
+    fig-title: 图
+    tbl-title: 表
+    fig-prefix: 图
+    tbl-prefix: 表
+  bibliography:
+    - references.bib
+  csl: chinese-author-date.csl
+  engines:
+    - path: C:\Users\31727\AppData\Local\Programs\Quarto\share\extension-subtrees\julia-engine\_extensions\julia-engine\julia-engine.js
+  tbl-cap-location: top
+  tbl-align: center
+  title: 帝网之动的方法复核：可分模型（STERGM）
+  subtitle: 第八章 第九节 · 单节抽出本
+  date: '2026-11-22'
+  
+postprocess ch01-导论：真界缘起.docx: 图题 1796, 拍平表 0, 补三线 0
+postprocess ch01_背景网络口径改动记录_20261109.docx: 图题 108, 拍平表 0, 补三线 0
+postprocess ch02-part1.docx: 图题 2864, 拍平表 0, 补三线 0
+postprocess ch02-part2.docx: 图题 1291, 拍平表 0, 补三线 0
+postprocess ch02-part3.docx: 图题 3064, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.bak_cumul_20261120_2131.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.bak_dens_20261120_2132.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch04-part1.docx: 图题 645, 拍平表 0, 补三线 0
+postprocess ch04-part2.docx: 图题 1787, 拍平表 0, 补三线 0
+postprocess ch04-part3.docx: 图题 2258, 拍平表 0, 补三线 0
+postprocess ch04-研究对象.docx: 图题 4686, 拍平表 0, 补三线 0
+postprocess ch05-GIS.docx: 图题 11102, 拍平表 0, 补三线 0
+postprocess ch05-part1.docx: 图题 4517, 拍平表 0, 补三线 0
+postprocess ch05-part2.docx: 图题 2622, 拍平表 0, 补三线 0
+postprocess ch05-part3.docx: 图题 3967, 拍平表 0, 补三线 0
+postprocess ch06-part1.docx: 图题 1325, 拍平表 0, 补三线 0
+postprocess ch06-part2.docx: 图题 2757, 拍平表 0, 补三线 0
+postprocess ch06-part3.docx: 图题 1192, 拍平表 0, 补三线 0
+postprocess ch06-维度结构.docx: 图题 5270, 拍平表 0, 补三线 0
+postprocess ch08-动态演化.docx: 图题 3986, 拍平表 0, 补三线 0
+postprocess ch08-第九节-可分模型复核.docx: 图题 335, 拍平表 5, 补三线 5
+postprocess index.docx: 图题 130, 拍平表 0, 补三线 0
+postprocess_docx: 图题 77347, 拍平表 5, 补三线 5
+
+Output created: _output_single\ch08-第九节-可分模型复核.docx
+

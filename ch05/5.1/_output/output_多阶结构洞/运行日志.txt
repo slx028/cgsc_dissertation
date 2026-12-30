@@ -1,0 +1,23 @@
+列名：编码列 id／姓名列 label；边表 id_source／id_target／source／target
+节点 1335；边 2385；重号代码 0；自环 0
+阶层分布：0-阶(澄观)=1；1-阶(直接)=84；2-阶(扩展)=386；3-阶(远端)=864
+去重无向边 2034；有边节点 1335；密度 0.00228
+
+分层校验：原表 ego_layer 与最短路一致者 1334 / 1335（不一致 1）
+
+澄观（A001755）：Degree 84；Constraint 0.0365；Effective Size 77.36；SHA 74.54；ego 邻居 84；邻居间连边 279
+        层级 节点数 平均Constraint 平均有效规模 平均SHA
+1 0-阶(澄观)      1         0.0365        77.36   74.54
+2 1-阶(直接)     84         0.2801        10.15    9.19
+3 2-阶(扩展)    386         0.6272         4.17    3.22
+4 3-阶(远端)    864         0.8894         1.36    0.36
+
+全网均值：Constraint 0.7746；ES 2.78
+                        指标 1335 节点
+1     约束系数（Constraint）    0.0365
+2 有效规模（Effective Size）   77.3600
+3          结构洞优势（SHA）   74.5400
+4       Degree（唯一邻居数）   84.0000
+5                 ego 邻居数   84.0000
+
+输出：D:/cgsc_dissertation/_code chapter/ch05/5.1/_output/output_多阶结构洞；D:/cgsc_dissertation/_code chapter/ch05/5.1/_output

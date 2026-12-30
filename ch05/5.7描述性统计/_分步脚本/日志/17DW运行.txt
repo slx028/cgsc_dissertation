@@ -1,0 +1,35 @@
+=== 17DW 第七节描述统计（1335 多阶 + 85 单期双口径）===
+运行时间：2026-11-14 23:56:46
+
+多阶节点表 1335 行；关系记录 2383 行
+边表列名：id | label | source | target
+起点 id 样例：A000291,A000291,A000291
+无向图：节点 1335；边 2033；孤立节点 0
+
+1335 无向度：均值 3.05；sd 7.35；偏度 8.75；max 139（马祖道一）；度=1 占比 66.29%
+1335 有向总度：均值 3.57；sd 9.25；偏度 9.13；max 163（马祖道一）；总度=1 占比 60.22%
+幂律：无向度 xmin 23 alpha 3.0928 KS 0.0523；有向总度 xmin=1 alpha 2.78
+
+85 节点表 85 行；edges_746 746 行
+D2 无向：节点 85；边 352；澄观度 84；德宗度 44
+D2 度：均值 8.282；sd 10.84；偏度 4.65；max 84
+
+约束系数（85 无向图，含澄观）: 僧人0.5496n=46；官员0.2843n=30；皇帝0.2000n=9
+澄观约束 0.0461；全网比其更低者 0 个
+
+D1/D2 指标对照：边数（记录数） | 746 | 352 | -52.8%；密度 | 0.1045 | 0.0986 | -5.6%；聚类系数 | 0.2831 | 0.2831 | 0.0%；平均路径长度 | 2.100 | 1.901 | -9.5%；直径 | 5 | 2 | -60.0%
+密度三算法：标准方式（分母不同）=-5.6%；统一分母（均用无向分母）=-52.8%；边数比例=52.8%
+Kendall tau（D1 总度 vs D2 度）= 0.8472，n = 85
+Mantel r = 0.8243；p = 0.001（999 次置换）
+互惠：二元组共 352（无向边 352）；单向 154；双向 198；双向占比 56.25%
+
+未能映射到六类的记录数：0
+
+四期压缩率：P1/45/42/6.7%；P2/219/186/15.1%；P3/253/149/41.1%；P4/229/126/45.0%
+
+三维度边数：结构(STR)/455/37.5%；认知(COG)/395/32.6%；关系(REL)/363/29.9%（分母 746 条记录）
+
+=== 产出 ===
+表：tbl-s7-compression.csv / tbl-s7-constraint-identity.csv / tbl-s7-d1d2-metrics.csv / tbl-s7-degree-bins.csv / tbl-s7-degree-stat.csv / tbl-s7-degree-top10.csv / tbl-s7-degree-top20.csv / tbl-s7-density-calc.csv / tbl-s7-dimension-count.csv / tbl-s7-kendall-d1d2.csv / tbl-s7-mantel.csv / tbl-s7-powerlaw.csv / tbl-s7-reciprocity.csv / tbl-s7-relation-direction.csv
+图：fig_s7_chengguan_period_degree.png / fig_s7_degree_hist_1335.png / fig_s7_degree_hist_85.png / fig_s7_four_period_density.png / fig_s7_layer_degree.png / fig_s7_reciprocity.png / fig_s7_relation_direction.png / fig_s7_top20_degree.png
+=== 17DW 完成 ===

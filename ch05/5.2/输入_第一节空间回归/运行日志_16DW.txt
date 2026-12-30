@@ -1,0 +1,318 @@
+
+> say <- function(...) cat(..., "\n", sep = "")
+
+> rd <- function(d, f) read.csv(file.path(d, f), stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8")
+
+> say("=== 16DW 表口径重建（第一节空间回归源）===")
+=== 16DW 表口径重建（第一节空间回归源）===
+
+> ols   <- rd(SRC, "四期OLS.csv")
+
+> hc3   <- rd(SRC, "四期OLS_异方差稳健.csv")
+
+> boot  <- rd(SRC, "四期Bootstrap.csv")
+
+> perm  <- rd(SRC, "四期Permutation.csv")
+
+> dep   <- rd(SRC, "四期空间依赖.csv")
+
+> diag  <- rd(SRC, "四期诊断.csv")
+
+> chow  <- rd(SRC, "Chow断点.csv")
+
+> cross <- rd(SRC, "跨期差异_全部.csv")
+
+> ring  <- rd(SRC, "四期空间圈层.csv")
+
+> morB  <- rd(SRC, "Moran敏感性_带宽.csv")
+
+> morBC <- rd(SRC, "Moran_中介与接近.csv")
+
+> cgidx <- rd(IDX, "澄观四期指标.csv")
+
+> ols_c <- rd(SRC, "四期OLS_道坐标补缺.csv")
+
+> ols_e <- rd(SRC, "四期OLS_剔除澄观.csv")
+
+> ols_a <- rd(SRC, "四期OLS_距长安.csv")
+
+> P <- c("P1", "P2", "P3", "P4")
+
+> stars <- function(p) {
++   ifelse(is.na(p), "", ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", ""))))
++ }
+
+> pp4 <- function(p) {
++   ifelse(is.na(p), "—", ifelse(p == 0, "0.000", ifelse(p < 0.001, sprintf("%.4f", p), sprintf("%.3f", p))))
++ }
+
+> pp <- function(p) {
++   ifelse(is.na(p), "—", ifelse(p < 0.001, "<0.001", sprintf("%.3f", p)))
++ }
+
+> num <- function(x) ifelse(abs(x) >= 0.1, sprintf("%.2f", x), sprintf("%.4f", x))
+
+> cif <- function(lo, hi) sprintf("[%s, %s]", num(lo), num(hi))
+
+> coef <- function(x, p, plus = FALSE) {
++   s <- num(x)
++   if (plus) s <- ifelse(x > 0, paste0("+", s), s)
++   paste0(s, stars(p), " (", pp(p), ")") .... [TRUNCATED] 
+
+> b <- function(s, on) ifelse(on, paste0("**", s, "**"), s)
+
+> w <- function(df, f) write.csv(df, file.path(OUT, f), row.names = FALSE, fileEncoding = "UTF-8")
+
+> # ---------- 1 表1 四期OLS ----------
+> cnames <- c("P1_积累期_738_768", "P2_转型期_769_799", "P3_巅峰期_800_810", "P4_固化期_811_839")
+
+> t1 <- data.frame(
++   变量 = c("截距", "距澄观_km", "是否皇帝", "是否官员", "R²", "Adj.R²", "N", "AIC"),
++   check.names = FALSE
++ )
+
+> for (idx in seq_along(P)) {
++   k <- P[idx]
++   r <- ols[ols$时期 == k, ]
++   hrow <- hc3[hc3$时期 == k, ]
++   hget <- function(item) hrow$估计[match(item .... [TRUNCATED] 
+
+> w(t1, "tbl-表1_四期ols空间回归结果.csv")
+
+> # ---------- 2 表2 距离效应汇总 ----------
+> t2 <- data.frame(时期 = P, check.names = FALSE)
+
+> t2$距离系数 <- num(ols$距离系数)
+
+> t2$p值 <- sprintf("%.3f", ols$距离p)
+
+> t2$稳健SE_p值 <- sprintf("%.3f", hc3$p[match(paste(P, "dist_km"), paste(hc3$时期, hc3$项))])
+
+> t2$Bootstrap_BCa_95_pct_CI <- cif(boot$距离CI下限, boot$距离CI上限)
+
+> t2$Permutation_p_value <- sprintf("%.3f", perm$Permutation_p)
+
+> pp0 <- ols$距离p
+
+> t2$结论 <- ifelse(pp0 < 0.05 & t2$稳健SE_p值 >= 0.05, "常规显著、稳健SE下不显著",
++            ifelse(pp0 < 0.10 & ols$距离p >= 0.05, "边缘、稳健SE下不显著", "不显著"))
+
+> w(t2, "tbl-表2_四期距离效应检验汇总.csv")
+
+> # ---------- 3 表3 皇帝效应 ----------
+> t3 <- data.frame(时期 = P, check.names = FALSE)
+
+> t3$皇帝系数 <- mapply(function(x, p) coef(x, p, TRUE), ols$皇帝系数, ols$皇帝p)
+
+> t3$p值 <- pp(ols$皇帝p)
+
+> t3$BCa_95pct_CI <- cif(boot$皇帝CI下限, boot$皇帝CI上限)
+
+> t3$效应强度 <- c("微弱", "边缘", "极化", "高位回落")
+
+> t3$历史对应 <- c("玄宗、肃宗、代宗之世，澄观尚在游学", "德宗赐号“清凉国师”（799）",
++                  "宪宗金印封“僧统”（810）", "穆宗至文宗，恩礼相续")
+
+> bold <- ols$皇帝p < 0.001
+
+> for (j in c("皇帝系数", "p值", "BCa_95pct_CI", "效应强度")) t3[[j]][bold] <- paste0("**", t3[[j]][bold], "**")
+
+> w(t3, "tbl-表3_皇帝效应四期演化.csv")
+
+> # ---------- 4 表4 官员效应 ----------
+> t4 <- data.frame(时期 = P, check.names = FALSE)
+
+> ok <- !is.na(ols$官员系数)
+
+> t4$官员系数 <- ifelse(ok, mapply(function(x, p) coef(x, p, TRUE), ols$官员系数, ols$官员p), "—")
+
+> t4$p值 <- ifelse(ok, pp(ols$官员p), "—")
+
+> t4$BCa_95pct_CI <- ifelse(ok, cif(boot$官员CI下限, boot$官员CI上限), "—")
+
+> t4$效应方向 <- c("—", "负效应", "正效应（不显著）", "负效应（不显著）")
+
+> t4$网络机制 <- c("无官员节点", "边缘折射（间接连接）", "直接纳入帝网", "网络固化，效应归零")
+
+> bold <- ok & ols$官员p < 0.05
+
+> for (j in c("官员系数", "p值", "BCa_95pct_CI", "效应方向")) t4[[j]][bold] <- paste0("**", t4[[j]][bold], "**")
+
+> w(t4, "tbl-表4_官员效应四期演化.csv")
+
+> # ---------- 5 Bootstrap CI 长表 ----------
+> rows <- list()
+
+> for (i in seq_len(nrow(ols))) {
++   k <- ols$时期[i]; r <- ols[i, ]; br <- boot[i, ]
++   add <- function(v, est, lo, hi) data.frame(时期 = k, 变量 = v, 原始 .... [TRUNCATED] 
+
+> t5 <- do.call(rbind, rows)
+
+> t5$原始估计 <- ifelse(abs(t5$原始估计) >= 1, sprintf("%.3f", t5$原始估计), sprintf("%.4f", t5$原始估计))
+
+> t5$结论 <- ifelse(t5$含零, "不显著",
++            ifelse(t5$变量 == "距澄观_km", "不包含0，然近于零", "显著"))
+
+> t5$含零 <- NULL
+
+> w(t5, "tbl-bootstrap-ci.csv")
+
+> # ---------- 6 Permutation ----------
+> t6 <- data.frame(时期 = P, 观测系数 = sprintf("%.4f", perm$观测系数),
++                  Permutation_p = sprintf("%.3f ..." ... [TRUNCATED] 
+
+> t6$结论 <- ifelse(perm$Permutation_p < 0.05, "显著（置换下）", ifelse(perm$Permutation_p < 0.10, "边缘", "不显著"))
+
+> w(t6, "tbl-permutation.csv")
+
+> # ---------- 7 澄观四期演化 ----------
+> t7 <- data.frame(
++   时期 = cgidx$时期, 唯一邻居数 = cgidx$唯一邻居数, 入度 = cgidx$入度, 出度 = cgidx$出度,
++   Betweenness = sprintf .... [TRUNCATED] 
+
+> w(t7, "tbl-chengguan-evolution.csv")
+
+> # ---------- 8 AIC 比较 ----------
+> t8 <- data.frame(时期 = dep$时期, OLS = sprintf("%.1f", dep$OLS_AIC), SAR = sprintf("%.1f", dep$SAR_AIC),
++           .... [TRUNCATED] 
+
+> t8$最佳模型 <- ifelse(dep$最优 == "SEM", sprintf("SEM（差%.1f，边缘）", dep$OLS_AIC - dep$SEM_AIC), "OLS")
+
+> w(t8, "tbl-表1_四期模型aic比较.csv")
+
+> # ---------- 9 LR ----------
+> t9 <- data.frame(时期 = dep$时期, check.names = FALSE)
+
+> t9$OLS_vs_SAR <- sprintf("LR=%.2f, p=%.3f", dep$SAR_LR, dep$SAR_p)
+
+> t9$OLS_vs_SEM <- ifelse(is.na(dep$SEM_LR), "未收敛", sprintf("LR=%.2f, p=%.3f", dep$SEM_LR, dep$SEM_p))
+
+> t9$结论 <- ifelse(pmax(dep$SAR_p, ifelse(is.na(dep$SEM_p), 0, dep$SEM_p)) < 0.10, "边缘", "无空间依赖")
+
+> w(t9, "tbl-表2_似然比检验lr_test.csv")
+
+> # ---------- 10 SAR Wald ----------
+> t10 <- data.frame(时期 = dep$时期, ρ估计值 = sprintf("%.3f", dep$SAR_rho), ρ标准误 = sprintf("%.3f", dep$SAR_rhoSE),
++   .... [TRUNCATED] 
+
+> w(t10, "tbl-表3_sar模型wald检验.csv")
+
+> # ---------- 11 SEM Wald ----------
+> t11 <- data.frame(时期 = dep$时期, check.names = FALSE)
+
+> t11$λ估计值 <- ifelse(is.na(dep$SEM_lambda), "未收敛", sprintf("%.3f", dep$SEM_lambda))
+
+> t11$λ标准误 <- ifelse(is.na(dep$SEM_lamSE), "—", sprintf("%.3f", dep$SEM_lamSE))
+
+> t11$Wald_Z <- ifelse(is.na(dep$SEM_z), "—", sprintf("%.2f", dep$SEM_z))
+
+> t11$p值 <- ifelse(is.na(dep$SEM_lamP), "—", sprintf("%.3f", dep$SEM_lamP))
+
+> t11$结论 <- ifelse(is.na(dep$SEM_lambda), "λ越界，模型不收敛", "λ不显著")
+
+> w(t11, "tbl-表4_sem模型wald检验.csv")
+
+> # ---------- 12 表5 Moran ----------
+> t12 <- data.frame(时期 = dep$时期, check.names = FALSE)
+
+> t12$Degree <- sprintf("%.3f (%.3f)", dep$Moran_I, dep$Moran_p)
+
+> t12$Betweenness <- sprintf("%.3f (%.3f)", morBC$Bt_I, morBC$Bt_p)
+
+> t12$Closeness <- sprintf("%.3f (%.3f)", morBC$Cl_I, morBC$Cl_p)
+
+> t12$空间特征 <- ifelse(dep$Moran_I > 0 & dep$Moran_p < 0.05, "正自相关", "无正自相关")
+
+> w(t12, "tbl-表5_四期moran.csv")
+
+> # ---------- 13 圈层 ----------
+> t13 <- data.frame(时期 = ring$时期, 长安圈 = ring$长安150km内, 五台山圈 = ring$五台山150km内,
++                   有效样本 = ring$有效样本, ch .... [TRUNCATED] 
+
+> w(t13, "tbl-圈层分布.csv")
+
+> # ---------- 14 三带宽 Moran ----------
+> t14 <- data.frame(时期 = morB$时期, check.names = FALSE)
+
+> t14$b_300 <- sprintf("%.3f (%.3f)", morB$I_b300, morB$p_b300)
+
+> t14$b_800 <- sprintf("%.3f (%.3f)", morB$I_b800, morB$p_b800)
+
+> t14$b_1500 <- sprintf("%.3f (%.3f)", morB$I_b1500, morB$p_b1500)
+
+> w(t14, "tbl-表6_敏感性分析_不同带宽的moran.csv")
+
+> # ---------- 15 模型诊断 ----------
+> t15 <- data.frame(时期 = diag$时期, Shapiro_W = sprintf("%.3f", diag$Shapiro_W),
++                   Shapiro_p = forma .... [TRUNCATED] 
+
+> w(t15, "tbl-model-diagnostics.csv")
+
+> # ---------- 16 HC3 ----------
+> nm <- c("(Intercept)" = "截距", "dist_km" = "距澄观_km", "emperor" = "是否皇帝", "official" = "是否官员")
+
+> t16 <- data.frame(时期 = hc3$时期, 变量 = nm[hc3$项], 估计 = ifelse(abs(hc3$估计) >= 1, sprintf("%.3f", hc3$估计), sprintf("%.4f", hc3$估计)),
++                    .... [TRUNCATED] 
+
+> bold <- hc3$p < 0.001
+
+> t16$HC3_p[bold] <- paste0("**", t16$HC3_p[bold], "**")
+
+> w(t16, "tbl-heteroskedasticity.csv")
+
+> # ---------- 17 White/BP ----------
+> t17 <- data.frame(时期 = diag$时期, BP_p = sprintf("%.3f", diag$BP_p), White统计量 = sprintf("%.3f", diag$White统计量),
+ .... [TRUNCATED] 
+
+> t17$结论 <- ifelse(diag$White_p < 0.05, "有异方差", ifelse(diag$White_p < 0.10, "边缘", "无异方差"))
+
+> w(t17, "tbl-white-test.csv")
+
+> # ---------- 18 Chow ----------
+> t18 <- data.frame(断点 = chow$断点, F统计量 = sprintf("%.3f", chow$F), df1 = chow$df1, df2 = chow$df2,
++                  .... [TRUNCATED] 
+
+> t18$结论 <- ifelse(chow$p < 0.05, "断点在，惟弱", "无结构性断点")
+
+> bold <- chow$p < 0.05
+
+> for (j in c("断点", "F统计量", "p值", "结论")) t18[[j]][bold] <- paste0("**", t18[[j]][bold], "**")
+
+> w(t18, "tbl-表1_chow结构性断点检验.csv")
+
+> # ---------- 19 跨期差异 ----------
+> t19 <- data.frame(对比 = sub("-", "→", cross$比较), 变量 = cross$变量, check.names = FALSE)
+
+> t19$差异估计 <- ifelse(abs(cross$差异估计) >= 1, sprintf("%.3f", cross$差异估计), sprintf("%.4f", cross$差异估计))
+
+> t19$Bootstrap_SE <- ifelse(abs(cross$SE) >= 1, sprintf("%.3f", cross$SE), sprintf("%.4f", cross$SE))
+
+> t19$BCa_95_CI <- ifelse(is.na(cross$CI下限), NA, cif(cross$CI下限, cross$CI上限))
+
+> t19$结论 <- cross$显著
+
+> bold <- !is.na(cross$显著) & cross$显著 == "显著"
+
+> for (j in c("差异估计", "BCa_95_CI", "结论")) t19[[j]][bold] <- paste0("**", t19[[j]][bold], "**")
+
+> t19 <- t19[!is.na(cross$差异估计), ]
+
+> w(t19, "tbl-表2_bootstrap跨期系数差异.csv")
+
+> # ---------- 20-22 三种重估 ----------
+> mk <- function(df, distname) {
++   dc <- grep("系数", names(df), value = TRUE)[1]
++   dp <- grep("p$|p(?= )", nam .... [TRUNCATED] 
+
+> t20 <- mk(ols_c, "距离系数"); w(t20, "tbl-表1_道坐标补缺口径.csv")
+
+> t21 <- mk(ols_e, "距离系数"); w(t21, "tbl-表2_剔除澄观.csv")
+
+> t22 <- mk(ols_a, "距长安系数"); w(t22, "tbl-表3_距长安锚点.csv")
+
+> say("\n已生成 22 张展示 CSV → ", OUT)
+
+已生成 22 张展示 CSV → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号
+
+> sink()

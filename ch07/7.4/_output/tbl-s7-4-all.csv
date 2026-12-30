@@ -1,0 +1,10 @@
+"参数","M0_空模型","M1_同质性","M2_接收者","M3_二元身份","M4_综合","M5_度分布","M6_同质性稳健"
+"edges","-4.906","-5.351","-4.934","-5.960","-2.347","-5.510","-5.217"
+"nodematch.身份",NA,"0.666",NA,NA,"0.809",NA,"1.018"
+"nodeifactor.身份.僧人",NA,NA,"0.019",NA,"-0.754",NA,"-0.537"
+"nodeifactor.身份.官员",NA,NA,"0.202",NA,"0.227",NA,"0.389"
+"nodeifactor.身份.皇帝",NA,NA,"0.202",NA,"0.227",NA,"0.389"
+"nodecov.is_monk",NA,NA,NA,"0.684",NA,NA,NA
+"nodecov.is_official",NA,NA,NA,"-0.202",NA,NA,NA
+"gwodeg.fixed.0.5",NA,NA,NA,NA,"-5.498","-5.196",NA
+"gwideg.fixed.0.5",NA,NA,NA,NA,NA,"4.943",NA

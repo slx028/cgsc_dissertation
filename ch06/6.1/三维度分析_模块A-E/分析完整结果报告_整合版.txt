@@ -1,0 +1,297 @@
+
+> cat("=====================================================\n")
+=====================================================
+
+> cat("澄观社会资本网络完整分析结果报告（整合版）\n")
+澄观社会资本网络完整分析结果报告（整合版）
+
+> cat("=====================================================\n\n")
+=====================================================
+
+
+> cat("【数据来源】\n")
+【数据来源】
+
+> cat(sprintf("  结构边(STR): %d\n", nrow(str_edges)))
+  结构边(STR): 455
+
+> cat(sprintf("  关系边(REL): %d\n", nrow(rel_edges)))
+  关系边(REL): 363
+
+> cat(sprintf("  认知边(COG): %d\n", nrow(cog_edges)))
+  认知边(COG): 395
+
+> cat(sprintf("  节点数: %d\n", nrow(node_attrs)))
+  节点数: 85
+
+> cat("\n【网络构建】\n")
+
+【网络构建】
+
+> cat(sprintf("  结构网络: %d 节点, %d 边\n", igraph::vcount(net_str), igraph::ecount(net_str)))
+  结构网络: 85 节点, 455 边
+
+> cat(sprintf("  关系网络: %d 节点, %d 边\n", igraph::vcount(net_rel), igraph::ecount(net_rel)))
+  关系网络: 85 节点, 363 边
+
+> cat(sprintf("  认知网络: %d 节点, %d 边\n", igraph::vcount(net_cog), igraph::ecount(net_cog)))
+  认知网络: 85 节点, 395 边
+
+> cat("\n【澄观排名】\n")
+
+【澄观排名】
+
+> if(nrow(chengguan) > 0){
++     cat(sprintf("  结构维度度数: 第%d名\n", cg_rank_str_deg))
++     cat(sprintf("  关系维度度数: 第%d名\n", cg_rank_rel_deg))
++     cat(s .... [TRUNCATED] 
+  结构维度度数: 第4名
+  关系维度度数: 第1名
+  认知维度度数: 第1名
+  总体度数: 第1名
+
+> cat("\n【回归模型】\n")
+
+【回归模型】
+
+> for(n in names(results_list)){
++     cat(sprintf("\n--- %s ---\n", n))
++     print(summary(results_list[[n]]))
++ }
+
+--- total_deg ---
+
+Call:
+lm(formula = total_deg ~ STR_deg + REL_deg + COG_deg, data = centrality_df)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-2.284e-13  6.910e-16  1.701e-15  3.262e-15  1.021e-13 
+
+Coefficients:
+             Estimate Std. Error   t value Pr(>|t|)    
+(Intercept) 4.624e-15  3.749e-15 1.233e+00    0.221    
+STR_deg     1.000e+00  1.999e-16 5.002e+15   <2e-16 ***
+REL_deg     1.000e+00  9.684e-16 1.033e+15   <2e-16 ***
+COG_deg     1.000e+00  9.328e-16 1.072e+15   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.829e-14 on 81 degrees of freedom
+Multiple R-squared:      1,	Adjusted R-squared:      1 
+F-statistic: 1.215e+32 on 3 and 81 DF,  p-value: < 2.2e-16
+
+
+--- str_deg ---
+
+Call:
+lm(formula = STR_deg ~ REL_deg + COG_deg, data = centrality_df)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-11.252  -9.374  -2.937   3.435  82.021 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  9.21800    1.80321   5.112 2.05e-06 ***
+REL_deg     -0.04444    0.53484  -0.083    0.934    
+COG_deg      0.20093    0.51472   0.390    0.697    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 15.62 on 82 degrees of freedom
+Multiple R-squared:  0.07077,	Adjusted R-squared:  0.0481 
+F-statistic: 3.122 on 2 and 82 DF,  p-value: 0.04933
+
+
+--- rel_deg ---
+
+Call:
+lm(formula = REL_deg ~ STR_deg + COG_deg, data = centrality_df)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-18.4217  -1.3993   0.4221   0.7699  11.3347 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.317630   0.426092  -0.745    0.458    
+STR_deg     -0.001894   0.022800  -0.083    0.934    
+COG_deg      0.955345   0.013591  70.295   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 3.226 on 82 degrees of freedom
+Multiple R-squared:  0.9848,	Adjusted R-squared:  0.9844 
+F-statistic:  2657 on 2 and 82 DF,  p-value: < 2.2e-16
+
+
+--- cog_deg ---
+
+Call:
+lm(formula = COG_deg ~ STR_deg + REL_deg, data = centrality_df)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-11.8101  -0.7172  -0.4898   1.4067  19.1239 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 0.400816   0.441637   0.908    0.367    
+STR_deg     0.009232   0.023649   0.390    0.697    
+REL_deg     1.029655   0.014648  70.295   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 3.349 on 82 degrees of freedom
+Multiple R-squared:  0.9848,	Adjusted R-squared:  0.9845 
+F-statistic:  2662 on 2 and 82 DF,  p-value: < 2.2e-16
+
+
+--- total_bet ---
+
+Call:
+lm(formula = total_bet ~ STR_bet + REL_bet + COG_bet, data = centrality_df)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-1.383e-15  6.600e-18  8.850e-18  8.850e-18  4.770e-16 
+
+Coefficients:
+             Estimate Std. Error   t value Pr(>|t|)    
+(Intercept) 3.011e-18  1.870e-17 1.610e-01    0.873    
+STR_bet     1.000e+00  9.791e-16 1.021e+15   <2e-16 ***
+REL_bet     1.000e+00  2.281e-15 4.383e+14   <2e-16 ***
+COG_bet     1.000e+00  2.481e-15 4.030e+14   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.646e-16 on 81 degrees of freedom
+Multiple R-squared:      1,	Adjusted R-squared:      1 
+F-statistic: 3.242e+31 on 3 and 81 DF,  p-value: < 2.2e-16
+
+
+--- str_bet ---
+
+Call:
+lm(formula = STR_bet ~ REL_bet + COG_bet, data = centrality_df)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.024843 -0.003516 -0.003516 -0.002646  0.125711 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.003516   0.002073   1.696 0.093706 .  
+REL_bet      0.863697   0.238986   3.614 0.000519 ***
+COG_bet     -0.744318   0.267519  -2.782 0.006697 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.01857 on 82 degrees of freedom
+Multiple R-squared:  0.4889,	Adjusted R-squared:  0.4764 
+F-statistic: 39.21 on 2 and 82 DF,  p-value: 1.122e-12
+
+
+--- rel_bet ---
+
+Call:
+lm(formula = REL_bet ~ STR_bet + COG_bet, data = centrality_df)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.033665 -0.001093 -0.000982 -0.000982  0.052845 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 0.0009815  0.0008986   1.092 0.277938    
+STR_bet     0.1590789  0.0440174   3.614 0.000519 ***
+COG_bet     1.0790982  0.0150048  71.917  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.007969 on 82 degrees of freedom
+Multiple R-squared:  0.9913,	Adjusted R-squared:  0.9911 
+F-statistic:  4655 on 2 and 82 DF,  p-value: < 2.2e-16
+
+
+--- cog_bet ---
+
+Call:
+lm(formula = COG_bet ~ STR_bet + REL_bet, data = centrality_df)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.04902  0.00096  0.00096  0.00106  0.03021 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.0009597  0.0008255  -1.163   0.2484    
+STR_bet     -0.1158927  0.0416536  -2.782   0.0067 ** 
+REL_bet      0.9122368  0.0126846  71.917   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.007327 on 82 degrees of freedom
+Multiple R-squared:  0.9908,	Adjusted R-squared:  0.9905 
+F-statistic:  4392 on 2 and 82 DF,  p-value: < 2.2e-16
+
+
+> cat("\n\n【稳健性检验】\n")
+
+
+【稳健性检验】
+
+> cat("模型1稳健标准误:\n")
+模型1稳健标准误:
+
+> print(model_total_robust)
+
+t test of coefficients:
+
+              Estimate Std. Error    t value Pr(>|t|)    
+(Intercept) 4.6242e-15 4.4474e-15 1.0397e+00   0.3016    
+STR_deg     1.0000e+00 1.1047e-16 9.0525e+15   <2e-16 ***
+REL_deg     1.0000e+00 1.3133e-15 7.6146e+14   <2e-16 ***
+COG_deg     1.0000e+00 1.2830e-15 7.7944e+14   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+> cat("\n\n【输出文件列表】\n")
+
+
+【输出文件列表】
+
+> output_files <- list.files(output_dir, pattern = "整合版", full.names = FALSE)
+
+> for(f in output_files){
++     cat(sprintf("  - %s\n", f))
++ }
+  - ANOVA结果_整合版.csv
+  - BESM_总体度数回归_整合版.csv
+  - 澄观vs官员均值_雷达图_整合版.png
+  - 澄观vs皇帝均值_雷达图_整合版.png
+  - 澄观vs全体均值_雷达图_整合版.png
+  - 澄观vs僧人均值_雷达图_整合版.png
+  - 澄观倍数对比表_整合版.csv
+  - 澄观三维度雷达图_ggplot2_整合版.png
+  - 澄观三维度雷达图_整合版.png
+  - 分析完整结果报告_整合版.txt
+  - 共线性诊断VIF_整合版.csv
+  - 回归系数汇总_完整版_整合版.csv
+  - 回归系数汇总_整合版.csv
+  - 模型2_回归诊断图_整合版.png
+  - 模型3_回归诊断图_整合版.png
+  - 模型4_回归诊断图_整合版.png
+  - 三维度TOP20热力图_整合版.png
+  - 三维度回归结果表_整合版.html
+  - 三维度回归系数图_整合版.png
+  - 三维度散点图_整合版.png
+  - 三维度相关性矩阵_整合版.csv
+  - 三维度相关性热力图_整合版.png
+  - 三维度箱线图_整合版.png
+  - 三维度中心性完整数据_整合版.csv
+  - 身份类型三维度箱线图_整合版.png
+
+> sink()

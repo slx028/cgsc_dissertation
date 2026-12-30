@@ -1,0 +1,252 @@
+
+
+processing file: ch08-动态演化.qmd
+1/187                                     
+2/187 [setup-ch08]                        
+3/187                                     
+4/187 [tbl-preamble-four-period]          
+5/187                                     
+6/187 [tbl-preamble-transition]           
+7/187                                     
+8/187 [fig-ch08-chapter-map]              
+9/187                                     
+10/187 [tbl-tergm-vs-ergm]                 
+11/187                                     
+12/187 [fig-estimation-flow]               
+13/187                                     
+14/187 [fig-structural-params]             
+15/187                                     
+16/187 [fig-memory-param]                  
+17/187                                     
+18/187 [fig-s8-1-scale]                    
+19/187                                     
+20/187 [fig-ch08-four-periods-overview]    
+21/187                                     
+22/187 [tbl-tergm-model-design]            
+23/187                                     
+24/187 [tbl-tergm-compare]                 
+25/187                                     
+26/187 [fig-s8-1-aic]                      
+27/187                                     
+28/187 [tbl-gof-results]                   
+29/187                                     
+30/187 [fig-s8-1-gof]                      
+31/187                                     
+32/187 [tbl-chengguan-or]                  
+33/187                                     
+34/187 [fig-tergm-chengguan]               
+35/187                                     
+36/187 [fig-s8-1-chengguan-period]         
+37/187                                     
+38/187 [tbl-official-or]                   
+39/187                                     
+40/187 [tbl-monk-or]                       
+41/187                                     
+42/187 [tbl-tergm-diwang]                  
+43/187                                     
+44/187 [tbl-tergm-memory-model3]           
+45/187                                     
+46/187 [fig-persistence-curve]             
+47/187                                     
+48/187 [fig-bootstrap-memory]              
+49/187                                     
+50/187 [tbl-persistence-rates]             
+51/187                                     
+52/187 [fig-persistence-trend]             
+53/187                                     
+54/187 [tbl-core-vs-periphery]             
+55/187                                     
+56/187 [tbl-memory-robustness]             
+57/187                                     
+58/187 [tbl-tergm-aic-diss]                
+59/187                                     
+60/187 [fig-diwang-buhuai]                 
+61/187                                     
+62/187 [tbl-weighted-rules]                
+63/187                                     
+64/187 [tbl-tergm-weighted-results]        
+65/187                                     
+66/187 [fig-s8-3-weighted-coef]            
+67/187                                     
+68/187 [tbl-scheme-comparison]             
+69/187                                     
+70/187 [tbl-gof-schemeB]                   
+71/187                                     
+72/187 [fig-s8-3-gof-saturation]           
+73/187                                     
+74/187 [tbl-method-warning]                
+75/187                                     
+76/187 [tbl-dimension-transfer]            
+77/187                                     
+78/187 [fig-s8-3-dim-share]                
+79/187                                     
+80/187 [tbl-s8-3-mutual]                   
+81/187                                     
+82/187 [fig-s8-3-dim-transfer]             
+83/187                                     
+84/187 [tbl-s8-3-dim-source]               
+85/187                                     
+86/187 [tbl-transfer-diwang]               
+87/187                                     
+88/187 [tbl-separation-diagnosis]          
+89/187                                     
+90/187 [tbl-solution-limitation]           
+91/187                                     
+92/187 [tbl-separation-claims]             
+93/187                                     
+94/187 [tbl-model-a-vs-b]                  
+95/187                                     
+96/187 [tbl-saturation-cv]                 
+97/187                                     
+98/187 [tbl-analysis-levels-tergm]         
+99/187                                     
+100/187 [tbl-huayan-three-levels]           
+101/187                                     
+102/187 [tbl-s8-cross-check]                
+103/187                                     
+104/187 [tbl-s8-cross-counts]               
+105/187                                     
+106/187 [tbl-internal-checks]               
+107/187                                     
+108/187 [tbl-three-level-nengsuo]           
+109/187                                     
+110/187 [fig-ch08-nengsuo-cycle]            
+111/187                                     
+112/187 [tbl-diwang-ten-levels]             
+113/187                                     
+114/187 [tbl-tergm-fajie-interpretation]    
+115/187                                     
+116/187 [tbl-buddhist-sociology-four-stages]
+117/187                                     
+118/187 [fig-ch08-four-stages-timeline]     
+119/187                                     
+120/187 [tbl-ch08-summary-structure]        
+121/187                                     
+122/187 [tbl-s8-6-weight-top12]             
+123/187                                     
+124/187 [tbl-s8-6-dim-summary]              
+125/187                                     
+126/187 [tbl-s8-10-code-cross]              
+127/187                                     
+128/187 [tbl-s8-10-weight-schemes]          
+129/187                                     
+130/187 [fig-s8-10-weight-schemes]          
+131/187                                     
+132/187 [tbl-s8-6-total-evolution]          
+133/187                                     
+134/187 [fig-s8-6-total-evolution]          
+135/187                                     
+136/187 [tbl-s8-6-four-period-metrics]      
+137/187                                     
+138/187 [fig-s8-6-density]                  
+139/187                                     
+140/187 [tbl-s8-6-dim-proportion]           
+141/187                                     
+142/187 [fig-s8-6-dim-proportion]           
+143/187                                     
+144/187 [tbl-s8-6-node-type-comp]           
+145/187                                     
+146/187 [fig-s8-6-node-type]                
+147/187                                     
+148/187 [tbl-s8-6-centrality-comparison]    
+149/187                                     
+150/187 [fig-s8-6-chengguan-centrality]     
+151/187                                     
+152/187 [tbl-s8-6-triangles]                
+153/187                                     
+154/187 [fig-s8-6-triangles]                
+155/187                                     
+156/187 [tbl-s8-6-hypotheses]               
+157/187                                     
+158/187 [tbl-s8-6-three-lens]               
+159/187                                     
+160/187 [tbl-s8-6-dim-crosswalk]            
+161/187                                     
+162/187 [tbl-s8-9-design]                   
+163/187                                     
+164/187 [tbl-s8-9-pooled]                   
+165/187                                     
+166/187 [tbl-s8-9-persist-prob]             
+167/187                                     
+168/187 [tbl-s8-9-transition]               
+169/187                                     
+170/187 [fig-s8-9-cg-forest]                
+171/187                                     
+172/187 [tbl-s8-9-dim]                      
+173/187                                     
+174/187 [fig-s8-9-persist]                  
+175/187                                     
+176/187 [tbl-s8-10-boot-summary]            
+177/187                                     
+178/187 [fig-s8-10-boot-ci]                 
+179/187                                     
+180/187 [tbl-s8-10-drop-chengguan]          
+181/187                                     
+182/187 [tbl-s8-10-two-schemes]             
+183/187                                     
+184/187 [tbl-s8-10-gof-recheck]             
+185/187                                     
+186/187 [fig-ch08-summary-map]              
+187/187                                     
+output file: ch08-动态演化.knit.md
+
+pandoc 
+  to: docx
+  from: markdown+autolink_bare_uris
+  output-file: ch08-动态演化.docx
+  default-image-extension: png
+  toc: true
+  toc-depth: 3
+  number-sections: false
+  reference-doc: custom-reference.docx
+  css:
+    - custom-docx.scss
+  variables: {}
+  
+metadata
+  crossref:
+    chapters: true
+    fig-title: 图
+    tbl-title: 表
+    fig-prefix: 图
+    tbl-prefix: 表
+  bibliography:
+    - references.bib
+  csl: chinese-author-date.csl
+  engines:
+    - path: C:\Users\31727\AppData\Local\Programs\Quarto\share\extension-subtrees\julia-engine\_extensions\julia-engine\julia-engine.js
+  tbl-cap-location: top
+  tbl-align: center
+  
+[WARNING] Citeproc: citation tbl not found
+postprocess ch01-导论：真界缘起.docx: 图题 1796, 拍平表 0, 补三线 0
+postprocess ch01_背景网络口径改动记录_20261109.docx: 图题 108, 拍平表 0, 补三线 0
+postprocess ch02-part1.docx: 图题 2864, 拍平表 0, 补三线 0
+postprocess ch02-part2.docx: 图题 1291, 拍平表 0, 补三线 0
+postprocess ch02-part3.docx: 图题 3064, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.bak_cumul_20261120_2131.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.bak_dens_20261120_2132.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch02-帝网诠释框架.docx: 图题 7215, 拍平表 0, 补三线 0
+postprocess ch03.docx: 图题 3133, 拍平表 0, 补三线 0
+postprocess ch04-part1.docx: 图题 645, 拍平表 0, 补三线 0
+postprocess ch04-part2.docx: 图题 1787, 拍平表 0, 补三线 0
+postprocess ch04-part3.docx: 图题 2258, 拍平表 0, 补三线 0
+postprocess ch04-研究对象.docx: 图题 4686, 拍平表 0, 补三线 0
+postprocess ch05-GIS.docx: 图题 11102, 拍平表 0, 补三线 0
+postprocess ch05-part1.docx: 图题 4517, 拍平表 0, 补三线 0
+postprocess ch05-part2.docx: 图题 2622, 拍平表 0, 补三线 0
+postprocess ch05-part3.docx: 图题 3967, 拍平表 0, 补三线 0
+postprocess ch06-part1.docx: 图题 1325, 拍平表 0, 补三线 0
+postprocess ch06-part2.docx: 图题 2757, 拍平表 0, 补三线 0
+postprocess ch06-part3.docx: 图题 1192, 拍平表 0, 补三线 0
+postprocess ch06-维度结构.docx: 图题 5270, 拍平表 0, 补三线 0
+postprocess ch07-形成机制.docx: 图题 3495, 拍平表 0, 补三线 0
+postprocess ch08-动态演化.docx: 图题 3991, 拍平表 61, 补三线 62
+postprocess ch08-第九节-可分模型复核.docx: 图题 335, 拍平表 0, 补三线 0
+postprocess ch09-影响机制.docx: 图题 2367, 拍平表 0, 补三线 0
+postprocess ch10-discussion-conclusion.docx: 图题 357, 拍平表 0, 补三线 0
+postprocess index.docx: 图题 130, 拍平表 0, 补三线 0
+postprocess_docx: 图题 86704, 拍平表 61, 补三线 62
+
+Output created: _output_single\ch08-动态演化.docx
+

@@ -1,0 +1,79 @@
+
+> say <- function(...) cat(..., "\n", sep = "")
+
+> rd <- function(f) read.csv(file.path(SRC, f), stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8")
+
+> say("=== 18DW ERGM 三模型组表口径重建 ===")
+=== 18DW ERGM 三模型组表口径重建 ===
+
+> fit <- rd("三模型AIC与拟合.csv")
+
+> co  <- rd("三模型系数.csv")
+
+> fit$模型 <- as.character(fit$模型); co$模型 <- as.character(co$模型)
+
+> w <- function(df, f) write.csv(df, file.path(OUT, f), row.names = FALSE, fileEncoding = "UTF-8")
+
+> lab_model <- c(A = "A（最简）", B = "B（扩展）", C = "C（完整）")
+
+> lab_item <- c("edges" = "edges", "mutual" = "mutual",
++               "gwesp.OTP.fixed.0.25" = "gwesp", "nodematch.is_monk" = "nodematch.僧人",
++      .... [TRUNCATED] 
+
+> stars <- function(p) ifelse(is.na(p), "", ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", ""))))
+
+> p4 <- function(p) ifelse(is.na(p), "—", ifelse(p < 0.0001, "<0.0001", sprintf("%.3f", p)))
+
+> # ---------- 1 tbl-ergm-model-selection ----------
+> best_aic <- fit$模型[which.min(fit$AIC)]
+
+> best_bic <- fit$模型[which.min(fit$BIC)]
+
+> t1 <- data.frame(模型 = lab_model[fit$模型], AIC = sprintf("%.1f", fit$AIC), BIC = sprintf("%.1f", fit$BIC),
++                  参数数 = fit$参数数,
++         .... [TRUNCATED] 
+
+> w(t1, "tbl-ergm-model-selection.csv")
+
+> # ---------- 2 tbl-ergm-full-coef（模型C，八项） ----------
+> cC <- co[co$模型 == "C", ]
+
+> t2 <- data.frame(变量 = lab_item[cC$项], 估计值 = sprintf("%.3f", cC$估计值),
++                  标准误 = sprintf("%.3f", cC$标准误), z值 = sprintf("%.2f", cC$z值),
+ .... [TRUNCATED] 
+
+> w(t2, "tbl-ergm-full-coef.csv")
+
+> # ---------- 3 tbl-coef-stability（五变量 × 三模型） ----------
+> vs <- c("edgecov.geo_pol", "edgecov.cg_geo", "edgecov.city", "edgecov.circuit", "nodematch ..." ... [TRUNCATED] 
+
+> gv <- function(v, m) {
++   x <- co$估计值[co$模型 == m & co$项 == v]
++   if (length(x) == 0) NA_real_ else x
++ }
+
+> fmt <- function(x) ifelse(is.na(x), "—", sprintf("%.3f", x))
+
+> sign_cn <- function(x) ifelse(is.na(x), "—", ifelse(x < 0, "负", "正"))
+
+> t3 <- data.frame(变量 = lab_item[vs], check.names = FALSE)
+
+> for (m in c("A", "B", "C")) t3[[paste0("模型", m)]] <- fmt(vapply(vs, gv, numeric(1), m = m))
+
+> t3$方向稳定性 <- vapply(vs, function(v) {
++   paste(vapply(c("A", "B", "C"), function(m) sign_cn(gv(v, m)), character(1)), collapse = "→")
++ }, character .... [TRUNCATED] 
+
+> w(t3, "tbl-coef-stability.csv")
+
+> say("\n已生成 3 张展示 CSV → ", OUT)
+
+已生成 3 张展示 CSV → D:/cgsc_dissertation/_code chapter/ch05/5/output_按表号
+
+> say("核对：AIC ", paste(t1$AIC, collapse = "/"), "；BIC ", paste(t1$BIC, collapse = "/"), "；最优 ", best_aic)
+核对：AIC 2068.4/2071.1/2069.3；BIC 2109.7/2119.2/2124.3；最优 A
+
+> say("核对：模型C geo_pol ", fmt(gv("edgecov.geo_pol", "C")), "；cg_geo ", fmt(gv("edgecov.cg_geo", "C")))
+核对：模型C geo_pol -0.273；cg_geo 0.333
+
+> sink()

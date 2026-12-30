@@ -1,0 +1,31 @@
+节点表：85 行；edges_746：746 行；edges_352：352 行
+746 记录口径：去重无向边 352 条；有边节点 85 个；密度 0.0986
+352 唯一关系口径：去重无向边 352 条；有边节点 85 个；密度 0.0986
+
+澄观（MO00）
+  746：Degree 84、Constraint 0.0461、Effective Size 77.619、SHA 74.038
+  352：Degree 84、Constraint 0.0461、Effective Size 77.619、SHA 74.038
+
+全网均值  746：Constraint 0.419、ES 4.194
+全网均值  352：Constraint 0.419、ES 4.194
+      口径 层级 节点数 平均Constraint 平均有效规模 平均SHA
+1  746记录  0阶      1         0.0461       77.619  74.038
+2  746记录  1阶     84         0.4234        3.320   2.529
+3  746记录  2阶      0            NaN          NaN     NaN
+4  746记录  3阶      0            NaN          NaN     NaN
+5  746记录 3+阶      0            NaN          NaN     NaN
+6  352关系  0阶      1         0.0461       77.619  74.038
+7  352关系  1阶     84         0.4234        3.320   2.529
+8  352关系  2阶      0            NaN          NaN     NaN
+9  352关系  3阶      0            NaN          NaN     NaN
+10 352关系 3+阶      0            NaN          NaN     NaN
+                                          指标 746 记录 352 关系
+1                         Degree（唯一邻居数）  84.0000  84.0000
+2                                   Constraint   0.0461   0.0461
+3                               Effective Size  77.6190  77.6190
+4                               结构洞优势 SHA  74.0380  74.0380
+5                         全网 Constraint 均值   0.4190   0.4190
+6                            全网 有效规模均值   4.1940   4.1940
+7 结构洞优势节点数（Constraint<均值且ES>均值）  14.0000  14.0000
+
+输出：D:/cgsc_dissertation/_code chapter/ch05/5.1/_output/output_结构洞双口径；D:/cgsc_dissertation/_code chapter/ch05/5.1/_output

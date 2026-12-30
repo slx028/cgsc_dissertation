@@ -1,0 +1,312 @@
+
+> say <- function(...) cat(..., "\n", sep = "")
+
+> suppressPackageStartupMessages({
++   library(readxl); library(sna); library(igraph)
++ })
+
+> set.seed(20261114)
+
+> say("=== 16DW 第六节 四期 MRQAP 与制度性空间超越（85 节点口径）===")
+=== 16DW 第六节 四期 MRQAP 与制度性空间超越（85 节点口径）===
+
+> say("源数据：", basename(XL), "；映射：", basename(MAP))
+源数据：nodes85+edges(p1-p4).xlsx；映射：ch01_关系类型_66to6_映射.csv
+
+> say("运行时间：", format(Sys.time(), "%Y-%m-%d %H:%M:%S"))
+运行时间：2026-11-14 22:48:19
+
+> # ---------- 1. 源数据 ----------
+> nd <- as.data.frame(readxl::read_excel(XL, sheet = "nodes_total"))
+
+> co <- as.data.frame(readxl::read_excel(XL, sheet = "nodes_坐标"))
+
+> mp <- read.csv(MAP, fileEncoding = "UTF-8", check.names = FALSE, stringsAsFactors = FALSE)
+
+> PERIODS <- c("P1", "P2", "P3", "P4")
+
+> PYR     <- c(P1 = "738—768", P2 = "769—799", P3 = "800—810", P4 = "811—839")
+
+> say("\n节点表：", nrow(nd), " 行；坐标表：", nrow(co), " 行；映射表：", nrow(mp), " 类")
+
+节点表：85 行；坐标表：85 行；映射表：66 类
+
+> # 六类→三档权重
+> WT <- c(师承法脉 = 3, 请法往来 = 3, 政治系统 = 3, 同门寺务 = 3, 文本著作 = 2, 译场协作 = 1)
+
+> cls_of <- setNames(mp$归入类别, mp$原始关系类型)
+
+> stopifnot(all(cls_of %in% names(WT)))
+
+> # ---------- 2. 工具函数 ----------
+> hav <- function(lo1, la1, lo2, la2) {
++   R <- 6371
++   p1 <- la1 * pi / 180; p2 <- la2 * pi / 180
++   dp <- (la2  .... [TRUNCATED] 
+
+> # 坐标：出生地优先，缺则所属道治所，再缺则该期有效坐标中位数
+> get_xy <- function(ids) {
++   i <- match(ids, co$id)
++   lon <- co$`出生地经度`[i]; lat <- co$`出生地纬度`[i]
++   bad <- is. .... [TRUNCATED] 
+
+> # 对照口径：一律用所属道治所经纬度
+> get_xy_dao <- function(ids) {
++   i <- match(ids, co$id)
++   lon <- co$`所属道_经度`[i]; lat <- co$`所属道_纬度`[i]
++   bad <- is.na(lon) .... [TRUNCATED] 
+
+> # ---------- 3. 四期子网与变量矩阵 ----------
+> res_topo <- list(); res_mrqap <- list(); res_dist <- list()
+
+> for (pk in PERIODS) {
++   say("\n---- ", pk, "（", PYR[[pk]], "）----")
++   nsheet <- paste0(pk, "_nodes"); esheet <- paste0(pk, "_edges")
++   nk <- a .... [TRUNCATED] 
+
+---- P1（738—768）----
+  节点 23；关系记录 45
+  出生地口径：以道治所补 1 人
+  出生地口径：仍缺以期中位数补 1 人
+  道治所口径：缺以期中位数补 1 人
+  有向密度 0.089；平均度 3.91；全局聚类 0.305；澄观度 24；澄观连接均距 出生地 516 km / 道治所 421 km
+  模型1 (3.1s) R2=0.2526
+     Identity b=-0.191 beta=-0.104 p=0.016
+     Time b=0.628 beta=0.173 p=0.000
+     Chengguan b=1.403 beta=0.477 p=0.018
+  模型2 (5.3s) R2=0.2693
+     Identity b=-0.245 beta=-0.134 p=0.004
+     Time b=0.587 beta=0.162 p=0.002
+     Chengguan b=1.339 beta=0.455 p=0.000
+     Geo b=0.272 beta=0.080 p=0.020
+     Circuit b=0.145 beta=0.083 p=0.046
+  模型3 (6.1s) R2=0.2747
+     Identity b=-0.237 beta=-0.130 p=0.004
+     Time b=0.614 beta=0.170 p=0.000
+     Chengguan b=1.433 beta=0.487 p=0.000
+     Geo b=0.409 beta=0.120 p=0.002
+     Circuit b=0.135 beta=0.077 p=0.068
+     CG_Geo b=-0.595 beta=-0.089 p=0.020
+
+---- P2（769—799）----
+  节点 65；关系记录 219
+  出生地口径：以道治所补 1 人
+  出生地口径：仍缺以期中位数补 1 人
+  道治所口径：缺以期中位数补 1 人
+  有向密度 0.053；平均度 6.74；全局聚类 0.304；澄观度 80；澄观连接均距 出生地 909 km / 道治所 823 km
+  模型1 (19.3s) R2=0.2449
+     Identity b=0.004 beta=0.004 p=0.828
+     Time b=0.038 beta=0.025 p=0.474
+     Chengguan b=1.487 beta=0.495 p=0.008
+  模型2 (29.1s) R2=0.2509
+     Identity b=0.005 beta=0.005 p=0.748
+     Time b=0.032 beta=0.021 p=0.514
+     Chengguan b=1.487 beta=0.496 p=0.000
+     Geo b=0.052 beta=0.029 p=0.366
+     Circuit b=0.074 beta=0.055 p=0.024
+  模型3 (33.2s) R2=0.2510
+     Identity b=0.005 beta=0.005 p=0.742
+     Time b=0.031 beta=0.021 p=0.562
+     Chengguan b=1.493 beta=0.497 p=0.000
+     Geo b=0.054 beta=0.030 p=0.416
+     Circuit b=0.074 beta=0.055 p=0.026
+     CG_Geo b=-0.153 beta=-0.009 p=0.192
+
+---- P3（800—810）----
+  节点 57；关系记录 253
+  出生地口径：以道治所补 3 人
+  出生地口径：仍缺以期中位数补 3 人
+  道治所口径：缺以期中位数补 3 人
+  有向密度 0.079；平均度 8.88；全局聚类 0.201；澄观度 80；澄观连接均距 出生地 998 km / 道治所 906 km
+  模型1 (12.1s) R2=0.2044
+     Identity b=-0.211 beta=-0.138 p=0.000
+     Time b=-0.171 beta=-0.091 p=0.144
+     Chengguan b=1.698 beta=0.409 p=0.008
+  模型2 (25s) R2=0.2150
+     Identity b=-0.203 beta=-0.133 p=0.000
+     Time b=-0.177 beta=-0.093 p=0.116
+     Chengguan b=1.719 beta=0.414 p=0.006
+     Geo b=0.292 beta=0.111 p=0.066
+     Circuit b=-0.029 beta=-0.014 p=0.700
+  模型3 (43.9s) R2=0.2154
+     Identity b=-0.202 beta=-0.132 p=0.000
+     Time b=-0.177 beta=-0.094 p=0.088
+     Chengguan b=1.730 beta=0.417 p=0.002
+     Geo b=0.297 beta=0.112 p=0.046
+     Circuit b=-0.029 beta=-0.014 p=0.680
+     CG_Geo b=-0.574 beta=-0.019 p=0.114
+
+---- P4（811—839）----
+  节点 44；关系记录 229
+  出生地口径：以道治所补 3 人
+  出生地口径：仍缺以期中位数补 3 人
+  道治所口径：缺以期中位数补 3 人
+  有向密度 0.121；平均度 10.41；全局聚类 0.222；澄观度 74；澄观连接均距 出生地 1010 km / 道治所 911 km
+  模型1 (14.5s) R2=0.2613
+     Identity b=-0.328 beta=-0.171 p=0.000
+     Time b=-0.322 beta=-0.126 p=0.046
+     Chengguan b=2.041 beta=0.448 p=0.008
+  模型2 (24.3s) R2=0.2752
+     Identity b=-0.307 beta=-0.160 p=0.000
+     Time b=-0.334 beta=-0.130 p=0.036
+     Chengguan b=2.087 beta=0.458 p=0.004
+     Geo b=0.511 beta=0.164 p=0.014
+     Circuit b=-0.207 beta=-0.083 p=0.062
+  模型3 (29.4s) R2=0.2753
+     Identity b=-0.307 beta=-0.160 p=0.000
+     Time b=-0.334 beta=-0.130 p=0.030
+     Chengguan b=2.112 beta=0.463 p=0.000
+     Geo b=0.501 beta=0.160 p=0.014
+     Circuit b=-0.196 beta=-0.079 p=0.096
+     CG_Geo b=-22.071 beta=-0.012 p=0.628
+
+> `%||%` <- function(a, b) if (is.null(a) || is.na(a)) b else a
+
+> # ---------- 4. 汇总导出 ----------
+> topo <- do.call(rbind, res_topo); rownames(topo) <- NULL
+
+> mrq  <- do.call(rbind, res_mrqap); rownames(mrq) <- NULL
+
+> dtab <- do.call(rbind, res_dist); rownames(dtab) <- NULL
+
+> write.csv(topo, file.path(TBL, "tbl-h6-topology.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+
+> write.csv(mrq,  file.path(TBL, "tbl-h6-mrqap.csv"),     row.names = FALSE, fileEncoding = "UTF-8")
+
+> write.csv(dtab, file.path(TBL, "tbl-h6-distance.csv"),  row.names = FALSE, fileEncoding = "UTF-8")
+
+> say("\n=== 表1 四期网络拓扑 ==="); print(topo, row.names = FALSE)
+
+=== 表1 四期网络拓扑 ===
+ 时期    区间 节点数 关系记录数 网络密度 平均度数 全局聚类系数 澄观度数 澄观连接平均距离km_出生地
+   P1 738—768     23         45    0.089     3.91        0.305       24                       516
+   P2 769—799     65        219    0.053     6.74        0.304       80                       909
+   P3 800—810     57        253    0.079     8.88        0.201       80                       998
+   P4 811—839     44        229    0.121    10.41        0.222       74                      1010
+ 澄观连接平均距离km_道治所
+                       421
+                       823
+                       906
+                       911
+
+> say("\n=== 距离统计 ==="); print(dtab, row.names = FALSE)
+
+=== 距离统计 ===
+ 时期    区间 连接数 平均距离km_出生地 中位距离km_出生地 平均距离km_道治所 中位距离km_道治所 澄观连接数
+   P1 738—768     45               479               208               421                 0         24
+   P2 769—799    219               583               608               540               608         80
+   P3 800—810    253               638               642               599               684         80
+   P4 811—839    229               630               531               596               608         74
+ 澄观平均距离km_出生地 澄观中位距离km_出生地 澄观平均距离km_道治所 澄观中位距离km_道治所
+                   516                   239                   421                     0
+                   909                  1090                   823                   978
+                   998                  1113                   906                   978
+                  1010                  1161                   911                   978
+
+> say("\n=== 模型3 地理与交互项 ===")
+
+=== 模型3 地理与交互项 ===
+
+> print(mrq[mrq$模型 == "模型3" & mrq$变量 %in% c("Geo", "CG_Geo", "Chengguan"),
++           c("时期", "变量", "系数b", "标准化beta", "置换p", "R2")], row.names = FALS .... [TRUNCATED] 
+ 时期      变量   系数b 标准化beta 置换p     R2
+   P1 Chengguan   1.433      0.487 0.000 0.2747
+   P1       Geo   0.409      0.120 0.002 0.2747
+   P1    CG_Geo  -0.595     -0.089 0.020 0.2747
+   P2 Chengguan   1.493      0.497 0.000 0.2510
+   P2       Geo   0.054      0.030 0.416 0.2510
+   P2    CG_Geo  -0.153     -0.009 0.192 0.2510
+   P3 Chengguan   1.730      0.417 0.002 0.2154
+   P3       Geo   0.297      0.112 0.046 0.2154
+   P3    CG_Geo  -0.574     -0.019 0.114 0.2154
+   P4 Chengguan   2.112      0.463 0.000 0.2753
+   P4       Geo   0.501      0.160 0.014 0.2753
+   P4    CG_Geo -22.071     -0.012 0.628 0.2753
+
+> # ---------- 5. 图：四期总览 / 距离演化 / 距离箱线 ----------
+> # 5.1 四期总览（2×2 地理网络）
+> png(file.path(OUT, "fig_four_periods_overview.png"), width = 2100, height = .... [TRUNCATED] 
+
+> par(mfrow = c(2, 2), mar = c(3.6, 4.0, 3.0, 1.6))
+
+> for (pk in PERIODS) {
++   nk <- as.data.frame(readxl::read_excel(XL, sheet = paste0(pk, "_nodes")))
++   ek <- as.data.frame(readxl::read_excel(XL, s .... [TRUNCATED] 
+
+> dev.off()
+null device 
+          1 
+
+> # 5.2 距离演化
+> png(file.path(OUT, "fig_distance_evolution.png"), width = 1900, height = 1200, res = 200)
+
+> par(mar = c(5.2, 5.6, 3.6, 2.0))
+
+> ylab_rng <- range(c(dtab$平均距离km_出生地, dtab$澄观平均距离km_出生地,
++                     dtab$澄观平均距离km_道治所)) + c(-120, 120)
+
+> plot(seq_along(PERIODS), dtab$澄观平均距离km_出生地, type = "b", pch = 17, lwd = 2.4,
++      col = "#B03A2E", xaxt = "n", xlim = c(0.8, 4.2), ylim = ylab_rng .... [TRUNCATED] 
+
+> axis(1, at = seq_along(PERIODS),
++      labels = sprintf("%s\n%s", PERIODS, PYR[PERIODS]), cex.axis = 0.9)
+
+> lines(seq_along(PERIODS), dtab$澄观平均距离km_道治所, type = "b", pch = 2, lwd = 1.8,
++       col = "#B03A2E", lty = 2)
+
+> lines(seq_along(PERIODS), dtab$平均距离km_出生地, type = "b", pch = 19, lwd = 2, col = "grey35")
+
+> legend("bottomright",
++        legend = c("澄观连接（出生地口径）", "澄观连接（道治所口径）", "全网连接（出生地口径）"),
++        col = c("#B03A2E", "#B03A2E", "grey35"), pch = c(17 .... [TRUNCATED] 
+
+> dev.off()
+null device 
+          1 
+
+> # 5.3 距离箱线
+> alld <- list()
+
+> for (pk in PERIODS) {
++   ek <- as.data.frame(readxl::read_excel(XL, sheet = paste0(pk, "_edges")))
++   nk <- as.data.frame(readxl::read_excel(XL, s .... [TRUNCATED] 
+
+> png(file.path(OUT, "fig_distance_boxplot.png"), width = 1700, height = 1200, res = 200)
+
+> par(mar = c(5.0, 5.4, 3.4, 2.0))
+
+> boxplot(alld, names = sprintf("%s\n%s", PERIODS, PYR[PERIODS]),
++         col = "grey92", border = "grey30", ylab = "连接地理距离（km）",
++         main = " ..." ... [TRUNCATED] 
+
+> cgd <- list()
+
+> for (pk in PERIODS) {
++   ek <- as.data.frame(readxl::read_excel(XL, sheet = paste0(pk, "_edges")))
++   nk <- as.data.frame(readxl::read_excel(XL, s .... [TRUNCATED] 
+
+> points(rep(seq_along(PERIODS), times = sapply(cgd, length)),
++        unlist(cgd), pch = 16, cex = 0.5, col = "#B03A2E")
+
+> legend("topright", legend = c("全部连接（箱线）", "澄观相关连接（红点）"),
++        pch = c(NA, 16), lty = c(1, NA), col = c("grey30", "#B03A2E"),
++        lwd = 1, b .... [TRUNCATED] 
+
+> dev.off()
+null device 
+          1 
+
+> say("\n=== 输出 ===")
+
+=== 输出 ===
+
+> say("表：", TBL, "（tbl-h6-topology.csv / tbl-h6-mrqap.csv / tbl-h6-distance.csv）")
+表：D:/cgsc_dissertation/_code chapter/ch05/5.6/_output（tbl-h6-topology.csv / tbl-h6-mrqap.csv / tbl-h6-distance.csv）
+
+> say("图：", OUT, "（7 张）")
+图：D:/cgsc_dissertation/_code chapter/ch05/5.6/_output/output_第六节MRQAP（7 张）
+
+> say("=== 16DW 完成 ===")
+=== 16DW 完成 ===
+
+> sink()

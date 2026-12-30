@@ -1,0 +1,30 @@
+Warning message:
+package 'readxl' was built under R version 4.6.1 
+New names:
+• `` -> `...15`
+10:47:29 | 四期 network 已建（85 顶点固定框） 
+10:47:29 | 写出： tbl-s7-2-basic .csv   4  行 x  7  列 
+10:47:29 | 复用既有拟合： D:/cgsc_dissertation/_code chapter/ch07/7.2/_output/fits_s72.rds 
+10:47:30 | 写出： tbl-s7-2-models .csv   40  行 x  10  列 
+10:47:30 | 写出： tbl-s7-2-s3 .csv   12  行 x  7  列 
+10:47:30 | 写出： tbl-s7-2-chengguan .csv   4  行 x  8  列 
+10:47:30 | 写出： tbl-s7-2-homophily .csv   4  行 x  7  列 
+10:47:30 | 写出： tbl-s7-2-transitivity .csv   4  行 x  6  列 
+10:47:30 | 写出： tbl-s7-2-aic .csv   4  行 x  7  列 
+10:47:30 | 写出： tbl-s7-2-robust .csv   4  行 x  4  列 
+10:47:30 | 写出： tbl-s7-2-degree .csv   4  行 x  6  列 
+10:47:30 | 写出： tbl-s7-2-between .csv   4  行 x  4  列 
+10:47:30 | 编码表  66  类；本期记录  746  条 
+10:47:30 | 写出： tbl-s7-2-reltype .csv   102  行 x  4  列 
+10:47:30 | 写出： tbl-s7-2-dimension .csv   4  行 x  8  列 
+10:47:30 | 复用既有 GOF： D:/cgsc_dissertation/_code chapter/ch07/7.2/_output/gof_s72.rds 
+10:47:30 | 写出： tbl-s7-2-gof .csv   4  行 x  10  列 
+10:47:30 | 图：fig-s7-2-gof- p1 .png 
+10:47:30 | 图：fig-s7-2-gof- p2 .png 
+10:47:30 | 图：fig-s7-2-gof- p3 .png 
+10:47:31 | 图：fig-s7-2-gof- p4 .png 
+10:47:31 | 图：fig-s7-2-coef- p1 .png 
+10:47:31 | 图：fig-s7-2-coef- p2 .png 
+10:47:31 | 图：fig-s7-2-coef- p3 .png 
+10:47:31 | 图：fig-s7-2-coef- p4 .png 
+10:47:31 | 全部完成。产出目录： D:/cgsc_dissertation/_code chapter/ch07/7.2/_output 

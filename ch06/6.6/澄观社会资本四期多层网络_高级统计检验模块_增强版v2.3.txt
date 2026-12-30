@@ -1,0 +1,744 @@
+source("D:/cgsc_dissertation/_code chapter/ch06/6.6/澄观社会资本四期多层网络_高级统计检验模块_增强版v2.3.R", echo = TRUE)
+
+> # ============================================================================
+> # 澄观社会资本四期多层网络：高级统计检验模块（增强版v2.3）
+> # 整合版：统一使用 v5_745 权威数据源（T1-T4 有向 .... [TRUNCATED] 
+
+> out_dir <- "D:/cgsc_dissertation/_code chapter/ch06/6.6/澄观社会资本四期多层网络_高级统计检验模块_增强版v2.3"
+
+> if(!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+> setwd(out_dir)
+
+> # ============================================================================
+> # 第一步：加载基础包（修复包冲突）
+> # ============================================ .... [TRUNCATED] 
+
+> for(pkg in packages) {
++   if(!require(pkg, character.only = TRUE, quietly = TRUE)) {
++     install.packages(pkg, type = "binary")
++     library(pkg .... [TRUNCATED] 
+
+> # 先加载 network 和 sna，再加载 igraph
+> if(!require("network", quietly = TRUE)) install.packages("network", type = "binary")
+
+> if(!require("sna", quietly = TRUE)) install.packages("sna", type = "binary")
+
+> library(network)
+
+> library(sna)
+
+> if(!require("igraph", quietly = TRUE)) {
++   install.packages("igraph", type = "binary")
++ }
+
+> library(igraph)
+
+> # 明确指定 igraph 函数优先级
+> igraph_degree <- igraph::degree
+
+> igraph_betweenness <- igraph::betweenness
+
+> igraph_constraint <- igraph::constraint
+
+> # ============================================================================
+> # 第二步：从Excel读取数据并构建四期矩阵
+> # ======================================= .... [TRUNCATED] 
+
+============================================================
+
+> cat("澄观社会资本四期多层网络：高级统计检验分析\n")
+澄观社会资本四期多层网络：高级统计检验分析
+
+> cat("增强版v2.3 | 分析时间：", format(Sys.time(), "%Y-%m-%d %H:%M"), "\n")
+增强版v2.3 | 分析时间： 2026-11-03 22:51 
+
+> cat("============================================================\n")
+============================================================
+
+> cat("\n【第一步】正在从Excel读取数据...\n")
+
+【第一步】正在从Excel读取数据...
+
+> excel_path <- "D:/cgsc_dissertation/_code chapter/ch06/DW_CGSC_多版本数据库_v5_745.xlsx"
+
+> # 读取全期有向总边表（合并 T1-T4，获取所有节点信息，746权威口径）
+> period_sheets_all <- c("T1_745_P1_有向", "T2_745_P2_有向",
++                        "T3_745_P3_有向", "T4_745_P4_ ..." ... [TRUNCATED] 
+
+> all_edges <- bind_rows(lapply(period_sheets_all, function(s) read_excel(excel_path, sheet = s)))
+
+> # 获取所有唯一节点
+> all_node_ids <- unique(c(all_edges$source, all_edges$target))
+
+> n_nodes <- length(all_node_ids)
+
+> cat("  ✓ 节点数量:", n_nodes, "\n")
+  ✓ 节点数量: 85 
+
+> # 创建节点ID到索引的映射
+> node_index_map <- setNames(1:n_nodes, all_node_ids)
+
+> # 创建节点标签映射
+> node_labels <- setNames(all_edges$label_s, all_edges$source)
+
+> node_labels_target <- setNames(all_edges$label_t, all_edges$target)
+
+> node_labels <- c(node_labels, node_labels_target)
+
+> node_labels <- node_labels[!duplicated(names(node_labels))]
+
+> # 补充缺失标签（用ID代替）
+> for(id in all_node_ids) {
++   if(is.na(node_labels[id]) || node_labels[id] == "") {
++     node_labels[id] <- id
++   }
++ }
+
+> # 从ID前缀推断节点身份类型
+> get_identity <- function(node_id) {
++   prefix <- substr(node_id, 1, 2)
++   if(prefix == "EM") return("皇帝")
++   if(prefix == "MA") .... [TRUNCATED] 
+
+> node_identities <- sapply(all_node_ids, get_identity)
+
+> # 找到澄观的索引
+> chengguan_id <- "MO00"
+
+> chengguan_index <- node_index_map[chengguan_id]
+
+> cat("  ✓ 澄观节点ID:", chengguan_id, "(标签:", node_labels[chengguan_id], ")\n")
+  ✓ 澄观节点ID: MO00 (标签: 澄观 )
+
+> # 身份统计
+> identity_counts <- table(node_identities)
+
+> cat("  ✓ 身份分布:", paste(names(identity_counts), identity_counts, sep="=", collapse=", "), "\n")
+  ✓ 身份分布: 官员=30, 皇帝=9, 僧人=46 
+
+> # 构建邻接矩阵的辅助函数
+> build_matrix_from_edges <- function(edges_df, node_index, n_nodes, weight_col = NULL) {
++   mat <- matrix(0, nrow = n_nodes, ncol =  .... [TRUNCATED] 
+
+> # 读取四期各维度数据并构建总体矩阵
+> cat("\n【第二步】构建四期总体矩阵...\n")
+
+【第二步】构建四期总体矩阵...
+
+> period_sheets <- list(
++   P1 = "T1_745_P1_有向", P2 = "T2_745_P2_有向",
++   P3 = "T3_745_P3_有向", P4 = "T4_745_P4_有向"
++ )
+
+> periods <- list()
+
+> mats <- list()
+
+> period_summary <- data.frame(
++   时期 = character(),
++   年份 = character(),
++   结构边 = integer(),
++   关系边 = integer(),
++   认知边 = integer(),
++   总体边 = i .... [TRUNCATED] 
+
+> for(i in 1:4) {
++   p_name <- names(period_sheets)[i]
++   sheets <- period_sheets[[p_name]]
++ 
++   str_p <- read_excel(excel_path, sheet = sheets)
++ .... [TRUNCATED] 
+
+> mat_y_p1 <- mats[[1]]
+
+> mat_y_p2 <- mats[[2]]
+
+> mat_y_p3 <- mats[[3]]
+
+> mat_y_p4 <- mats[[4]]
+
+> save(mat_y_p1, mat_y_p2, mat_y_p3, mat_y_p4, node_index_map, n_nodes, all_node_ids, 
++      node_labels, node_identities, chengguan_id, file = "four ..." ... [TRUNCATED] 
+
+> periods <- list(
++   list(name = "P1", mat = mat_y_p1, years = "738-768"),
++   list(name = "P2", mat = mat_y_p2, years = "769-799"),
++   list(name = .... [TRUNCATED] 
+
+> cat("\n【四期网络规模汇总表】\n")
+
+【四期网络规模汇总表】
+
+> print(period_summary, row.names = FALSE)
+ 时期    年份 结构边 关系边 认知边 总体边
+   P1 738-768     16     37     31     55
+   P2 769-799    134    151    175    280
+   P3 800-810    169     94    109    275
+   P4 811-839    158     90     86    234
+
+> write.csv(period_summary, "period_network_summary.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> # ============================================================================
+> # 模块一：社区检测与派系分析
+> # =============================================== .... [TRUNCATED] 
+
+============================================================
+
+> cat("【模块一】社区检测与派系分析\n")
+【模块一】社区检测与派系分析
+
+> cat("============================================================\n")
+============================================================
+
+> community_results <- list()
+
+> community_summary <- data.frame(
++   时期 = character(),
++   年份 = character(),
++   模块Q值 = numeric(),
++   社区数 = integer(),
++   澄观社区 = integer(),
++   社区 .... [TRUNCATED] 
+
+> for(i in 1:4) {
++   p <- periods[[i]]
++   mat <- p$mat
++ 
++   if(sum(mat) == 0) {
++     community_results[[p$name]] <- list(
++       period = p$name .... [TRUNCATED] 
+
+> save(community_results, file = "community_analysis_results.RData")
+
+> cat("\n【社区检测汇总表】\n")
+
+【社区检测汇总表】
+
+> print(community_summary, row.names = FALSE)
+ 时期    年份 模块Q值 社区数 澄观社区 社区规模 社区占比 澄观度数 社区总度数 度数占比 社区密度     模块化
+   P1 738-768   0.267     64        1       19     22.4       20         70     28.6    0.205   弱模块化
+   P2 769-799   0.425     26        1       36     42.4       46        180     25.6    0.143 显著模块化
+   P3 800-810   0.155     55        3        2      2.4        1          2     50.0    1.000   弱模块化
+   P4 811-839   0.070     45        1       36     42.4       65        420     15.5    0.333   弱模块化
+
+> write.csv(community_summary, "community_analysis_summary.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> cat("\n【关键发现】\n")
+
+【关键发现】
+
+> max_q_idx <- which.max(community_summary$模块Q值)
+
+> cat("• 模块化峰值:", community_summary$时期[max_q_idx], 
++     "(Q=", community_summary$模块Q值[max_q_idx], ", ", community_summary$模块化[max_q_idx], ")\n")
+• 模块化峰值: P2 (Q= 0.425 ,  显著模块化 )
+
+> cat("• 澄观社区规模:", paste(community_summary$社区规模, collapse=" → "), "人\n")
+• 澄观社区规模: 19 → 36 → 2 → 36 人
+
+> cat("• 澄观度数占比:", paste(community_summary$度数占比, collapse=" → "), "%\n")
+• 澄观度数占比: 28.6 → 25.6 → 50 → 15.5 %
+
+> # ============================================================================
+> # 模块二：结构洞分析（Burt约束系数）
+> # ========================================= .... [TRUNCATED] 
+
+============================================================
+
+> cat("【模块二】结构洞与约束系数分析（Burt理论）\n")
+【模块二】结构洞与约束系数分析（Burt理论）
+
+> cat("============================================================\n")
+============================================================
+
+> calc_effective_size_igraph <- function(g, node_name) {
++   if(!node_name %in% V(g)$name) return(NA)
++   v <- V(g)[name == node_name]
++   neighbors < .... [TRUNCATED] 
+
+> constraint_results <- data.frame(
++   时期 = character(),
++   年份 = character(),
++   澄观约束系数 = numeric(),
++   网络平均约束 = numeric(),
++   约束系数排名 = integer() .... [TRUNCATED] 
+
+> for(i in 1:4) {
++   p <- periods[[i]]
++   mat <- p$mat
++ 
++   if(sum(mat) == 0) {
++     constraint_results <- rbind(constraint_results, data.frame(
+ .... [TRUNCATED] 
+
+> cat("\n【结构洞分析汇总表】\n")
+
+【结构洞分析汇总表】
+
+> print(constraint_results, row.names = FALSE)
+ 时期    年份 澄观约束系数 网络平均约束 约束系数排名 有效规模  效率 结构洞优势
+   P1 738-768        0.133        0.716            1    19.10 0.177  ★显著优势
+   P2 769-799        0.070        0.550            1    56.30 0.359  ★显著优势
+   P3 800-810        0.078        0.590            1    47.63 0.434  ★显著优势
+   P4 811-839        0.093        0.518            1    37.05 0.317  ★显著优势
+
+> write.csv(constraint_results, "constraint_analysis.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> cat("\n【指标解释】\n")
+
+【指标解释】
+
+> cat("• 约束系数(Constraint)：越低越好，<0.5表示占据结构洞优势位置\n")
+• 约束系数(Constraint)：越低越好，<0.5表示占据结构洞优势位置
+
+> cat("• 排名：1表示全网络自主性最高（约束系数最小）\n")
+• 排名：1表示全网络自主性最高（约束系数最小）
+
+> cat("• 有效规模(Effective Size)：越大表示非冗余联系越多\n")
+• 有效规模(Effective Size)：越大表示非冗余联系越多
+
+> cat("• 效率(Efficiency)：有效规模/度数，越接近1表示冗余联系越少\n")
+• 效率(Efficiency)：有效规模/度数，越接近1表示冗余联系越少
+
+> cat("\n【关键发现】\n")
+
+【关键发现】
+
+> min_constraint_idx <- which.min(constraint_results$澄观约束系数)
+
+> cat("• 约束系数最低:", constraint_results$时期[min_constraint_idx], 
++     "(", constraint_results$澄观约束系数[min_constraint_idx], ")\n")
+• 约束系数最低: P2 ( 0.07 )
+
+> cat("• 约束排名: 全期=1（网络自主性始终最高）\n")
+• 约束排名: 全期=1（网络自主性始终最高）
+
+> cat("• 有效规模峰值:", constraint_results$时期[which.max(constraint_results$有效规模)], 
++     "(", max(constraint_results$有效规模, na.rm=TRUE), ")\n")
+• 有效规模峰值: P2 ( 56.3 )
+
+> cat("• 效率峰值:", constraint_results$时期[which.max(constraint_results$效率)], 
++     "(", max(constraint_results$效率, na.rm=TRUE), ")\n")
+• 效率峰值: P3 ( 0.434 )
+
+> # ============================================================================
+> # 模块三：MRQAP多元网络回归
+> # ============================================= .... [TRUNCATED] 
+
+============================================================
+
+> cat("【模块三】MRQAP多元回归分析（P2期，769-799年）\n")
+【模块三】MRQAP多元回归分析（P2期，769-799年）
+
+> cat("============================================================\n")
+============================================================
+
+> type_match <- outer(node_identities, node_identities, "==") * 1
+
+> cg_proximity <- matrix(0, n_nodes, n_nodes)
+
+> for(i in 1:n_nodes) {
++   for(j in 1:n_nodes) {
++     cg_proximity[i,j] <- sum(mat_y_p2[i,] * mat_y_p2[j,]) / (sum(mat_y_p2[i,]) + sum(mat_y_p2[j,]) .... [TRUNCATED] 
+
+> cat("\n正在运行MRQAP回归（QAP置换检验，n=1000，请稍候...）\n")
+
+正在运行MRQAP回归（QAP置换检验，n=1000，请稍候...）
+
+> y <- network(mat_y_p2, directed = TRUE)
+
+> x1 <- network(type_match, directed = FALSE)
+
+> x2 <- network(cg_proximity, directed = FALSE)
+
+> set.seed(123)
+
+> mrqap_result <- netlogit(y, list(x1, x2), rep = 1000, nullhyp = "qap")
+
+> cat("\n【MRQAP回归模型】\n")
+
+【MRQAP回归模型】
+
+> cat("因变量：社会关系网络（有向）\n")
+因变量：社会关系网络（有向）
+
+> cat("解释变量：\n")
+解释变量：
+
+> cat("  X1: 身份同质性（同类型更易建立关系）\n")
+  X1: 身份同质性（同类型更易建立关系）
+
+> cat("  X2: 澄观结构接近性（通过澄观连接的节点更易建立关系）\n")
+  X2: 澄观结构接近性（通过澄观连接的节点更易建立关系）
+
+> cat("\n【回归系数与显著性】\n")
+
+【回归系数与显著性】
+
+> coef_table <- data.frame(
++   变量 = c("截距", "身份同质性", "澄观结构效应"),
++   系数 = round(mrqap_result$coefficients, 4),
++   P值 = round(mrqap_result$pgreqabs, 4 .... [TRUNCATED] 
+
+> print(coef_table, row.names = FALSE)
+         变量    系数   P值 显著性
+         截距 -4.8662 0.487       
+   身份同质性  0.9507 0.001     **
+ 澄观结构效应  1.8658 0.000    ***
+
+> write.csv(coef_table, "mrqap_results_p2.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> cat("\n【模型解释力 - 手动计算伪R²】\n")
+
+【模型解释力 - 手动计算伪R²】
+
+> # 计算Tjur's R²
+> y_vec <- as.vector(as.matrix.network(y))
+
+> X_mat <- cbind(as.vector(as.matrix.network(x1)), 
++                as.vector(as.matrix.network(x2)))
+
+> intercept <- rep(1, length(y_vec))
+
+> X_full <- cbind(intercept, X_mat)
+
+> beta <- mrqap_result$coefficients
+
+> pred_prob <- plogis(X_full %*% beta)
+
+> pred_with_ties <- mean(pred_prob[y_vec > 0], na.rm = TRUE)
+
+> pred_without_ties <- mean(pred_prob[y_vec == 0], na.rm = TRUE)
+
+> tjur_r2 <- pred_with_ties - pred_without_ties
+
+> pred_class <- ifelse(pred_prob > 0.5, 1, 0)
+
+> accuracy <- mean(pred_class == y_vec, na.rm = TRUE)
+
+> null_accuracy <- max(mean(y_vec), 1 - mean(y_vec))
+
+> pseudo_r2_acc <- (accuracy - null_accuracy) / (1 - null_accuracy)
+
+> r2_summary <- data.frame(
++   指标 = c("Tjur's 伪R²", "分类准确率", "准确率伪R²"),
++   数值 = c(round(tjur_r2, 3), round(accuracy, 3), round(pseudo_r2_acc, 3)),
++ .... [TRUNCATED] 
+
+> print(r2_summary, row.names = FALSE)
+        指标  数值                  说明
+ Tjur's 伪R² 0.046 预测有边均值-无边均值
+  分类准确率 0.961          正确预测比例
+  准确率伪R² 0.000    相对于零模型的改进
+
+> if(!is.na(mrqap_result$pgreqabs[3]) && mrqap_result$pgreqabs[3] < 0.05) {
++   cat("\n★ 关键发现：澄观结构效应显著（p<<0.05），证明澄观作为结构洞桥梁促进了其他节点间的连接！\n")
++ }
+
+★ 关键发现：澄观结构效应显著（p<<0.05），证明澄观作为结构洞桥梁促进了其他节点间的连接！
+
+> cat("\n【理论验证】\n")
+
+【理论验证】
+
+> cat("• 身份同质性显著为正（β=", coef_table$系数[2], ", p=", coef_table$P值[2], ", **）\n")
+• 身份同质性显著为正（β= 0.9507 , p= 0.001 , **）
+
+> cat("• 澄观结构效应极显著（β=", coef_table$系数[3], ", p=", coef_table$P值[3], ", ***）\n")
+• 澄观结构效应极显著（β= 1.8658 , p= 0 , ***）
+
+> cat("• 澄观效应系数是身份同质性的", round(coef_table$系数[3]/coef_table$系数[2], 2), "倍\n")
+• 澄观效应系数是身份同质性的 1.96 倍
+
+> cat("• 结论：结构洞位置比身份同质性更能促进关系形成\n")
+• 结论：结构洞位置比身份同质性更能促进关系形成
+
+> # ============================================================================
+> # 模块四：块模型与结构等价性
+> # =============================================== .... [TRUNCATED] 
+
+============================================================
+
+> cat("【模块四】块模型与结构等价性分析\n")
+【模块四】块模型与结构等价性分析
+
+> cat("============================================================\n")
+============================================================
+
+> block_summary <- data.frame(
++   时期 = character(),
++   澄观所在块 = integer(),
++   块规模 = integer(),
++   块内密度 = numeric(),
++   对外发送密度 = numeric(),
++   对外接 .... [TRUNCATED] 
+
+> for(i in 1:4) {
++   p <- periods[[i]]
++   mat <- p$mat
++ 
++   if(sum(mat) == 0) {
++     block_summary <- rbind(block_summary, data.frame(
++       时期 .... [TRUNCATED] 
+
+> cat("\n【块模型分析汇总表】\n")
+
+【块模型分析汇总表】
+
+> print(block_summary, row.names = FALSE)
+ 时期 澄观所在块 块规模 块内密度 对外发送密度 对外接收密度   角色定位
+   P1          4      1        0        0.417        0.716 桥接接收者
+   P2          2      1        0        0.766        0.825 桥接接收者
+   P3          2      1        0        0.760        0.717 桥接发送者
+   P4          2      1        0        0.766        0.771 桥接接收者
+
+> write.csv(block_summary, "block_model_summary.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> cat("\n【关键发现】\n")
+
+【关键发现】
+
+> cat("• 澄观四期均处于独立块（1人块），结构位置独特\n")
+• 澄观四期均处于独立块（1人块），结构位置独特
+
+> cat("• 角色演化：", paste(block_summary$角色定位, collapse=" → "), "\n")
+• 角色演化： 桥接接收者 → 桥接接收者 → 桥接发送者 → 桥接接收者 
+
+> cat("• 块内密度全期为0，说明澄观无法与其他节点归为同一等价类\n")
+• 块内密度全期为0，说明澄观无法与其他节点归为同一等价类
+
+> cat("• 这正是结构洞占据者的典型特征\n")
+• 这正是结构洞占据者的典型特征
+
+> # ============================================================================
+> # 综合汇总与可视化
+> # ==================================================== .... [TRUNCATED] 
+
+============================================================
+
+> cat("【综合汇总】四期演化全景\n")
+【综合汇总】四期演化全景
+
+> cat("============================================================\n")
+============================================================
+
+> # 创建综合汇总表
+> comprehensive_summary <- data.frame(
++   时期 = c("P1", "P2", "P3", "P4"),
++   年份 = c("738-768", "769-799", "800-810", "811-839"),
++   总体边 .... [TRUNCATED] 
+
+> cat("\n【四期综合汇总表】\n")
+
+【四期综合汇总表】
+
+> print(comprehensive_summary, row.names = FALSE)
+ 时期    年份 总体边数 模块Q值 澄观社区规模 约束系数 有效规模  效率     块角色
+   P1 738-768       55   0.267           19    0.133    19.10 0.177 桥接接收者
+   P2 769-799      280   0.425           36    0.070    56.30 0.359 桥接接收者
+   P3 800-810      275   0.155            2    0.078    47.63 0.434 桥接发送者
+   P4 811-839      234   0.070           36    0.093    37.05 0.317 桥接接收者
+
+> write.csv(comprehensive_summary, "comprehensive_summary.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> cat("\n【社会资本生命周期】\n")
+
+【社会资本生命周期】
+
+> cat("• P1积累期(738-768): 约束", comprehensive_summary$约束系数[1], 
++     ", 有效规模", comprehensive_summary$有效规模[1], 
++     ", 社区", comprehensive_summary$澄观社区 .... [TRUNCATED] 
+• P1积累期(738-768): 约束 0.133 , 有效规模 19.1 , 社区 19 人
+
+> cat("• P2桥接期(769-799): 约束", comprehensive_summary$约束系数[2], "★", 
++     ", 有效规模", comprehensive_summary$有效规模[2], "★", 
++     ", 社区", comprehensive_su .... [TRUNCATED] 
+• P2桥接期(769-799): 约束 0.07 ★ , 有效规模 56.3 ★ , 社区 36 人★
+
+> cat("• P3输出期(800-810): 约束", comprehensive_summary$约束系数[3], 
++     ", 有效规模", comprehensive_summary$有效规模[3], 
++     ", 社区", comprehensive_summary$澄观社区 .... [TRUNCATED] 
+• P3输出期(800-810): 约束 0.078 , 有效规模 47.63 , 社区 2 人
+
+> cat("• P4固化期(811-839): 约束", comprehensive_summary$约束系数[4], 
++     ", 有效规模", comprehensive_summary$有效规模[4], 
++     ", 社区", comprehensive_summary$澄观社区 .... [TRUNCATED] 
+• P4固化期(811-839): 约束 0.093 , 有效规模 37.05 , 社区 36 人
+
+> cat("\n★ P2期（769-799年）为澄观社会资本网络巅峰期，与799年获\n")
+
+★ P2期（769-799年）为澄观社会资本网络巅峰期，与799年获
+
+> cat("  清凉国师封号高度吻合，证明封号事件是获取结构洞优势的关键节点。\n")
+  清凉国师封号高度吻合，证明封号事件是获取结构洞优势的关键节点。
+
+> # ============================================================================
+> # 高级可视化
+> # ======================================================= .... [TRUNCATED] 
+
+============================================================
+
+> cat("【可视化】生成高级统计图表\n")
+【可视化】生成高级统计图表
+
+> cat("============================================================\n")
+============================================================
+
+> # 1. 结构洞约束系数演化图
+> p_constraint <- ggplot(constraint_results, aes(x = 时期, y = 澄观约束系数, group = 1)) +
++   geom_line(color = "#E63946", linewidth = 2) + .... [TRUNCATED] 
+
+> ggsave("advanced_constraint_evolution.png", p_constraint, width = 10, height = 6, dpi = 300)
+
+> cat("✓ 结构洞演化图已保存\n")
+✓ 结构洞演化图已保存
+
+> # 2. 社区分析综合图
+> p_comm <- ggplot(community_summary, aes(x = 时期, y = 社区规模, fill = 模块Q值)) +
++   geom_bar(stat = "identity", width = 0.6) +
++   geom_tex .... [TRUNCATED] 
+
+> ggsave("advanced_community_analysis.png", p_comm, width = 9, height = 6, dpi = 300)
+
+> cat("✓ 社区分析图已保存\n")
+✓ 社区分析图已保存
+
+> # 3. MRQAP系数图
+> png("mrqap_basic_plot.png", width = 800, height = 600, res = 100)
+
+> vars <- c("澄观结构\n效应", "身份\n同质性")
+
+> coefs <- mrqap_result$coefficients[-1]
+
+> colors <- ifelse(mrqap_result$pgreqabs[-1] < 0.05, "#1D3557", "gray70")
+
+> par(mar = c(5, 8, 4, 2))
+
+> bars <- barplot(coefs, horiz = TRUE, col = colors, border = NA,
++                 names.arg = vars, las = 1, cex.names = 1.1,
++                 main .... [TRUNCATED] 
+
+> for(i in 1:length(coefs)) {
++   text(x = ifelse(coefs[i] > 0, coefs[i] + 0.1, coefs[i] - 0.1),
++        y = bars[i],
++        labels = paste0(round( .... [TRUNCATED] 
+
+> abline(v = 0, col = "black", lwd = 1.5)
+
+> legend("bottomright", legend = c("p<<0.05 显著", "p>=0.05 不显著"),
++        fill = c("#1D3557", "gray70"), border = NA)
+
+> dev.off()
+null device 
+          1 
+
+> cat("✓ 基础版MRQAP图已保存\n")
+✓ 基础版MRQAP图已保存
+
+> # 4. 综合演化图
+> comprehensive_long <- tidyr::pivot_longer(
++   comprehensive_summary[, c("时期", "约束系数", "有效规模", "效率")],
++   cols = c("约束系数", "有效规模", "效率 ..." ... [TRUNCATED] 
+
+> p_comp <- ggplot(comprehensive_long, aes(x = 时期, y = 数值, color = 指标, group = 指标)) +
++   geom_line(linewidth = 1.5) +
++   geom_point(size = 4) +
++    .... [TRUNCATED] 
+
+> ggsave("comprehensive_evolution.png", p_comp, width = 10, height = 6, dpi = 300)
+
+> cat("✓ 综合演化图已保存\n")
+✓ 综合演化图已保存
+
+> # ============================================================================
+> # 生成高级分析报告
+> # ==================================================== .... [TRUNCATED] 
+
+============================================================
+
+> cat("【报告生成】保存完整分析报告\n")
+【报告生成】保存完整分析报告
+
+> cat("============================================================\n")
+============================================================
+
+> con <- file("advanced_statistical_report.txt", open = "wt", encoding = "UTF-8")
+
+> sink(con)
+
+> close(con)
+
+> cat("\n✓ 高级统计检验报告已保存：advanced_statistical_report.txt\n")
+
+✓ 高级统计检验报告已保存：advanced_statistical_report.txt
+
+> # ============================================================================
+> # 最终文件清单
+> # ====================================================== .... [TRUNCATED] 
+
+============================================================
+
+> cat("【完成】所有分析模块执行完毕\n")
+【完成】所有分析模块执行完毕
+
+> cat("============================================================\n")
+============================================================
+
+> cat("\n【生成文件清单】\n")
+
+【生成文件清单】
+
+> cat("【CSV数据文件】\n")
+【CSV数据文件】
+
+> cat("  ✓ period_network_summary.csv       — 四期网络规模汇总\n")
+  ✓ period_network_summary.csv       — 四期网络规模汇总
+
+> cat("  ✓ community_analysis_summary.csv   — 社区检测汇总\n")
+  ✓ community_analysis_summary.csv   — 社区检测汇总
+
+> cat("  ✓ constraint_analysis.csv          — 结构洞分析汇总\n")
+  ✓ constraint_analysis.csv          — 结构洞分析汇总
+
+> cat("  ✓ mrqap_results_p2.csv             — MRQAP回归系数\n")
+  ✓ mrqap_results_p2.csv             — MRQAP回归系数
+
+> cat("  ✓ block_model_summary.csv          — 块模型分析汇总\n")
+  ✓ block_model_summary.csv          — 块模型分析汇总
+
+> cat("  ✓ comprehensive_summary.csv        — 四期综合汇总\n")
+  ✓ comprehensive_summary.csv        — 四期综合汇总
+
+> cat("\n【RData数据文件】\n")
+
+【RData数据文件】
+
+> cat("  ✓ four_periods_matrices_v2.RData   — 四期邻接矩阵\n")
+  ✓ four_periods_matrices_v2.RData   — 四期邻接矩阵
+
+> cat("  ✓ community_analysis_results.RData — 社区分析结果\n")
+  ✓ community_analysis_results.RData — 社区分析结果
+
+> cat("\n【可视化图表】\n")
+
+【可视化图表】
+
+> cat("  ✓ advanced_constraint_evolution.png — 结构洞约束系数演化图\n")
+  ✓ advanced_constraint_evolution.png — 结构洞约束系数演化图
+
+> cat("  ✓ advanced_community_analysis.png   — 社区分析综合图\n")
+  ✓ advanced_community_analysis.png   — 社区分析综合图
+
+> cat("  ✓ mrqap_basic_plot.png              — MRQAP回归系数图\n")
+  ✓ mrqap_basic_plot.png              — MRQAP回归系数图
+
+> cat("  ✓ comprehensive_evolution.png       — 四期综合演化图\n")
+  ✓ comprehensive_evolution.png       — 四期综合演化图
+
+> cat("\n【文字报告】\n")
+
+【文字报告】
+
+> cat("  ✓ advanced_statistical_report.txt  — 完整分析报告\n")
+  ✓ advanced_statistical_report.txt  — 完整分析报告

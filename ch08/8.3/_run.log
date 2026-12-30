@@ -1,0 +1,52 @@
+Warning message:
+package 'readxl' was built under R version 4.6.1 
+New names:
+• `` -> `...15`
+节点  85 ；记录  746 ；期： P1=45 / P2=219 / P3=253 / P4=229 
+关系类型  66  种 
+权重表已建： 66  种类型，四列之和均为 1 
+写出： tbl-s8-3-weight-rules .csv   66  行 x  11  列 
+P1 ：边  45 ；认知  0.089 ／政教  0.324 ／师承  0.551 ／交往  0.036 ；主导  师承 
+P2 ：边  219 ；认知  0.525 ／政教  0.195 ／师承  0.174 ／交往  0.107 ；主导  认知 
+P3 ：边  253 ；认知  0.243 ／政教  0.605 ／师承  0.047 ／交往  0.105 ；主导  政教 
+P4 ：边  229 ；认知  0.170 ／政教  0.662 ／师承  0.075 ／交往  0.093 ；主导  政教 
+写出： tbl-s8-3-dim-share .csv   4  行 x  12  列 
+写出： tbl-s8-3-mutual-counts .csv   4  行 x  7  列 
+阶段C：方案B btergm 开始（R_BOOT =  500 ） 
+btergm 用时  0.05  分钟 
+方案B 系数： edges=-6.341 / 认知（加权）=46.874 / 政教（加权）=38.560 / 师承（加权）=28.600 
+阶段D：建 dyad-期样本（t = 2,3,4） 
+样本  21420  dyad-期；有边  701 （ 0.0327 ） 
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+MPLE：AIC =  686.6 ；AUC =  0.966 ；极端拟合概率  653  /  21420 
+写出： tbl-s8-3-weighted-coef .csv   4  行 x  11  列 
+阶段E：互斥四维 MPLE（完全分离） 
+四维模型：最大|系数|  53.1 ；极端拟合概率  21420  /  21420 
+阶段E：模拟  200  次（方案B 与互斥四维各一套），检查边数变异 
+   方案B（三维度）  模拟  50  /  200 
+   方案B（三维度）  模拟  100  /  200 
+   方案B（三维度）  模拟  150  /  200 
+   方案B（三维度）  模拟  200  /  200 
+   互斥四维（饱和上限）  模拟  50  /  200 
+   互斥四维（饱和上限）  模拟  100  /  200 
+   互斥四维（饱和上限）  模拟  150  /  200 
+   互斥四维（饱和上限）  模拟  200  /  200 
+写出： tbl-s8-3-gof-saturation .csv   8  行 x  7  列 
+方案B（三维度） ：P4 模拟边数均值  232.1 ；SD  4.0897 ；CV  1.76% 
+互斥四维（饱和上限） ：P4 模拟边数均值  229.0 ；SD  0.0000 ；CV  0.00% 
+阶段F：完全分离诊断 
+写出： tbl-s8-3-separation .csv   8  行 x  2  列 
+分离诊断：最大|系数|  53.1 ；极端拟合概率  21420  /  21420 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+图已写出：fig-s8-3-dim-share.png、fig-s8-3-dim-transfer.png、 fig-s8-3-weighted-coef.png、fig-s8-3-gof-saturation.png 
+阶段G 完毕。产出目录： D:/cgsc_dissertation/_code chapter/ch08/8.3/_output 
+表：tbl-s8-3-weight-rules / dim-share / mutual-counts / weighted-coef / gof-saturation / separation 
+图：fig-s8-3-dim-share / dim-transfer / weighted-coef / gof-saturation 

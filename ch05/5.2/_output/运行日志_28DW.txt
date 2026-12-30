@@ -1,0 +1,132 @@
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5.2/_output 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5.2/_output 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5.2/_output 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5.2/_output 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5.2/_output 
+
+== P1(738-768) 节点 23 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=0.840  edgecov.dist_sub=0.920 
+  P1 拟合完成；ESS=3800 自相关=0.029 
+
+== P2(769-799) 节点 65 == 
+  gof：edges=0.960  mutual=1.000  nodecov.pol_embed=1.000  edgecov.dist_sub=0.880 
+  P2 拟合完成；ESS=1890.8 自相关=0.231 
+
+== P3(800-810) 节点 57 == 
+  gof：edges=0.920  mutual=1.000  nodecov.pol_embed=0.980  edgecov.dist_sub=0.860 
+  P3 拟合完成；ESS=211.4 自相关=0.839 
+
+== P4(811-839) 节点 44 == 
+  gof：edges=1.000  mutual=1.000  nodecov.pol_embed=0.960  edgecov.dist_sub=0.880 
+  P4 拟合完成；ESS=567.9 自相关=0.679 
+
+[tbl-8_15] 
+
+[tbl-8_16] 
+
+已写出 tbl-8_15.csv / tbl-8_16.csv → D:/cgsc_dissertation/_code chapter/ch05/5.2/_output 

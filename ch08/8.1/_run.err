@@ -1,0 +1,7 @@
+Warning message:
+package 'readxl' was built under R version 4.6.1 
+New names:
+• `` -> `...15`
+Warning message:
+In btergm(nets ~ edges + mutual + gwesp(0.5, fixed = TRUE) + nodecov("isCG") +  :
+  NAs generated during bootstrap. This may be an indication of collinearity between predictors and/or dependent networks at one or more time steps.

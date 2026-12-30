@@ -1,0 +1,146 @@
+Warning message:
+package 'readxl' was built under R version 4.6.1 
+New names:
+• `` -> `...15`
+10:38:49 | 四期 network 已建（85 顶点固定框） 
+10:38:49 | 写出： tbl-s7-2-basic .csv   4  行 x  7  列 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P1 S1  MCMLE                 0.2s  AIC=547.7 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P1 S2  MCMLE                 0.1s  AIC=536.6 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P1 S3  MCMLE                 0.1s  AIC=420.9 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P1 S4  MPLE（M4 不可识别）    0.1s  AIC=320.3 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P2 S1  MCMLE                 0.1s  AIC=1959.4 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P2 S2  MCMLE                 0.1s  AIC=1928.4 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P2 S3  MCMLE                 0.1s  AIC=1577.6 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P2 S4  MPLE（M4 不可识别）    0.1s  AIC=1351.5 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P3 S1  MCMLE                 0.1s  AIC=2189.0 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:50 |   P3 S2  MCMLE                 0.1s  AIC=2138.4 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:51 |   P3 S3  MCMLE                 0.1s  AIC=1774.8 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:51 |   P3 S4  MPLE（M4 不可识别）    0.1s  AIC=1551.1 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:51 |   P4 S1  MCMLE                 0.1s  AIC=2028.0 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:51 |   P4 S2  MCMLE                 0.1s  AIC=1953.4 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:51 |   P4 S3  MCMLE                 0.1s  AIC=1607.0 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Evaluating log-likelihood at the estimate. 
+10:38:51 |   P4 S4  MPLE（M4 不可识别）    0.1s  AIC=1275.6 
+10:38:52 | 写出： tbl-s7-2-models .csv   40  行 x  10  列 
+10:38:52 | 写出： tbl-s7-2-s3 .csv   12  行 x  7  列 
+10:38:52 | 写出： tbl-s7-2-chengguan .csv   4  行 x  8  列 
+10:38:52 | 写出： tbl-s7-2-homophily .csv   4  行 x  7  列 
+10:38:52 | 写出： tbl-s7-2-transitivity .csv   4  行 x  6  列 
+10:38:52 | 写出： tbl-s7-2-aic .csv   4  行 x  7  列 
+10:38:52 | 写出： tbl-s7-2-robust .csv   4  行 x  4  列 
+10:38:52 | 写出： tbl-s7-2-degree .csv   4  行 x  6  列 
+10:38:52 | 写出： tbl-s7-2-between .csv   4  行 x  4  列 
+10:38:53 |   P1 GOF 完成（20 次，0.7 s） 
+10:38:54 |   P2 GOF 完成（20 次，0.9 s） 
+10:38:55 |   P3 GOF 完成（20 次，0.8 s） 
+10:38:55 |   P4 GOF 完成（20 次，0.7 s） 
+Warning messages:
+1: Argument(s) 'burnin' and 'interval' were not recognized or used. Did you mistype an argument name? 
+2: Argument(s) 'burnin' and 'interval' were not recognized or used. Did you mistype an argument name? 
+3: Argument(s) 'burnin' and 'interval' were not recognized or used. Did you mistype an argument name? 
+4: Argument(s) 'burnin' and 'interval' were not recognized or used. Did you mistype an argument name? 
+10:38:56 | 写出： tbl-s7-2-gof .csv   4  行 x  10  列 
+10:38:56 | 图：fig-s7-2-gof- p1 .png 
+10:38:56 | 图：fig-s7-2-gof- p2 .png 
+10:38:57 | 图：fig-s7-2-gof- p3 .png 
+10:38:57 | 图：fig-s7-2-gof- p4 .png 
+10:38:57 | 图：fig-s7-2-coef- p1 .png 
+10:38:57 | 图：fig-s7-2-coef- p2 .png 
+10:38:57 | 图：fig-s7-2-coef- p3 .png 
+10:38:57 | 图：fig-s7-2-coef- p4 .png 
+10:38:57 | 全部完成。产出目录： D:/cgsc_dissertation/_code chapter/ch07/7.2/_output 

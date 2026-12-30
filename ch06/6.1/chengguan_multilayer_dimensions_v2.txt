@@ -1,0 +1,397 @@
+source("D:/cgsc_dissertation/_code chapter/ch06/6.1/chengguan_multilayer_dimensions_v2.R", echo = TRUE)
+
+> # ============================================================================
+> # 澄观社会资本多层网络分析 - 三维度版本（认知/关系/结构）
+> # 数据源：DW_CGSC_多版本数据库_v5_745.xlsx .... [TRUNCATED] 
+
+> out_dir <- "D:/cgsc_dissertation/_code chapter/ch06/6.1/chengguan_multilayer_dimensions_v2"
+
+> if(!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+> setwd(out_dir)
+
+> # 加载必要的包
+> packages <- c("igraph", "ggplot2", "dplyr", "tidyr", "RColorBrewer", "Matrix", "readxl")
+
+> for(pkg in packages) {
++     if(!require(pkg, character.only = TRUE)) {
++         install.packages(pkg)
++         library(pkg, character.only = TRUE .... [TRUNCATED] 
+载入需要的程序包：igraph
+
+载入程序包：‘igraph’
+
+The following objects are masked from ‘package:stats’:
+
+    decompose, spectrum
+
+The following object is masked from ‘package:base’:
+
+    union
+
+载入需要的程序包：ggplot2
+载入需要的程序包：dplyr
+
+载入程序包：‘dplyr’
+
+The following objects are masked from ‘package:igraph’:
+
+    as_data_frame, groups, union
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+载入需要的程序包：tidyr
+
+载入程序包：‘tidyr’
+
+The following object is masked from ‘package:igraph’:
+
+    crossing
+
+载入需要的程序包：RColorBrewer
+载入需要的程序包：Matrix
+
+载入程序包：‘Matrix’
+
+The following objects are masked from ‘package:tidyr’:
+
+    expand, pack, unpack
+
+载入需要的程序包：readxl
+
+> # ============================================================================
+> # 第一步：从Excel读取数据并构建邻接矩阵
+> # ======================================= .... [TRUNCATED] 
+正在从Excel读取数据...
+
+> excel_path <- "D:/cgsc_dissertation/_code chapter/ch06/DW_CGSC_多版本数据库_v5_745.xlsx"
+
+> # 读取全期总边表（权威 A0：746 条有向原始，提供所有节点信息）
+> all_edges <- as.data.frame(read_excel(excel_path, sheet = "A0_原始数据_745"))
+
+> # 获取所有唯一节点
+> all_nodes <- unique(c(all_edges$source, all_edges$target))
+
+> n_nodes <- length(all_nodes)
+
+> cat("节点数量:", n_nodes, "\n")
+节点数量: 85 
+
+> # 创建节点ID到索引的映射
+> node_index <- setNames(1:n_nodes, all_nodes)
+
+> # 找到澄观的索引
+> chengguan_id <- "MO00"
+
+> chengguan_index <- node_index[chengguan_id]
+
+> cat("澄观节点ID:", chengguan_id, ", 索引:", chengguan_index, "\n")
+澄观节点ID: MO00 , 索引: 17 
+
+> # 构建邻接矩阵的辅助函数
+> build_matrix_from_edges <- function(edges_df, node_index, n_nodes, weight_col = NULL) {
++     # 创建空矩阵
++     mat <- matrix(0, nrow =  .... [TRUNCATED] 
+
+> # 读取全期各维度数据并构建矩阵
+> cat("\n=== 构建全期维度矩阵 ===\n")
+
+=== 构建全期维度矩阵 ===
+
+> # 各维度从 A0 权威派生（该维度归属=1 的子集，含 NA 保护）
+> str_edges <- all_edges[!is.na(all_edges$STR) & all_edges$STR == 1, , drop = FALSE]
+
+> rel_edges <- all_edges[!is.na(all_edges$REL) & all_edges$REL == 1, , drop = FALSE]
+
+> cog_edges <- all_edges[!is.na(all_edges$COG) & all_edges$COG == 1, , drop = FALSE]
+
+> cat("STR==1 有向边:", nrow(str_edges), "| REL==1:", nrow(rel_edges), "| COG==1:", nrow(cog_edges), "\n")
+STR==1 有向边: 455 | REL==1: 363 | COG==1: 395 
+
+> # 构建三个维度的邻接矩阵（使用STR/REL/COG列作为权重）
+> mat_structural <- build_matrix_from_edges(str_edges, node_index, n_nodes, "STR")
+
+> mat_relational <- build_matrix_from_edges(rel_edges, node_index, n_nodes, "REL")
+
+> mat_cognitive <- build_matrix_from_edges(cog_edges, node_index, n_nodes, "COG")
+
+> # 构建总体网络矩阵（三个维度取并集，有边即记为1）
+> mat_overall <- sign(mat_structural + mat_relational + mat_cognitive)
+
+> cat("结构维度矩阵：非零元素", sum(mat_structural != 0), "\n")
+结构维度矩阵：非零元素 382 
+
+> cat("关系维度矩阵：非零元素", sum(mat_relational != 0), "\n")
+关系维度矩阵：非零元素 231 
+
+> cat("认知维度矩阵：非零元素", sum(mat_cognitive != 0), "\n")
+认知维度矩阵：非零元素 264 
+
+> cat("总体网络矩阵：非零元素", sum(mat_overall != 0), "\n")
+总体网络矩阵：非零元素 550 
+
+> # ============================================================================
+> # 第二步：构建维度多层网络（4层：认知/关系/结构/总体）
+> # ================================ .... [TRUNCATED] 
+
+=== 构建维度多层网络 ===
+
+> # 创建维度列表
+> dimensions <- list(
++     认知 = mat_cognitive,
++     关系 = mat_relational,
++     结构 = mat_structural,
++     总体 = mat_overall
++ )
+
+> dim_names <- names(dimensions)
+
+> # 计算各维度网络指标
+> dim_analysis <- list()
+
+> for(i in 1:4) {
++     dim_name <- dim_names[i]
++     mat <- dimensions[[i]]
++ 
++     # 创建igraph对象
++     g <- graph_from_adjacency_matrix(mat, mode = .... [TRUNCATED] 
+
+ 认知 维度: 
+  活跃节点: 81  边数: 264 
+  密度: 0.0407  传递性: 0.2467 
+  澄观度数: 135  中介中心性: 4825.34 
+
+ 关系 维度: 
+  活跃节点: 83  边数: 231 
+  密度: 0.0339  传递性: 0.1781 
+  澄观度数: 131  中介中心性: 5398.66 
+
+ 结构 维度: 
+  活跃节点: 62  边数: 382 
+  密度: 0.101  传递性: 0.252 
+  澄观度数: 34  中介中心性: 1062.73 
+
+ 总体 维度: 
+  活跃节点: 85  边数: 550 
+  密度: 0.077  传递性: 0.2831 
+  澄观度数: 141  中介中心性: 4699.83 
+
+> # 创建维度对比表
+> dim_comparison <- data.frame(
++     维度 = dim_names,
++     活跃节点数 = sapply(dim_analysis, function(x) x$n_nodes),
++     边数 = sapply(dim_ana .... [TRUNCATED] 
+
+> print(dim_comparison)
+     维度 活跃节点数 边数   密度 传递性 澄观总度数 澄观入度 澄观出度 澄观中介中心性
+认知 认知         81  264 0.0407 0.2467        135       71       64        4825.34
+关系 关系         83  231 0.0339 0.1781        131       70       61        5398.66
+结构 结构         62  382 0.1010 0.2520         34       14       20        1062.73
+总体 总体         85  550 0.0770 0.2831        141       77       64        4699.83
+
+> write.csv(dim_comparison, "dimension_comparison.csv", row.names = FALSE)
+
+> # ============================================================================
+> # 第三步：维度间关系分析（层间分析）
+> # =========================================== .... [TRUNCATED] 
+
+=== 维度间关系分析 ===
+
+> # 计算维度间的矩阵相关性（QAP相关）
+> qap_results <- data.frame(
++     维度对 = character(),
++     相关系数 = numeric(),
++     含义 = character()
++ )
+
+> pairs <- list(
++     c("认知", "关系"),
++     c("认知", "结构"),
++     c("关系", "结构"),
++     c("认知", "总体"),
++     c("关系", "总体"),
++     c("结构", "总体")
++ )
+
+> for(pair in pairs) {
++     mat1 <- dimensions[[pair[1]]]
++     mat2 <- dimensions[[pair[2]]]
++ 
++     # 向量化并计算相关
++     vec1 <- as.vector(mat1)
++     .... [TRUNCATED] 
+认知 - 关系  相关系数: 0.8242 ( 强相关 )
+认知 - 结构  相关系数: 0.3133 ( 中等相关 )
+关系 - 结构  相关系数: 0.27 ( 弱相关 )
+认知 - 总体  相关系数: 0.6784 ( 强相关 )
+关系 - 总体  相关系数: 0.6331 ( 强相关 )
+结构 - 总体  相关系数: 0.8231 ( 强相关 )
+
+> write.csv(qap_results, "dimension_correlations.csv", row.names = FALSE)
+
+> # ============================================================================
+> # 第四步：可视化
+> # ===================================================== .... [TRUNCATED] 
+
+=== 生成可视化 ===
+
+> # 1. 各维度网络密度对比图
+> p1 <- ggplot(dim_comparison, aes(x = 维度, y = 密度, fill = 维度)) +
++     geom_bar(stat = "identity") +
++     geom_text(aes(label = rou .... [TRUNCATED] 
+
+> ggsave("dimension_density_comparison.png", p1, width = 8, height = 6, dpi = 300)
+
+> # 2. 澄观在各维度的中心性雷达图数据
+> centrality_df <- data.frame(
++     维度 = rep(dim_names, each = 3),
++     指标 = rep(c("总度数", "入度", "出度"), 4),
++     值 = c(
++     .... [TRUNCATED] 
+
+> p2 <- ggplot(centrality_df, aes(x = 维度, y = 值, fill = 指标)) +
++     geom_bar(stat = "identity", position = "dodge") +
++     theme_minimal() +
++     l .... [TRUNCATED] 
+
+> ggsave("chengguan_degree_by_dimension.png", p2, width = 8, height = 6, dpi = 300)
+
+> # 3. 维度间相关性热力图
+> cor_matrix <- matrix(0, nrow = 4, ncol = 4)
+
+> rownames(cor_matrix) <- dim_names
+
+> colnames(cor_matrix) <- dim_names
+
+> for(pair in pairs) {
++     i <- which(dim_names == pair[1])
++     j <- which(dim_names == pair[2])
++     cor_val <- cor(as.vector(dimensions[[pair[1 .... [TRUNCATED] 
+
+> cor_df <- as.data.frame(cor_matrix)
+
+> cor_df$维度1 <- rownames(cor_df)
+
+> cor_long <- cor_df %>%
++     pivot_longer(cols = -维度1, names_to = "维度2", values_to = "相关性")
+
+> p3 <- ggplot(cor_long, aes(x = 维度1, y = 维度2, fill = 相关性)) +
++     geom_tile() +
++     geom_text(aes(label = round(相关性, 2))) +
++     scale_fill_gradi .... [TRUNCATED] 
+
+> ggsave("dimension_correlation_heatmap.png", p3, width = 7, height = 6, dpi = 300)
+
+> # 4. 四维度网络结构对比（2x2布局）
+> png("four_dimensions_network.png", width = 1600, height = 1200)
+
+> par(mfrow = c(2, 2))
+
+> for(i in 1:4) {
++     dim_name <- dim_names[i]
++     mat <- dimensions[[i]]
++     g <- graph_from_adjacency_matrix(mat, mode = "directed", weighted  .... [TRUNCATED] 
+
+> dev.off()
+null device 
+          1 
+
+> cat("\n可视化图表已保存！\n")
+
+可视化图表已保存！
+
+> # ============================================================================
+> # 第五步：四期数据处理
+> # ================================================== .... [TRUNCATED] 
+
+=== 四期数据处理 ===
+
+> # 读取四期各维度数据
+> # 四期期名（各期维度边表由 A0 按 period + 维度归属派生）
+> period_sheets <- list(P1 = TRUE, P2 = TRUE, P3 = TRUE, P4 = TRUE)
+
+> period_names <- c("P1(738-768)", "P2(769-799)", "P3(800-810)", "P4(811-839)")
+
+> period_analysis <- list()
+
+> for(i in 1:4) {
++     p_name <- names(period_sheets)[i]
++ 
++     cat("\n处理", p_name, "...\n")
++ 
++     # 各期各维度从 A0 派生（period + 维度归属=1，含 NA 保护）
++     .... [TRUNCATED] 
+
+处理 P1 ...
+  节点: 85  边: 45  密度: 0.0063  澄观度数: 24 
+
+处理 P2 ...
+  节点: 85  边: 219  密度: 0.0307  澄观度数: 80 
+
+处理 P3 ...
+  节点: 85  边: 253  密度: 0.0354  澄观度数: 80 
+
+处理 P4 ...
+  节点: 85  边: 229  密度: 0.0321  澄观度数: 74 
+
+> # 四期对比表
+> period_df <- data.frame(
++     时期 = period_names,
++     节点数 = sapply(period_analysis, function(x) x$n_nodes),
++     边数 = sapply(period_ana .... [TRUNCATED] 
+
+> print(period_df)
+                   时期 节点数 边数   密度 澄观度数 结构边数 关系边数 认知边数
+P1(738-768) P1(738-768)     85   45 0.0063       24       16       34       30
+P2(769-799) P2(769-799)     85  219 0.0307       80      131      145      171
+P3(800-810) P3(800-810)     85  253 0.0354       80      157       94      108
+P4(811-839) P4(811-839)     85  229 0.0321       74      151       90       86
+
+> write.csv(period_df, "four_periods_comparison.csv", row.names = FALSE)
+
+> # 四期演化图（ggplot2 3.4.0+使用linewidth替代size）
+> p4 <- ggplot(period_df, aes(x = 时期, y = 密度, group = 1)) +
++     geom_line(linewidth = 1.2, color = "blue" .... [TRUNCATED] 
+
+> ggsave("four_periods_evolution.png", p4, width = 10, height = 6, dpi = 300)
+
+> # 四期各维度边数演化图
+> period_long <- period_df %>%
++     select(时期, 结构边数, 关系边数, 认知边数) %>%
++     pivot_longer(cols = -时期, names_to = "维度", values_to = "边数")
+
+> p5 <- ggplot(period_long, aes(x = 时期, y = 边数, fill = 维度)) +
++     geom_bar(stat = "identity", position = "dodge") +
++     theme_minimal() +
++     la .... [TRUNCATED] 
+
+> ggsave("four_periods_dimension_edges.png", p5, width = 10, height = 6, dpi = 300)
+
+> cat("\n四期分析完成！\n")
+
+四期分析完成！
+
+> # ============================================================================
+> # 第六步：生成总结报告
+> # ================================================== .... [TRUNCATED] 
+
+=== 生成总结报告 ===
+
+> sink("analysis_report.txt")
+
+> cat("\n\n✓ 分析完成！所有结果已保存到 ", out_dir, "/\n", sep = "")
+
+
+✓ 分析完成！所有结果已保存到 D:/cgsc_dissertation/_code chapter/ch06/6.1/chengguan_multilayer_dimensions_v2/
+
+> # 保存全部工作空间为 .RData（含 ERGM 模型、比较表等所有运行结果）
+> save.image(file.path(out_dir, "chengguan_multilayer_dimensions_v2_results.RData"))
+警告信息:
+1: 程序包‘dplyr’是用R版本4.6.1 来建造的 
+2: 程序包‘readxl’是用R版本4.6.1 来建造的 

@@ -1,0 +1,104 @@
+===== ERGM模型分析结果（修复版v9）=====
+
+修复说明:
+1. 模型2：使用 nodecov(layer) + absdiff(layer) 替代 nodematch
+   解决0阶(仅1节点)和3阶(864节点)导致的-Inf系数问题
+
+2. 模型3/4：gwesp/gwdsp使用fixed=TRUE固定decay=0.25
+   避免fixed=FALSE导致的模型退化和密度爆炸
+
+3. v9硬调：模型3/4使用上轮收敛系数作 init（warm-start），
+   并加大 MCMC 采样量（samplesize=5000, interval=500）、放宽 MCMLE.maxit=50
+   解决本地 R 4.6.0 下模型3/4 长时间不收敛的问题
+
+--- 模型1：基础模型 ---
+Call:
+ergm(formula = net ~ edges + mutual, control = control.ergm(MCMLE.maxit = 20))
+
+Monte Carlo Maximum Likelihood Results:
+
+       Estimate Std. Error MCMC % z value Pr(>|z|)    
+edges  -6.96176    0.02484      0  -280.3   <1e-04 ***
+mutual  6.08508    0.07512      0    81.0   <1e-04 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+     Null Deviance: 2468838  on 1780890  degrees of freedom
+ Residual Deviance:   33032  on 1780888  degrees of freedom
+ 
+AIC: 33036  BIC: 33060  (Smaller is better. MC Std. Err. = 8.578)
+
+--- 模型2：节点属性模型（修复版v8）---
+Call:
+ergm(formula = net ~ edges + mutual + nodecov("layer") + absdiff("layer"), 
+    control = control.ergm(MCMLE.maxit = 20))
+
+Monte Carlo Maximum Likelihood Results:
+
+              Estimate Std. Error MCMC % z value Pr(>|z|)    
+edges         -2.13804    0.07951      0 -26.890   <1e-04 ***
+mutual         4.88752    0.08548      0  57.179   <1e-04 ***
+nodecov.layer -1.03077    0.01811      0 -56.921   <1e-04 ***
+absdiff.layer  0.01570    0.02564      0   0.612     0.54    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+     Null Deviance: 2468838  on 1780890  degrees of freedom
+ Residual Deviance:   29428  on 1780886  degrees of freedom
+ 
+AIC: 29436  BIC: 29485  (Smaller is better. MC Std. Err. = 3.747)
+
+--- 模型3：网络结构模型（修复版v9）---
+Call:
+ergm(formula = net ~ edges + mutual + gwesp(decay = 0.25, fixed = TRUE) + 
+    gwdsp(decay = 0.25, fixed = TRUE) + nodecov("layer"), control = control.ergm(init = c(edges = -3.3895, 
+    mutual = 4.6784, gwesp = 0.7363, gwdsp = 5e-04, nodecov = -0.7578), 
+    MCMLE.maxit = 50, MCMC.samplesize = 5000, MCMC.interval = 500, 
+    MCMLE.density.guard = 20))
+
+Monte Carlo Maximum Likelihood Results:
+
+                       Estimate Std. Error MCMC % z value Pr(>|z|)    
+edges                -3.3903535  0.0993792      0 -34.115   <1e-04 ***
+mutual                4.6789755  0.0918470      0  50.943   <1e-04 ***
+gwesp.OTP.fixed.0.25  0.7353110  0.0451723      0  16.278   <1e-04 ***
+gwdsp.OTP.fixed.0.25  0.0004395  0.0008464      0   0.519    0.604    
+nodecov.layer        -0.7577014  0.0212856      0 -35.597   <1e-04 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+     Null Deviance: 2468838  on 1780890  degrees of freedom
+ Residual Deviance:   28993  on 1780885  degrees of freedom
+ 
+AIC: 29003  BIC: 29065  (Smaller is better. MC Std. Err. = 2.456)
+
+--- 模型4：完整模型（修复版v9）---
+Call:
+ergm(formula = net ~ edges + mutual + gwesp(decay = 0.25, fixed = TRUE) + 
+    nodecov("layer") + absdiff("layer"), control = control.ergm(init = c(edges = -3.4341, 
+    mutual = 4.6855, gwesp = 0.748, nodecov = -0.7578, absdiff = 0.0524), 
+    MCMLE.maxit = 50, MCMC.samplesize = 5000, MCMC.interval = 500, 
+    MCMLE.density.guard = 20))
+
+Monte Carlo Maximum Likelihood Results:
+
+                     Estimate Std. Error MCMC % z value Pr(>|z|)    
+edges                -3.43177    0.10170      0 -33.745   <1e-04 ***
+mutual                4.67848    0.09191      0  50.902   <1e-04 ***
+gwesp.OTP.fixed.0.25  0.74961    0.03887      0  19.284   <1e-04 ***
+nodecov.layer        -0.75822    0.02137      0 -35.485   <1e-04 ***
+absdiff.layer         0.05289    0.02326      0   2.273    0.023 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+     Null Deviance: 2468838  on 1780890  degrees of freedom
+ Residual Deviance:   28974  on 1780885  degrees of freedom
+ 
+AIC: 28984  BIC: 29046  (Smaller is better. MC Std. Err. = 2.314)
+
+===== 模型比较 =====
+             模型      AIC      BIC 收敛状态
+1     模型1: 基础 33035.63 33060.41   已收敛
+2 模型2: 节点属性 29435.80 29485.37   已收敛
+3 模型3: 网络结构 29002.76 29064.72   已收敛
+4     模型4: 完整 28983.89 29045.86   已收敛

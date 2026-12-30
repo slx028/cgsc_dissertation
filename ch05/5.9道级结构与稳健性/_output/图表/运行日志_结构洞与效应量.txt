@@ -1,0 +1,26 @@
+========================================
+ch05 结构洞替代指标 与 边界效应量（85 节点 / 746 记录）
+运行时间：2026-11-15 19:15:06
+========================================
+图：节点 85；有序弧 618
+Degree 零值节点数：0；Closeness 非有限数：0
+
+主指标 Top15：A001755、A021988、A004379、A004215、A004177、A002120、A004380、A004375、A004169、A004383、A004382、A004368、94352、A000587、A009613
+对照 Top15（已取负同向）：A001755、A004215、A002120、A004380、A004383、A004169、A004382、A004375、A000993、A000391、A001417、A002108、A009144、A009165、A009167
+两法共同识别：8/15（53.3%）
+两法分值 Spearman（h 取负后）：0.5713
+澄观在对照指标中的位次（取负后）：1
+
+Top10 主指标：
+
+
+维度表行数：746；列：source、target、label_s、label_t、relationship_type、relationship_dir、period、STR、REL、COG、Primary_Dim、Secondary_Dim、Dim_Count
+维度对齐成功行数：746 / 746
+参与效应量之边：746；同道 399；跨道 347
+
+边界效应量（同道 n=399，跨道 n=347）：
+
+
+图已写：D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output/图表/figA5_effect_size_forest_v2.png
+
+输出：D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output/图表；D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output

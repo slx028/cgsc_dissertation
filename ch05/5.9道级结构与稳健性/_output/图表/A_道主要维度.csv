@@ -1,0 +1,12 @@
+"道","主要维度","边数","占比"
+"","Relational",8,0.889
+"关内道","Structural",249,0.458
+"河北道","Structural",24,0.667
+"河东道","Relational",15,0.833
+"河南道","Relational",26,0.448
+"淮南道","Relational",2,1
+"剑南道","Relational",10,0.909
+"江南道","Relational",25,0.758
+"江南东道","Relational",11,1
+"江南西道","Relational",8,1
+"陇右道","Structural",11,0.688

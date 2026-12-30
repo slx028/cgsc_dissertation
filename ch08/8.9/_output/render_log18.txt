@@ -1,0 +1,13 @@
+ERROR: NotFound: 系统找不到指定的文件。 (os error 2): stat 'D:\cgsc_dissertation\ch04-part1_files'
+
+Stack trace:
+    at Object.statSync (ext:deno_fs/30_fs.js:415:3)
+    at createWalkEntrySync (file:///C:/Users/31727/AppData/Local/Programs/Quarto/bin/quarto.js:2821:22)
+    at walkSync (file:///C:/Users/31727/AppData/Local/Programs/Quarto/bin/quarto.js:2948:11)
+    at walkSync.next (<anonymous>)
+    at walkSync (file:///C:/Users/31727/AppData/Local/Programs/Quarto/bin/quarto.js:2987:14)
+    at walkSync.next (<anonymous>)
+    at advanceMatch (file:///C:/Users/31727/AppData/Local/Programs/Quarto/bin/quarto.js:3070:21)
+    at advanceMatch.next (<anonymous>)
+    at expandGlobSync (file:///C:/Users/31727/AppData/Local/Programs/Quarto/bin/quarto.js:3092:18)
+    at expandGlobSync.next (<anonymous>)

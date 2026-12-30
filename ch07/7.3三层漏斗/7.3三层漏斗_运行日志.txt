@@ -1,0 +1,136 @@
+
+Attaching package: 'statnet.common'
+
+The following objects are masked from 'package:base':
+
+    attr, order, replace
+
+
+'network' 1.20.0 (2026-02-06), part of the Statnet Project
+* 'news(package="network")' for changes since last version
+* 'citation("network")' for citation information
+* 'https://statnet.org' for help, support, and other information
+
+sna: Tools for Social Network Analysis
+Version 2.8 created on 2024-09-07.
+copyright (c) 2005, Carter T. Butts, University of California-Irvine
+ For citation information, type citation("sna").
+ Type help(package="sna") to get started.
+
+
+Attaching package: 'igraph'
+
+The following objects are masked from 'package:sna':
+
+    betweenness, bonpow, closeness, components, degree, dyad.census,
+    evcent, hierarchy, is.connected, neighborhood, triad.census
+
+The following objects are masked from 'package:network':
+
+    %c%, %s%, add.edges, add.vertices, delete.edges, delete.vertices,
+    get.edge.attribute, get.edges, get.vertex.attribute, is.bipartite,
+    is.directed, list.edge.attributes, list.vertex.attributes,
+    set.edge.attribute, set.vertex.attribute
+
+The following objects are masked from 'package:stats':
+
+    decompose, spectrum
+
+The following object is masked from 'package:base':
+
+    union
+
+Warning message:
+package 'readxl' was built under R version 4.6.1 
+输出目录: D:/cgsc_dissertation/_code chapter/ch07/7.3三层漏斗 
+New names:
+• `` -> `...15`
+节点数: 85 
+澄观 id: MO00 
+身份分布: 皇帝 9 , 官员 30 , 僧人 46 , 文人 0 
+
+edges_746 总边数: 746 
+澄观自我中心边数: 258 
+
+  M1: 有向 14 条, 唯一配对 9, 权重 1.00
+  M2: 有向 74 条, 唯一配对 42, 权重 0.80
+  M3: 有向 37 条, 唯一配对 21, 权重 0.85
+  M4: 有向 1 条, 唯一配对 1, 权重 0.65
+  M23: 唯一配对 43
+
+✓ 矩阵与节点属性矩阵已写入: D:/cgsc_dissertation/_code chapter/ch07/7.3三层漏斗 
+
+核对矩阵  M1: 行/列标签一致 = TRUE ; 数值完全一致 = TRUE ; 非零(重建/基线) = 18/18 
+核对矩阵  M2: 行/列标签一致 = TRUE ; 数值完全一致 = TRUE ; 非零(重建/基线) = 84/84 
+核对矩阵  M3: 行/列标签一致 = TRUE ; 数值完全一致 = TRUE ; 非零(重建/基线) = 42/42 
+核对矩阵  M23: 行/列标签一致 = TRUE ; 数值完全一致 = TRUE ; 非零(重建/基线) = 86/86 
+核对矩阵  M4: 行/列标签一致 = TRUE ; 数值完全一致 = TRUE ; 非零(重建/基线) = 2/2 
+
+【1. 网络描述性统计】
+      Matrix Nodes Edges Density_pct Weight_Sum Avg_Weight CG_Degree
+     M1_皇权    85     9        0.25       9.00      1.000         9
+ M2_请法护法    85    42        1.15      33.60      0.800        42
+ M3_著作关联    85    21        0.57      17.85      0.850        21
+    M23_合并    85    43        1.18      35.45      0.824        43
+ M4_文人赞颂    85     1        0.03       0.65      0.650         1
+
+【2. QAP矩阵相关检验】
+   M1-M2 r= 0.3054 , p= 0e+00 , CI[ -0.0054 ,  0.0464 ]
+   M2-M3 r= 0.6711 , p= 0e+00 , CI[ -0.0082 ,  0.0258 ]
+   M1-M3 r= -0.0038 , p= 1e+00 , CI[ -0.0038 ,  0.0693 ]
+   M1-M23 r= 0.2925 , p= 0e+00 , CI[ -0.0054 ,  0.0473 ]
+
+【3. MRQAP回归模型】
+       Model         R2       p_value
+       M2~M1 0.09323558 6.130843e-154
+    M3~M2+M1 0.49835919  0.000000e+00
+      M23~M1 0.08552768 8.436958e-141
+  M2~M1+Attr 0.09475601 1.957530e-152
+ M23~M1+Attr 0.08720944 1.313322e-139
+
+【4. 展平回归（补充）】
+  M2 ~ M1: R²= 0.09328219 
+  M3 ~ M2+M1: R²= 0.4984269 
+  M23 ~ M1: R²= 0.08557389 
+
+【5. 网络密度】
+  M1: 0.0025 
+  M2: 0.0094 
+  M3: 0.005 
+  M23: 0.0099 
+  M4: 2e-04 
+  ✓ 可视化已保存: 三层漏斗_MRQAP_分析结果.pdf
+There were 34 warnings (use warnings() to see them)
+
+
+========== 与 2026-10-25 基线数值核对 ==========
+             Key      Ref           Cur Match
+       QAP.M1-M2  0.30540  0.3054213311    OK
+       QAP.M2-M3  0.67110  0.6710961110    OK
+       QAP.M1-M3 -0.00380 -0.0037768532    OK
+      QAP.M1-M23  0.29250  0.2925301572    OK
+        R2.M2~M1  0.09324  0.0932355812    OK
+     R2.M3~M2+M1  0.49836  0.4983591912    OK
+       R2.M23~M1  0.08553  0.0855276764    OK
+   R2.M2~M1+Attr  0.09476  0.0947560112    OK
+  R2.M23~M1+Attr  0.08721  0.0872094352    OK
+         Dens.M1  0.00250  0.0025210084    OK
+         Dens.M2  0.00940  0.0094117647    OK
+         Dens.M3  0.00500  0.0050000000    OK
+        Dens.M23  0.00990  0.0099299720    OK
+         Dens.M4  0.00020  0.0001820728    OK
+   Desc.M1.Edges  9.00000  9.0000000000    OK
+  Desc.M1.Weight  9.00000  9.0000000000    OK
+   Desc.M2.Edges 42.00000 42.0000000000    OK
+  Desc.M2.Weight 33.60000 33.6000000000    OK
+   Desc.M3.Edges 21.00000 21.0000000000    OK
+  Desc.M3.Weight 17.85000 17.8500000000    OK
+  Desc.M23.Edges 43.00000 43.0000000000    OK
+ Desc.M23.Weight 35.45000 35.4500000000    OK
+   Desc.M4.Edges  1.00000  1.0000000000    OK
+  Desc.M4.Weight  0.65000  0.6500000000    OK
+核对结论: 全部一致，无需更新数值 
+
+========================================
+完成！全部输出已保存至: D:/cgsc_dissertation/_code chapter/ch07/7.3三层漏斗 
+========================================

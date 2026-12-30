@@ -1,0 +1,43 @@
+========================================
+ch05 第九节 道级结构复核（85 节点 / 746 记录）
+运行时间：2026-11-15 19:15:07
+========================================
+边表行数：746
+id 映射：746/746
+维度对齐：746 / 746
+全期：弧 618；无向投影 352
+整体密度（85 节点、618 弧，有向分母 n(n−1)）：0.0866；无向分母：0.0986
+
+Louvain：社区数 5；模块度 0.4251
+
+================ 口径 A ================
+道分布：
+
+记录级：同道内 399，跨道 347，道缺失 0
+各期首位道对：P1:关内道-江南道(17)；P2:关内道-关内道(118)；P3:关内道-关内道(134)；P4:关内道-关内道(119)
+
+legacy 映射覆盖：85/85
+
+================ 口径 B ================
+道分布：
+
+记录级：同道内 197，跨道 531，道缺失 18
+
+P1 道对（前9）：
+各期首位道对：P1:江南东道-江南东道(19)；P2:关内道-江南东道(35)；P3:关内道-关内道(48)；P4:关内道-江南东道(44)
+
+社区表（A）：
+
+社区表（B）：
+图已写：D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output/图表/fig62_dao_community_v2.png
+图已写：D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output/图表/fig50_period_boundary_trend_v2.png
+
+全网：Constraint 均值 0.419；有效规模均值 4.194；澄观 Constraint 0.0461
+图已写：D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output/图表/fig52_dao_dimensions_bar_v2.png
+图已写：D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output/图表/fig56_dao_chord_overall_v2.png
+图已写：D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output/图表/fig61_chengguan_dao_connections_v2.png
+
+道级聚合图：9 节点、19 边；社区数 1；模块度 0
+道级社区归属：关内道=1；河北道=1；河东道=1；河南道=1；剑南道=1；江南东道=1；山南道=1；淮南道=1；江南西道=1
+
+输出：D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output/图表；D:/cgsc_dissertation/_code chapter/ch05/5.9道级结构与稳健性/_output

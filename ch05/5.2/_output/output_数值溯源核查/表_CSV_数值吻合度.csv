@@ -1,0 +1,127 @@
+﻿起始行,label,表题,表内数值数,最高吻合度,最吻合CSV
+429,tbl-symbolic-capital,澄观符号资本四期积累,12,1.0,5\output_四期16模型\四期网络描述性统计.csv
+491,tbl-structural-holes,澄观结构洞四期动态演化,12,1.0,5\output_第一节指标\澄观四期指标.csv
+859,tbl-edge-coding,边关系编码规则,7,1.0,5\5-子网络\chengguan_nodes_cleaned_85.csv
+1075,tbl-iv-operationalization,自变量操作化与测量,6,1.0,5\ch05_数据口径登记表.csv
+1531,tbl-chengguan-evolution,澄观网络中心性四期演化,32,1.0,5\output_第一节指标\澄观四期指标.csv
+1627,tbl-表2_似然比检验lr_test,表2 似然比检验（LR Test）,20,1.0,5\output_第一节空间回归\四期空间依赖.csv
+1660,tbl-表3_sar模型wald检验,表3 SAR模型Wald检验,22,1.0,5\output_第一节空间回归\四期空间依赖.csv
+1686,tbl-表4_sem模型wald检验,表4 SEM模型Wald检验,18,1.0,5\output_第一节空间回归\四期空间依赖.csv
+1853,tbl-model-diagnostics,模型诊断结果,24,1.0,5\output_第一节空间回归\四期诊断.csv
+1910,tbl-white-test,White检验与BP检验结果,16,1.0,5\output_第一节空间回归\四期诊断.csv
+1969,tbl-表1_chow结构性断点检验,表1 Chow结构性断点检验,22,1.0,5\output_第一节空间回归\Chow断点.csv
+2682,tbl-3_2,表3-2 同质性指标编码,20,1.0,5\output_六类子网\六类子网_ERGM系数.csv
+3118,tbl-6_7,表6-7 三位高僧的关系维度资本与皇权庇护比较,6,1.0,5\output_gis85\analysis_nodes_with_centrality.csv
+4572,tbl-ergm-model-selection,ERGM三模型AIC/BIC比较,6,1.0,5\output_三模型ERGM\三模型AIC与拟合.csv
+4721,tbl-coef-stability,核心系数在三模型中之稳定性比较,12,1.0,5\output_三模型ERGM\三模型系数.csv
+5146,tbl-diwang-ergm-mapping,帝网概念与ERGM参数之映射关系,6,1.0,5\output_四期16模型\16模型系数.csv
+5342,tbl-political-status,政治地位编码体系,9,1.0,5\output_gephi\chengguan_nodes_for_gephi.csv
+5475,tbl-horizontal-compare,横向比较：同模型不同距离,16,1.0,5\output_gephi\chengguan_edges_for_gephi.csv
+5493,tbl-vertical-compare,纵向比较：同距离不同模型,16,1.0,5\output_gephi\chengguan_edges_for_gephi.csv
+5669,tbl-distance-comparison,原始距离与log距离模型AIC对比,20,1.0,5\output_四期16模型\16模型AIC与拟合.csv
+5791,tbl-model-selection,四期ERGM模型选择对比（AIC/BIC）,57,1.0,5\output_四期16模型\16模型AIC与拟合.csv
+7447,tbl-descriptive-indicators,描述性统计指标体系,6,1.0,5\output_三模型ERGM\三模型系数.csv
+7617,tbl-supplementary-tests,补充统计检验结果,32,1.0,5.7描述性统计\output\hypothesis_test_fixed\补充检验结果.csv
+7777,tbl-robustness-strategies,稳健性检验策略,11,1.0,5\ch05_数据口径登记表.csv
+8496,tbl-stability-gradient,去重前后排序稳定性：前N名节点的稳健性梯度,12,1.0,5\output_gis85\hole_alt_compare.csv
+2140,tbl-表1_道坐标补缺口径,表1 以道治所坐标补缺后的OLS结果,30,0.967,5\output_第一节空间回归\四期OLS_道坐标补缺.csv
+2202,tbl-表3_距长安锚点,表3 以长安为锚点的OLS结果,30,0.967,5\output_第一节空间回归\四期OLS_距长安.csv
+1887,tbl-heteroskedasticity,HC3 稳健标准误下的系数与p值,63,0.952,5\output_第一节空间回归\四期OLS_异方差稳健.csv
+4418,tbl-table-49,澄观四阶段时期划分说明表,19,0.947,5\output_第一节指标\澄观四期指标.csv
+1602,tbl-表1_四期模型aic比较,表1 四期模型AIC比较,18,0.944,5\output_第一节空间回归\四期空间依赖.csv
+1754,tbl-圈层分布,表6 四期两圈层内节点数（150 km半径）,18,0.944,5\output_gis85\hole_alt_compare.csv
+1997,tbl-表2_bootstrap跨期系数差异bca_95%_ci,表2 Bootstrap跨期系数差异（BCa 95% CI）,71,0.944,5\output_第一节空间回归\跨期差异_全部.csv
+4436,tbl-table-50,三类同质性变量编码规则表,17,0.941,5\output_gephi\chengguan_nodes_for_gephi.csv
+4645,tbl-hypothesis-robustness,五假设在三模型中之稳健性检验,17,0.941,5\output_三模型ERGM\三模型系数.csv
+1795,tbl-表6_敏感性分析：不同带宽的moran,表6 三带宽下四期残差Moran's I,33,0.939,5\output_第一节空间回归\Moran敏感性_带宽.csv
+4003,tbl-8_14,多重比较校正,28,0.929,5\output_gephi\chengguan_nodes_for_gephi.csv
+4097,tbl-8_18,空间权重矩阵敏感性（三档作用半径）,61,0.918,5\output_第一节空间回归\空间权重敏感性_带宽.csv
+1506,tbl-permutation,Permutation检验结果（距离效应）,12,0.917,5\output_第一节空间回归\四期Permutation.csv
+6155,tbl-robustness-detail,MPLE与MLE估计结果详细对比（P3期）,21,0.905,5\output_四期16模型\16模型系数.csv
+2169,tbl-表2_剔除澄观,表2 剔除澄观后的OLS结果,30,0.9,5\output_第一节空间回归\四期OLS_剔除澄观.csv
+4126,tbl-8_19,线性关系检验,16,0.875,5\output_gephi\chengguan_nodes_for_gephi.csv
+5266,tbl-sample-info,样本基本信息,8,0.875,5\output_按表号\tbl-ch04-identity-dist.csv
+2652,tbl-3_1,表3-1 关系类型编码,15,0.867,5\output_第二节复现\节点级指标_四期.csv
+2920,tbl-6_1,表6-1 认知维度→知识产出效应回归,65,0.862,5\output_gephi\chengguan_nodes_for_gephi.csv
+7937,tbl-kendall-tau,Kendall's tau相关性：多版本度中心性排序稳定性,14,0.857,5.7描述性统计\output\hypothesis_test_fixed\补充检验结果.csv
+1312,tbl-表1_四期ols空间回归结果,表1 四期OLS空间回归结果,60,0.85,5\output_第一节空间回归\四期OLS.csv
+3301,tbl-6_12,表6-12 三维度协同效应检验,46,0.848,5\output_gephi\chengguan_nodes_for_gephi.csv
+5291,tbl-period-division,澄观社会资本四期划分,24,0.833,5\output_按表号\tbl-network-desc.csv
+5816,tbl-lrt-test,LRT似然比检验结果,24,0.833,5.1\DW_CGSC_v1.0_代码6_四期空间回归动态演化1\period_regression_summary.csv
+6045,tbl-density-cg,网络密度与澄观效应的四期对比,24,0.833,5\output_按表号\tbl-network-desc.csv
+4306,tbl-8_28,结构洞价值与同质性强度的关系,17,0.824,5\output_gephi\chengguan_nodes_for_gephi.csv
+8716,tbl-robustness-summary,多版本一致性检验：核心发现的稳健性评估,34,0.824,5\output_第二节复现\节点级指标_四期.csv
+3212,tbl-6_9,表6-9 群体间信息差异度,22,0.818,5\output_gephi\chengguan_nodes_for_gephi.csv
+5756,tbl-cggeo-trend,cg_geo系数四期演化趋势,11,0.818,5\output_四期16模型\16模型系数.csv
+4607,tbl-ergm-full-coef,ERGM完整模型（模型C）系数估计结果,32,0.812,5\output_三模型ERGM\三模型系数.csv
+5403,tbl-16-models,16个ERGM模型详细列表,52,0.808,5\output_四期16模型\16模型AIC与拟合.csv
+6293,tbl-sparsity-evolution,稀疏性之四期演化,20,0.8,5\output_按表号\tbl-network-desc.csv
+3332,tbl-6_13,表6-13 协同效应的时期演化,29,0.793,5\output_gephi\chengguan_nodes_for_gephi.csv
+9670,tbl-sh-broker,表11 Burt 结构洞占据者判据与澄观实测之对照,14,0.786,5\output_按表号\tbl-ch04-sh-compare.csv
+3854,tbl-8_8,认知维度替代指标检验,23,0.783,5\output_gephi\chengguan_nodes_for_gephi.csv
+5840,tbl-hypothesis-test,研究假设检验结果汇总,23,0.783,5\output_四期16模型\16模型系数.csv
+7545,tbl-hypothesis-results,假设检验结果汇总,63,0.778,5\output_gis85\hole_alt_compare.csv
+3070,tbl-6_5,表6-5 时期异质性：关系维度→皇权庇护,44,0.773,5\output_gephi\chengguan_nodes_for_gephi.csv
+2953,tbl-6_2,表6-2 澄观认知资本的网络溢出效应,26,0.769,5\output_gephi\chengguan_nodes_for_gephi.csv
+9087,tbl-miaojue-tower-structure,妙觉塔式层级组织结构,13,0.769,5\output_多阶结构洞\阶层结构洞_1335节点.csv
+4194,tbl-8_22,Bootstrap稳健估计,29,0.759,5\output_第二节复现\节点级指标_四期.csv
+888,tbl-four-period-setting,澄观生平四阶段划分标准与网络基础特征,16,0.75,5\output_四期16模型\四期网络描述性统计.csv
+2047,tbl-表3_p2-p3空间格局对比,表3 P2与P3空间格局对比,32,0.75,5\output_第一节空间回归\四期OLS.csv
+3903,tbl-8_10,结构维度替代指标检验,20,0.75,5\output_gephi\chengguan_nodes_for_gephi.csv
+4328,tbl-8_27,张力机制的时期稳健性,24,0.75,5\output_gephi\chengguan_nodes_for_gephi.csv
+3238,tbl-6_10,表6-10 结构洞优势的边界条件检验,27,0.741,5\output_gephi\chengguan_nodes_for_gephi.csv
+7903,tbl-centrality-summary,核心节点度中心性排名（D2无向网络，前10名）,34,0.735,5\output_gephi\chengguan_nodes_for_gephi.csv
+6091,tbl-p3-peak-evidence,P3期峰值之ERGM证据,11,0.727,5\output_四期16模型\16模型系数.csv
+6457,tbl-core-findings,六大核心发现汇总,25,0.72,5\output_四期16模型\16模型系数.csv
+4052,tbl-8_16,MCMC收敛诊断,14,0.714,5\output_第二节复现\节点级指标_四期.csv
+5649,tbl-logdist-coef,四期log_dist系数估计结果,28,0.714,5\output_四期16模型\16模型系数.csv
+5700,tbl-geopol-coef,四期geo_pol系数估计结果,28,0.714,5\output_四期16模型\16模型系数.csv
+5736,tbl-cggeo-coef,四期cg_geo系数估计结果,28,0.714,5\output_四期16模型\16模型系数.csv
+7676,tbl-correction-suggestions,后续分析修正建议,24,0.708,5\output_gis85\hole_alt_compare.csv
+4399,tbl-table-48,网络边关系类型、权重与编码规则表,10,0.7,5\output_第二节复现\节点级指标_四期.csv
+4079,tbl-8_17,空间自相关检验,13,0.692,5\output_第一节空间回归\四期空间依赖.csv
+1480,tbl-bootstrap-ci,Bootstrap BCa 95%置信区间（核心变量）,64,0.688,5\output_第一节空间回归\四期Bootstrap.csv
+8845,tbl-hypothesis-correction,假设修正对照：从预期到实证的严谨调整,32,0.688,5\output_gis85\hole_alt_compare.csv
+54,tbl-isc-vars,制度性空间压缩检验的变量与口径,19,0.684,5\output_gephi\chengguan_nodes_for_gephi.csv
+8793,tbl-sensitivity-analysis,敏感性分析：权重方案对澄观加权度的影响,22,0.682,5\5-子网络\chengguan_nodes_cleaned_85.csv
+8452,tbl-compression-rate,四期去重压缩率：从稀疏到冗余的演化轨迹,28,0.679,5\output_四期16模型\四期网络描述性统计.csv
+6488,tbl-16models-summary,16个ERGM模型核心结果汇总,37,0.676,5\output_四期16模型\16模型系数.csv
+1714,tbl-表5_四期moran,表5 四期Moran,30,0.667,5\output_第一节空间回归\Moran_中介与接近.csv
+3879,tbl-8_9,关系维度替代指标检验,18,0.667,5\output_gephi\chengguan_nodes_for_gephi.csv
+6212,tbl-sparsity-overview,四期网络稀疏性概览,36,0.667,5\output_按表号\tbl-network-desc.csv
+5512,tbl-optimal-models,综合比较：最优模型选择,23,0.652,5\output_四期16模型\最优模型与AB比较.csv
+7714,tbl-weight-sensitivity,权重敏感性分析,20,0.65,5\output_gis85\analysis_boundary_reltype.csv
+3981,tbl-8_13,统计功效分析,34,0.647,5\output_gephi\chengguan_nodes_for_gephi.csv
+1448,tbl-表4_官员效应四期演化,表4 官员效应四期演化,19,0.632,5\output_按表号\tbl-isc-coef.csv
+3044,tbl-6_4,表6-4 中介效应检验：互惠机制,35,0.629,5\output_gephi\chengguan_nodes_for_gephi.csv
+3181,tbl-6_8,表6-8 中介效应检验：信息控制机制,35,0.629,5\output_gephi\chengguan_nodes_for_gephi.csv
+3686,tbl-8_25,四种方案网络规模对比,24,0.625,5\output_gis85\hole_alt_compare.csv
+4381,tbl-table-47,节点基础属性变量编码说明,8,0.625,5\5-子网络\chengguan_nodes_cleaned_85.csv
+5615,tbl-edges-coef,四期edges系数估计结果,32,0.625,5\output_四期16模型\16模型系数.csv
+2977,tbl-6_3,表6-3 反事实分析：移除澄观的网络效应,21,0.619,5\output_gephi\chengguan_nodes_for_gephi.csv
+3406,tbl-6_16,表6-16 网络传承：澄观邻居节点的后代影响力,18,0.611,5\output_gis85\hole_alt_compare.csv
+6778,tbl-typology,制度性远距离之类型学：六类子网络之三种空间逻辑,18,0.611,5\output_六类子网\六类子网_ERGM系数.csv
+3956,tbl-8_12,核心效应量汇总,28,0.607,5\output_第二节复现\节点级指标_四期.csv
+4250,tbl-8_24,空间尺度敏感性：换用道治所坐标之重估,33,0.606,5\output_第一节空间回归\四期OLS_道坐标补缺.csv
+1413,tbl-表3_皇帝效应四期演化,表3 皇帝效应四期演化,25,0.6,5\output_按表号\tbl-isc-coef.csv
+8598,tbl-dimension-overlap,维度组合分布：结构维度作为基础载体的重叠分析,15,0.6,5\output_gephi\chengguan_nodes_for_gephi.csv
+9047,tbl-validation-summary,七项验证综合指标汇总,15,0.6,5\6-三层漏斗数据\MRQAP_网络描述统计.csv
+4220,tbl-8_23,时期划分敏感性分析,68,0.574,5.1\DW_CGSC_v1.0_代码6_四期空间回归动态演化1\period_regression_summary.csv
+3096,tbl-6_6,表6-6 反事实分析：移除『七帝门师』身份,27,0.556,5\output_三重机制ERGM\三重机制系数.csv
+3355,tbl-6_14,表6-14 澄观 vs. 网络均值：三维度配置比较,20,0.55,5\output_gis85\analysis_nodes_with_centrality.csv
+4144,tbl-8_20,遗漏变量敏感性分析,15,0.533,5\output_gephi\chengguan_nodes_for_gephi.csv
+4281,tbl-8_X,同质性效应跨维度稳健性,19,0.526,5\output_gephi\chengguan_nodes_for_gephi.csv
+3750,tbl-8_4,逐一剔除敏感性分析,25,0.52,5\output_gis85\hole_alt_compare.csv
+4032,tbl-8_15,ERGM拟合优度检验,34,0.5,5\output_第二节复现\节点级指标_四期.csv
+3260,tbl-6_11,表6-11 反事实分析：降低结构洞程度,33,0.485,5\output_第二节复现\节点级指标_四期.csv
+3927,tbl-8_11,空间距离替代指标检验,32,0.469,5\output_gephi\chengguan_nodes_for_gephi.csv
+4173,tbl-8_21,异常值敏感性分析,13,0.462,5\output_gephi\chengguan_nodes_for_gephi.csv
+3704,tbl-8_26,四种方案澄观核心指标对比,24,0.458,5\output_第二节复现\节点级指标_四期.csv
+3431,tbl-6_17,表6-17 历史反事实：若无澄观,11,0.455,5\output_gis85\analysis_nodes_with_centrality.csv
+9009,tbl-boundary-sensitivity2,边界敏感性：不同阶数网络的结构特征,22,0.455,5\output_四期16模型\16模型系数.csv
+1376,tbl-表2_四期距离效应检验汇总,表2 四期距离效应检验汇总,31,0.452,5\output_按表号\tbl-isc-coef.csv
+8355,tbl-direction-sensitivity,方向性敏感性：D1有向 vs D2无向网络指标对比,19,0.421,5\ch05_数据口径登记表.csv
+8381,tbl-density-calculation,密度计算方式比较：揭示'密度悖论'的方法论artifact,10,0.4,5\output_gephi\chengguan_nodes_for_gephi.csv
+3384,tbl-6_15,表6-15 澄观社会资本的制度遗产,14,0.357,5\output_gis85\analysis_nodes_with_centrality.csv
+3723,tbl-8_3,四种方案空间回归对比（SEM模型）,33,0.242,5\output_gis85\hole_alt_compare.csv
+8556,tbl-dimension-distribution,三维度边数与密度分布：结构维度的'质'优势,15,0.133,5\5-子网络\chengguan_nodes_cleaned_85.csv

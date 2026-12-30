@@ -1,0 +1,124 @@
+﻿展示CSV,产出脚本,出现次数
+tbl-16-models.csv,17DW_CGSC_v1.0_ch05_16模型组表_四期16模型口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S4_政教网络_制度化拐点与空间压缩.R,3
+tbl-6_12.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 24DW_CGSC_v1.0_ch05_第二节三维度协同效应_中介中心性口径.R,2
+tbl-6_13.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 24DW_CGSC_v1.0_ch05_第二节三维度协同效应_中介中心性口径.R,2
+tbl-6_14.csv,22DW_CGSC_v1.0_ch05_第二节异常值敏感性与三维度配置_85节点实测.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-6_4.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 26DW_CGSC_v1.0_ch05_第二节中介效应_可测指标替换口径.R,2
+tbl-6_8.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 26DW_CGSC_v1.0_ch05_第二节中介效应_可测指标替换口径.R,2
+tbl-8_11.csv,21DW_CGSC_v1.0_ch05_第二节首批表_空间距离与空间自相关口径.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-8_12.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 27DW_CGSC_v1.0_ch05_第二节_效应量汇总_功效_多重比较.R,2
+tbl-8_13.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 27DW_CGSC_v1.0_ch05_第二节_效应量汇总_功效_多重比较.R,2
+tbl-8_14.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 27DW_CGSC_v1.0_ch05_第二节_效应量汇总_功效_多重比较.R,2
+tbl-8_15.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 28DW_CGSC_v1.0_ch05_第二节_ERGM拟合优度与MCMC收敛.R,2
+tbl-8_16.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 28DW_CGSC_v1.0_ch05_第二节_ERGM拟合优度与MCMC收敛.R,2
+tbl-8_17.csv,21DW_CGSC_v1.0_ch05_第二节首批表_空间距离与空间自相关口径.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-8_18.csv,21DW_CGSC_v1.0_ch05_第二节首批表_空间距离与空间自相关口径.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-8_19.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 25DW_CGSC_v1.0_ch05_第二节模型假设检验与Bootstrap_四期OLS口径.R,2
+tbl-8_21.csv,22DW_CGSC_v1.0_ch05_第二节异常值敏感性与三维度配置_85节点实测.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-8_22.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 25DW_CGSC_v1.0_ch05_第二节模型假设检验与Bootstrap_四期OLS口径.R,2
+tbl-8_24.csv,21DW_CGSC_v1.0_ch05_第二节首批表_空间距离与空间自相关口径.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-8_5.csv,05DW_CGSC_v1.0_ch05_子样本ERGM与社区密度_85节点.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; S2_跨越边界的帝网_同质性_结构洞与三维协同.R,3
+tbl-8_6.csv,06DW_CGSC_v1.0_ch05_时期与空间子样本ERGM_85节点.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; S2_跨越边界的帝网_同质性_结构洞与三维协同.R,3
+tbl-8_7.csv,06DW_CGSC_v1.0_ch05_时期与空间子样本ERGM_85节点.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; S2_跨越边界的帝网_同质性_结构洞与三维协同.R,3
+tbl-bootstrap-ci.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-cggeo-coef.csv,17DW_CGSC_v1.0_ch05_16模型组表_四期16模型口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S4_政教网络_制度化拐点与空间压缩.R,3
+tbl-cggeo-trend.csv,17DW_CGSC_v1.0_ch05_16模型组表_四期16模型口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S4_政教网络_制度化拐点与空间压缩.R,3
+tbl-ch04-bridge-top10.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-centrality-desc.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-centrality-rank.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R,1
+tbl-ch04-cheng-connections.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-chengguan-centrality.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-ego-layer.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-identity-centrality.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-identity-dist.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-layer-centrality.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-network-global.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-robustness.csv,13DW_CGSC_v1.0_ch05_第一节结构洞与鲁棒性_多口径.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-ch04-sh-compare.csv,13DW_CGSC_v1.0_ch05_第一节结构洞与鲁棒性_多口径.R,1
+tbl-ch04-structural-holes.csv,13DW_CGSC_v1.0_ch05_第一节结构洞与鲁棒性_多口径.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-cheng-community.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-chengguan-evolution.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-coef-stability.csv,18DW_CGSC_v1.0_ch05_ERGM三模型组表_85节点口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S3_政教网络_从_非局域性_到_制度性空间突破_.R,3
+tbl-community-core.csv,14DW_CGSC_v1.0_ch05_第四节网络整体结构与中心性_1335节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-dao-boundary-identity.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-boundary-overall.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-centrality.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-chengguan.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-community.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-cross-density.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-density.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-dimensions.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-mapping-compare.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-period-evolution.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-period-nodes.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-period-pair.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-primary-dim.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-rob-alt.csv,09DW_CGSC_v1.0_ch05_结构洞替代指标与效应量_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-rob-effectsize.csv,09DW_CGSC_v1.0_ch05_结构洞替代指标与效应量_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-rob-period.csv,08DW_CGSC_v1.0_ch05_分期密度_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-rob-period-compare.csv,08DW_CGSC_v1.0_ch05_分期密度_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-rob-subnet.csv,07DW_CGSC_v1.0_ch05_子样本网络特征与时期合并ERGM_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-dao-structural-holes.csv,10DW_CGSC_v1.0_ch05_道级结构复核_85节点.R; S9_帝网之纬_道级结构与稳健性.R,2
+tbl-distance-comparison.csv,17DW_CGSC_v1.0_ch05_16模型组表_四期16模型口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S4_政教网络_制度化拐点与空间压缩.R,3
+tbl-ergm-full-coef.csv,18DW_CGSC_v1.0_ch05_ERGM三模型组表_85节点口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S3_政教网络_从_非局域性_到_制度性空间突破_.R,3
+tbl-ergm-model-selection.csv,18DW_CGSC_v1.0_ch05_ERGM三模型组表_85节点口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S3_政教网络_从_非局域性_到_制度性空间突破_.R,3
+tbl-geopol-coef.csv,17DW_CGSC_v1.0_ch05_16模型组表_四期16模型口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S4_政教网络_制度化拐点与空间压缩.R,3
+tbl-h5b-identity-subnet.csv,15DW_CGSC_v1.0_ch05_第五节身份子网边数与密度_H5b_85节点.R; S7_帝网初张_描述性统计与结构分析.R,2
+tbl-heteroskedasticity.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-isc-coef.csv,02DW_CGSC_v1.0_ch05_按表号导出.R; S0_制度性空间压缩的提出.R,2
+tbl-isc-space.csv,02DW_CGSC_v1.0_ch05_按表号导出.R; S0_制度性空间压缩的提出.R,2
+tbl-kendall-tau.csv,19DW_CGSC_v1.0_ch05_补充检验与Kendall表_5.7描述性统计口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S7_帝网初张_描述性统计与结构分析.R,3
+tbl-logdist-coef.csv,17DW_CGSC_v1.0_ch05_16模型组表_四期16模型口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S4_政教网络_制度化拐点与空间压缩.R,3
+tbl-lrt-test.csv,17DW_CGSC_v1.0_ch05_16模型组表_四期16模型口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S4_政教网络_制度化拐点与空间压缩.R,3
+tbl-model-diagnostics.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-model-selection.csv,17DW_CGSC_v1.0_ch05_16模型组表_四期16模型口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S4_政教网络_制度化拐点与空间压缩.R,3
+tbl-network-desc.csv,02DW_CGSC_v1.0_ch05_按表号导出.R; S4_政教网络_制度化拐点与空间压缩.R,2
+tbl-permutation.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-sh-chengguan.csv,11DW_CGSC_v1.0_ch05_结构洞双口径_85节点.R; 12DW_CGSC_v1.0_ch05_多阶网络结构洞_1335节点.R,2
+tbl-sh-chengguan-1335.csv,12DW_CGSC_v1.0_ch05_多阶网络结构洞_1335节点.R,1
+tbl-sh-chengguan-all.csv,12DW_CGSC_v1.0_ch05_多阶网络结构洞_1335节点.R; S8_多阶帝网之网_拓扑_结构与韧性.R,2
+tbl-sh-level2-top10.csv,12DW_CGSC_v1.0_ch05_多阶网络结构洞_1335节点.R; S8_多阶帝网之网_拓扑_结构与韧性.R,2
+tbl-sh-levels.csv,11DW_CGSC_v1.0_ch05_结构洞双口径_85节点.R; S8_多阶帝网之网_拓扑_结构与韧性.R,2
+tbl-sh-levels-1335.csv,12DW_CGSC_v1.0_ch05_多阶网络结构洞_1335节点.R,1
+tbl-subsample-coef.csv,02DW_CGSC_v1.0_ch05_按表号导出.R; S5_子网络ERGM与制度性远距离之类型学.R,2
+tbl-subsample-density.csv,02DW_CGSC_v1.0_ch05_按表号导出.R; S5_子网络ERGM与制度性远距离之类型学.R,2
+tbl-supplementary-tests.csv,19DW_CGSC_v1.0_ch05_补充检验与Kendall表_5.7描述性统计口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S7_帝网初张_描述性统计与结构分析.R,3
+tbl-tbl-6_12.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 24DW_CGSC_v1.0_ch05_第二节三维度协同效应_中介中心性口径.R,2
+tbl-tbl-6_13.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 24DW_CGSC_v1.0_ch05_第二节三维度协同效应_中介中心性口径.R,2
+tbl-tbl-6_14.csv.csv,22DW_CGSC_v1.0_ch05_第二节异常值敏感性与三维度配置_85节点实测.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-tbl-6_4.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 26DW_CGSC_v1.0_ch05_第二节中介效应_可测指标替换口径.R,2
+tbl-tbl-6_8.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 26DW_CGSC_v1.0_ch05_第二节中介效应_可测指标替换口径.R,2
+tbl-tbl-8_11.csv.csv,21DW_CGSC_v1.0_ch05_第二节首批表_空间距离与空间自相关口径.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-tbl-8_12.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 27DW_CGSC_v1.0_ch05_第二节_效应量汇总_功效_多重比较.R,2
+tbl-tbl-8_13.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 27DW_CGSC_v1.0_ch05_第二节_效应量汇总_功效_多重比较.R,2
+tbl-tbl-8_14.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 27DW_CGSC_v1.0_ch05_第二节_效应量汇总_功效_多重比较.R,2
+tbl-tbl-8_17.csv.csv,21DW_CGSC_v1.0_ch05_第二节首批表_空间距离与空间自相关口径.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-tbl-8_18.csv.csv,21DW_CGSC_v1.0_ch05_第二节首批表_空间距离与空间自相关口径.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-tbl-8_19.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 25DW_CGSC_v1.0_ch05_第二节模型假设检验与Bootstrap_四期OLS口径.R,2
+tbl-tbl-8_21.csv.csv,22DW_CGSC_v1.0_ch05_第二节异常值敏感性与三维度配置_85节点实测.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-tbl-8_22.csv.csv,23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R; 25DW_CGSC_v1.0_ch05_第二节模型假设检验与Bootstrap_四期OLS口径.R,2
+tbl-tbl-8_24.csv.csv,21DW_CGSC_v1.0_ch05_第二节首批表_空间距离与空间自相关口径.R; 23DW_CGSC_v1.0_ch05_第二节_全节一键复现.R,2
+tbl-tbl-isc-coef.csv,02DW_CGSC_v1.0_ch05_按表号导出.R,1
+tbl-tbl-isc-space.csv,02DW_CGSC_v1.0_ch05_按表号导出.R,1
+tbl-tbl-network-desc.csv,02DW_CGSC_v1.0_ch05_按表号导出.R,1
+tbl-tbl-subsample-coef.csv,02DW_CGSC_v1.0_ch05_按表号导出.R,1
+tbl-tbl-subsample-density.csv,02DW_CGSC_v1.0_ch05_按表号导出.R,1
+tbl-tbl-表7_敏感性分析_不同带宽的空间系数.csv,02DW_CGSC_v1.0_ch05_按表号导出.R,1
+tbl-white-test.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-圈层分布.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表1_chow结构性断点检验.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表1_四期ols空间回归结果.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表1_四期模型aic比较.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表1_道坐标补缺口径.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表2_bootstrap跨期系数差异.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表2_似然比检验lr_test.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表2_剔除澄观.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表2_四期距离效应检验汇总.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表3_sar模型wald检验.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表3_皇帝效应四期演化.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表3_距长安锚点.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表4_sem模型wald检验.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表4_官员效应四期演化.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表5_四期moran.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表6_敏感性分析_不同带宽的moran.csv,16DW_CGSC_v1.0_ch05_第四至六节表_空间回归口径.R; 20DW_CGSC_v1.0_ch05_全部展示表口径重建_35张.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,3
+tbl-表7_敏感性分析_不同带宽的空间系数.csv,02DW_CGSC_v1.0_ch05_按表号导出.R; S1_因陀罗网的实证转身_澄观网络拓扑_结构洞与唐代政教场域.R,2

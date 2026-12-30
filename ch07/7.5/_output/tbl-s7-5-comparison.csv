@@ -1,0 +1,5 @@
+"模型","包含项","参数个数","LogLik","AIC","BIC","ΔAIC","Akaike权重"
+"M1","edges + mutual",2,-14846.14,29696.3,29721.1,2356.2,0
+"M2","+ nodecov.layer + absdiff.layer",4,-13736.39,27480.8,27530.4,140.8,0
+"M3","+ nodecov.layer + gwesp + gwdsp",5,-13665.02,27340,27402,0,1
+"M4","+ nodecov.layer + absdiff.layer + gwesp",5,-13680.96,27371.9,27433.9,31.9,0

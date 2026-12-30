@@ -1,0 +1,32 @@
+Warning message:
+package 'readxl' was built under R version 4.6.1 
+New names:
+• `` -> `...15`
+08:41:47 | 节点 85：僧人  46 、官员  30 、皇帝  9 ；澄观 id =  MO00 
+08:41:47 |    P1  折重后有向边  45 ；密度  0.0063 
+08:41:47 |    P2  折重后有向边  219 ；密度  0.0307 
+08:41:47 |    P3  折重后有向边  253 ；密度  0.0354 
+08:41:47 |    P4  折重后有向边  229 ；密度  0.0321 
+08:41:47 | 四期 network 对象已建（85 顶点固定框，孤立点保留） 
+08:41:47 | 写出： tbl-s7-1-network .csv   4  行 x  13  列 
+08:41:47 | 复用既有拟合对象： D:/cgsc_dissertation/_code chapter/ch07/7.1/_output/fits_all.rds 
+08:41:48 | 写出： tbl-s7-1-models .csv   52  行 x  11  列 
+08:41:48 | 写出： tbl-s7-1-m5 .csv   4  行 x  8  列 
+08:41:48 | 写出： tbl-s7-1-or .csv   4  行 x  6  列 
+08:41:48 | 复用既有 GOF 矩阵： D:/cgsc_dissertation/_code chapter/ch07/7.1/_output/gof_m5.rds 
+08:41:48 | 写出： tbl-s7-1-gof .csv   4  行 x  11  列 
+08:41:48 | 写出： tbl-s7-1-gof-degree .csv   316  行 x  7  列 
+null device 
+          1 
+08:41:50 | 图：fig-s7-1-network-four.png 
+null device 
+          1 
+08:41:50 | 图：fig-s7-1-ego-four.png 
+null device 
+          1 
+08:41:51 | 图：fig-s7-1-layers-four.png 
+08:41:52 | 图：fig-s7-1-gof.png 
+null device 
+          1 
+08:41:52 | 图：fig-s7-1-or-tracking.png 
+08:41:52 | 全部完成。产出目录： D:/cgsc_dissertation/_code chapter/ch07/7.1/_output 

@@ -1,0 +1,11 @@
+"source_dao","Primary_Dim","边数","比例"
+"关内道","Structural",217,0.661585365853659
+"剑南道","Relational",29,0.725
+"山南道","Structural",11,0.611111111111111
+"江南东道","Relational",166,0.855670103092783
+"江南西道","Relational",8,1
+"河东道","Relational",11,0.478260869565217
+"河北道","Structural",27,0.574468085106383
+"河南道","Relational",33,0.434210526315789
+"淮南道","Relational",2,1
+NA,"Relational",9,0.9

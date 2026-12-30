@@ -1,0 +1,380 @@
+
+'network' 1.20.0 (2026-02-06), part of the Statnet Project
+* 'news(package="network")' for changes since last version
+* 'citation("network")' for citation information
+* 'https://statnet.org' for help, support, and other information
+
+
+'ergm' 4.12.0 (2026-02-17), part of the Statnet Project
+* 'news(package="ergm")' for changes since last version
+* 'citation("ergm")' for citation information
+* 'https://statnet.org' for help, support, and other information
+
+'ergm' 4 is a major update that introduces some backwards-incompatible
+changes. Please type 'news(package="ergm")' for a list of major
+changes.
+
+
+Attaching package: 'statnet.common'
+
+The following objects are masked from 'package:base':
+
+    attr, order, replace
+
+sna: Tools for Social Network Analysis
+Version 2.8 created on 2024-09-07.
+copyright (c) 2005, Carter T. Butts, University of California-Irvine
+ For citation information, type citation("sna").
+ Type help(package="sna") to get started.
+
+Warning message:
+package 'readxl' was built under R version 4.6.1 
+======================================== 
+ch05 第三节 三重机制 ERGM（85 节点 / 746 记录） 
+运行时间：2026-11-13 14:08:55 
+======================================== 
+身份分布：官员=30  皇帝=9  僧人=46 
+New names:
+• `` -> `...15`
+边表行数：746 
+有向弧数：618；密度：0.0866 
+互惠对数（sna::mutuality）：266 
+传递性（sna::gtrans, digraph）：0.273 
+政治嵌入：min=0 max=48 均值=6.53；澄观=48 
+
+拟合 M1 ... 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Starting Monte Carlo maximum likelihood estimation (MCMLE):
+Iteration 1 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0020.
+Convergence test p-value: 0.3575. Not converged with 99% confidence; increasing sample size.
+Iteration 2 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0596.
+Convergence test p-value: 0.0547. Not converged with 99% confidence; increasing sample size.
+Iteration 3 of at most 60:
+Sampling ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■    98% |  ETA:  0s
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0461.
+Convergence test p-value: 0.0025. Converged with 99% confidence.
+Finished MCMLE.
+Evaluating log-likelihood at the estimate. Fitting the dyad-independent submodel...
+Bridging between the dyad-independent submodel and the full model...
+Setting up bridge sampling...
+Using 16 bridges: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 .
+Bridging finished.
+
+This model was fit using MCMC.  To examine model diagnostics and check
+for degeneracy, use the mcmc.diagnostics() function.
+  M1 完成：AIC=2809.6  BIC=2823.4 
+
+拟合 M2 ... 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Starting Monte Carlo maximum likelihood estimation (MCMLE):
+Iteration 1 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 3.6280.
+Estimating equations are not within tolerance region.
+Iteration 2 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.3181.
+Estimating equations are not within tolerance region.
+Iteration 3 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.1362.
+Estimating equations are not within tolerance region.
+Iteration 4 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.1640.
+Estimating equations are not within tolerance region.
+Iteration 5 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0039.
+Convergence test p-value: 0.2518. Not converged with 99% confidence; increasing sample size.
+Iteration 6 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0135.
+Convergence test p-value: 0.1901. Not converged with 99% confidence; increasing sample size.
+Iteration 7 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0230.
+Convergence test p-value: 0.0806. Not converged with 99% confidence; increasing sample size.
+Iteration 8 of at most 60:
+Sampling ■■■■■■■■■■■■■■■                   47% |  ETA:  2s
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0189.
+Convergence test p-value: < 0.0001. Converged with 99% confidence.
+Finished MCMLE.
+Evaluating log-likelihood at the estimate. Fitting the dyad-independent submodel...
+Bridging between the dyad-independent submodel and the full model...
+Setting up bridge sampling...
+Using 16 bridges: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 .
+Bridging finished.
+
+This model was fit using MCMC.  To examine model diagnostics and check
+for degeneracy, use the mcmc.diagnostics() function.
+  M2 完成：AIC=2815.7  BIC=2836.3 
+
+拟合 M3 ... 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Starting Monte Carlo maximum likelihood estimation (MCMLE):
+Iteration 1 of at most 60:
+1 Optimizing with step length 0.4158.
+The log-likelihood improved by 3.8105.
+Estimating equations are not within tolerance region.
+Iteration 2 of at most 60:
+1 Optimizing with step length 0.4606.
+The log-likelihood improved by 2.9687.
+Estimating equations are not within tolerance region.
+Iteration 3 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 1.7606.
+Estimating equations are not within tolerance region.
+Iteration 4 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0538.
+Convergence test p-value: 0.4313. Not converged with 99% confidence; increasing sample size.
+Iteration 5 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.2426.
+Estimating equations are not within tolerance region.
+Iteration 6 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0515.
+Convergence test p-value: 0.3045. Not converged with 99% confidence; increasing sample size.
+Iteration 7 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0036.
+Convergence test p-value: 0.0196. Not converged with 99% confidence; increasing sample size.
+Iteration 8 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0061.
+Convergence test p-value: 0.0061. Converged with 99% confidence.
+Finished MCMLE.
+Evaluating log-likelihood at the estimate. Fitting the dyad-independent submodel...
+Bridging between the dyad-independent submodel and the full model...
+Setting up bridge sampling...
+Using 16 bridges: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 .
+Bridging finished.
+
+This model was fit using MCMC.  To examine model diagnostics and check
+for degeneracy, use the mcmc.diagnostics() function.
+  M3 完成：AIC=2052.1  BIC=2079.6 
+
+拟合 M4 ... 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Starting Monte Carlo maximum likelihood estimation (MCMLE):
+Iteration 1 of at most 60:
+1 Optimizing with step length 0.3063.
+The log-likelihood improved by 2.7027.
+Estimating equations are not within tolerance region.
+Iteration 2 of at most 60:
+1 Optimizing with step length 0.5768.
+The log-likelihood improved by 3.5599.
+Estimating equations are not within tolerance region.
+Iteration 3 of at most 60:
+1 Optimizing with step length 0.9324.
+The log-likelihood improved by 2.4585.
+Estimating equations are not within tolerance region.
+Iteration 4 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.8751.
+Estimating equations are not within tolerance region.
+Iteration 5 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.5820.
+Estimating equations are not within tolerance region.
+Iteration 6 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.2075.
+Estimating equations are not within tolerance region.
+Iteration 7 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.6034.
+Estimating equations are not within tolerance region.
+Iteration 8 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 2.1171.
+Estimating equations are not within tolerance region.
+Estimating equations did not move closer to tolerance region more than 1 time(s) in 4 steps; increasing sample size.
+Iteration 9 of at most 60:
+Sampling ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     93% |  ETA:  0s
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 1.2138.
+Estimating equations are not within tolerance region.
+Iteration 10 of at most 60:
+Sampling ■■■■■■■■■■■■■■■■■                 55% |  ETA:  2s
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.2351.
+Estimating equations are not within tolerance region.
+Iteration 11 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.1264.
+Estimating equations are not within tolerance region.
+Iteration 12 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0799.
+Convergence test p-value: 0.8656. Not converged with 99% confidence; increasing sample size.
+Iteration 13 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0112.
+Convergence test p-value: 0.4628. Not converged with 99% confidence; increasing sample size.
+Iteration 14 of at most 60:
+Sampling ■■■■■■■■■■■■■■■■■■■■■■■           75% |  ETA:  1s
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0545.
+Convergence test p-value: 0.1473. Not converged with 99% confidence; increasing sample size.
+Iteration 15 of at most 60:
+Sampling ■■■■■■■■■■■■■■                    43% |  ETA:  3s
+Sampling ■■■■■■■                           19% |  ETA: 10s
+Sampling ■■■■■■■■■■■■■■                    44% |  ETA:  7s
+Sampling ■■■■■■■■■■■■■■■■■■■■■■            69% |  ETA:  4s
+Sampling ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     93% |  ETA:  1s
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0186.
+Convergence test p-value: 0.0024. Converged with 99% confidence.
+Finished MCMLE.
+Evaluating log-likelihood at the estimate. Fitting the dyad-independent submodel...
+Bridging between the dyad-independent submodel and the full model...
+Setting up bridge sampling...
+Using 16 bridges: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 .
+Bridging finished.
+
+This model was fit using MCMC.  To examine model diagnostics and check
+for degeneracy, use the mcmc.diagnostics() function.
+  M4 完成：AIC=2025.2  BIC=2073.3 
+
+拟合 M5 ... 
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Starting Monte Carlo maximum likelihood estimation (MCMLE):
+Iteration 1 of at most 60:
+1 Optimizing with step length 0.6352.
+The log-likelihood improved by 4.1182.
+Estimating equations are not within tolerance region.
+Iteration 2 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 1.0519.
+Estimating equations are not within tolerance region.
+Iteration 3 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.3256.
+Estimating equations are not within tolerance region.
+Iteration 4 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.2244.
+Estimating equations are not within tolerance region.
+Iteration 5 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.2375.
+Estimating equations are not within tolerance region.
+Iteration 6 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.1950.
+Estimating equations are not within tolerance region.
+Iteration 7 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0658.
+Convergence test p-value: 0.8294. Not converged with 99% confidence; increasing sample size.
+Iteration 8 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.1678.
+Estimating equations are not within tolerance region.
+Estimating equations did not move closer to tolerance region more than 1 time(s) in 4 steps; increasing sample size.
+Iteration 9 of at most 60:
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0930.
+Convergence test p-value: 0.1160. Not converged with 99% confidence; increasing sample size.
+Iteration 10 of at most 60:
+Sampling ■■■■■■■■■■■■■                     39% |  ETA:  2s
+1 Optimizing with step length 1.0000.
+The log-likelihood improved by 0.0119.
+Convergence test p-value: 0.0004. Converged with 99% confidence.
+Finished MCMLE.
+Evaluating log-likelihood at the estimate. Fitting the dyad-independent submodel...
+Bridging between the dyad-independent submodel and the full model...
+Setting up bridge sampling...
+Using 16 bridges: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 .
+Bridging finished.
+
+This model was fit using MCMC.  To examine model diagnostics and check
+for degeneracy, use the mcmc.diagnostics() function.
+  M5 完成：AIC=2042.1  BIC=2076.4 
+
+AIC：
+ 
+  模型    AIC    BIC  logLik 参数数 收敛
+1   M1 2809.6 2823.4 -1402.8      2 成功
+2   M2 2815.7 2836.3 -1404.9      3 成功
+3   M3 2052.1 2079.6 -1022.1      4 成功
+4   M4 2025.2 2073.3 -1005.6      7 成功
+5   M5 2042.1 2076.4 -1016.0      5 成功
+
+系数：
+ 
+                      模型                    项 估计值 标准误    z值
+edges                   M1                 edges -4.315  0.110 -39.34
+mutual                  M1                mutual  6.140  0.224  27.42
+edges1                  M2                 edges -4.314  0.114 -37.87
+mutual1                 M2                mutual  6.137  0.227  27.00
+nodematch.identity      M2    nodematch.identity -0.002  0.065  -0.03
+edges2                  M3                 edges -5.467  0.128 -42.75
+mutual2                 M3                mutual  5.339  0.236  22.67
+nodematch.identity1     M3    nodematch.identity  0.338  0.083   4.10
+nodecov.pol_embed       M3     nodecov.pol_embed  0.069  0.003  21.16
+edges3                  M4                 edges -5.604  0.238 -23.56
+mutual3                 M4                mutual  5.239  0.234  22.41
+nodematch.identity2     M4    nodematch.identity  0.318  0.081   3.93
+nodecov.pol_embed1      M4     nodecov.pol_embed  0.053  0.004  11.87
+gwesp.OTP.fixed.0.25    M4  gwesp.OTP.fixed.0.25  0.532  0.166   3.21
+edgecov.geo_pol         M4       edgecov.geo_pol -0.173  0.038  -4.60
+edgecov.cg_geo          M4        edgecov.cg_geo  0.046  0.044   1.06
+edges4                  M5                 edges -5.552  0.135 -41.27
+mutual4                 M5                mutual  5.314  0.236  22.55
+nodematch.identity3     M5    nodematch.identity  0.344  0.079   4.37
+nodematch.circuit_att   M5 nodematch.circuit_att  0.315  0.077   4.07
+nodecov.pol_embed2      M5     nodecov.pol_embed  0.067  0.003  19.65
+                             P值 MCMC百分比
+edges                  0.000e+00          0
+mutual                1.654e-165          0
+edges1                7.131e-314          0
+mutual1               1.349e-160          0
+nodematch.identity     9.743e-01          0
+edges2                 0.000e+00          0
+mutual2               9.221e-114          0
+nodematch.identity1    4.157e-05          0
+nodecov.pol_embed      2.088e-99          0
+edges3                8.875e-123          0
+mutual3               3.276e-111          0
+nodematch.identity2    8.344e-05          0
+nodecov.pol_embed1     1.745e-32          0
+gwesp.OTP.fixed.0.25   1.343e-03          0
+edgecov.geo_pol        4.205e-06          0
+edgecov.cg_geo         2.897e-01          0
+edges4                 0.000e+00          0
+mutual4               1.229e-112          0
+nodematch.identity3    1.261e-05          0
+nodematch.circuit_att  4.746e-05          0
+nodecov.pol_embed2     5.388e-86          0
+
+输出目录：D:/cgsc_dissertation/_code chapter/ch05/5/output_三重机制ERGM 

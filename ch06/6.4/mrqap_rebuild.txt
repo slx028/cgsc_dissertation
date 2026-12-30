@@ -1,0 +1,392 @@
+source("D:/cgsc_dissertation/_code chapter/ch06/6.6/mrqap_rebuild.R", echo = TRUE)
+
+> # ============================================================================
+> # MRQAP 重建脚本（基于权威数据源 DW_CGSC_多版本数据库_v5_745.xlsx：
+> #   A2_节点表 + T1- .... [TRUNCATED] 
+
+> out_dir <- "D:/cgsc_dissertation/_code chapter/ch06/6.6/mrqap_rebuild"
+
+> if(!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+> setwd(out_dir)
+
+> options(stringsAsFactors = FALSE)
+
+> library(readxl)
+
+> library(sna)
+载入需要的程序包：statnet.common
+
+载入程序包：‘statnet.common’
+
+The following objects are masked from ‘package:base’:
+
+    attr, order, replace
+
+载入需要的程序包：network
+
+‘network’ 1.20.0 (2026-02-06), part of the Statnet Project
+* ‘news(package="network")’ for changes since last version
+* ‘citation("network")’ for citation information
+* ‘https://statnet.org’ for help, support, and other information
+
+sna: Tools for Social Network Analysis
+Version 2.8 created on 2024-09-07.
+copyright (c) 2005, Carter T. Butts, University of California-Irvine
+ For citation information, type citation("sna").
+ Type help(package="sna") to get started.
+
+> set.seed(20261025)
+
+> f <- "D:/cgsc_dissertation/_code chapter/ch06/DW_CGSC_多版本数据库_v5_745.xlsx"  # 权威数据源（746）
+
+> nodes <- as.data.frame(read_excel(f, sheet = "A2_节点表"))
+New names:
+• `` -> `...15`
+
+> # 四期有向边表（T1-T4，v5_745 权威）
+> edges_sheets <- list(
++   P1 = "T1_745_P1_有向",
++   P2 = "T2_745_P2_有向",
++   P3 = "T3_745_P3_有向",
++   P4 = "T4_745_P4_有向" .... [TRUNCATED] 
+
+> n <- nrow(nodes)
+
+> ids <- nodes$id
+
+> idx <- setNames(1:n, ids)
+
+> cg <- which(ids == "MO00")
+
+> cat("n =", n, "澄观 index =", cg, "\n")
+n = 85 澄观 index = 40 
+
+> # ---- 身份向量 ----
+> identity <- nodes$身份
+
+> cat("身份分布:\n"); print(table(identity))
+身份分布:
+identity
+官员 皇帝 僧人 
+  30    9   46 
+
+> # ---- 出生年（中位数填补） ----
+> birth <- nodes$birth_year
+
+> birth_med <- median(birth, na.rm = TRUE)
+
+> cat("birth median =", birth_med, " NA count =", sum(is.na(birth)), "\n")
+birth median = 756.5  NA count = 31 
+
+> birth[is.na(birth)] <- birth_med
+
+> # ---- 构建四期有向邻接（0/1），读取 T1-T4 有向四期 ----
+> period_levels <- c("P1", "P2", "P3", "P4")
+
+> period_mats <- list()
+
+> for (p in period_levels) {
++   m <- matrix(0, n, n)
++   sub <- as.data.frame(read_excel(f, sheet = edges_sheets[[p]]))
++   for (i in seq_len(nrow(su .... [TRUNCATED] 
+P1 edges = 45 
+P2 edges = 219 
+P3 edges = 253 
+P4 edges = 229 
+
+> # ---- Y: 有向加权 = 边出现的期数（1-4） ----
+> Y_dir_w <- period_mats[[1]] + period_mats[[2]] + period_mats[[3]] + period_mats[[4]]
+
+> cat("Y_dir_w total edge-periods =", sum(Y_dir_w), "\n")
+Y_dir_w total edge-periods = 746 
+
+> # ---- Y: 有向无加权 = 任一期出现 ----
+> Y_dir_uw <- (Y_dir_w > 0) * 1
+
+> cat("Y_dir_uw total edges =", sum(Y_dir_uw), "\n")
+Y_dir_uw total edges = 550 
+
+> # ---- Y: 无向加权 = 合并双向，取最大期数 ----
+> Y_und_w <- matrix(0, n, n)
+
+> for (i in 1:n) for (j in 1:n) {
++   Y_und_w[i, j] <- max(Y_dir_w[i, j], Y_dir_w[j, i])
++ }
+
+> diag(Y_und_w) <- 0
+
+> cat("Y_und_w total (upper triangle) =", sum(Y_und_w[upper.tri(Y_und_w)]), "\n")
+Y_und_w total (upper triangle) = 494 
+
+> # ---- X1: 身份同质性 ----
+> X1 <- outer(identity, identity, "==") * 1
+
+> diag(X1) <- 0
+
+> # ---- X2: 时间邻近性 ----
+> bdiff <- abs(outer(birth, birth, "-"))
+
+> X2 <- 1 / (bdiff + 1)
+
+> diag(X2) <- 0
+
+> # ---- X3: 澄观连接（i 或 j 为 MO00） ----
+> X3 <- matrix(0, n, n)
+
+> X3[cg, ] <- 1; X3[, cg] <- 1
+
+> diag(X3) <- 0
+
+> # ---- 子群 X3 分解 ----
+> # 法脉：与僧人相连（MO00 自身除外）
+> # 文化：与官员相连
+> # 政教：与皇帝相连
+> is_monk <- identity == "僧人"
+
+> is_off  <- identity == "官员"
+
+> is_emp  <- identity == "皇帝"
+
+> X3_monk <- matrix(0, n, n)
+
+> X3_off  <- matrix(0, n, n)
+
+> X3_emp  <- matrix(0, n, n)
+
+> # i=MO00, j=other
+> for (j in 1:n) {
++   if (j == cg) next
++   if (is_monk[j]) { X3_monk[cg, j] <- 1; X3_monk[j, cg] <- 1 }
++   if (is_off[j])  { X3 .... [TRUNCATED] 
+
+> cat("X3_monk dyads =", sum(X3_monk[upper.tri(X3_monk)]),
++     " X3_off =", sum(X3_off[upper.tri(X3_off)]),
++     " X3_emp =", sum(X3_emp[upper.tri( .... [TRUNCATED] 
+X3_monk dyads = 45  X3_off = 30  X3_emp = 9 
+
+> # ---- 工具：自写 MRQAP 置换检验（避免 sna::netlm 的模式约束） ----
+> # 对有向网络：用所有 i≠j 的有向对；对无向网络：用上三角 i<j
+> run_mrqap <- function(Ymat, Xarray, mode = "digraph", reps .... [TRUNCATED] 
+
+> # ---- 三重设定 ----
+> cat("\n===== 三重设定 MRQAP =====\n")
+
+===== 三重设定 MRQAP =====
+
+> Xall <- array(c(X1, X2, X3), dim = c(n, n, 3),
++               dimnames = list(NULL, NULL, c("身份同质性", "时间邻近性", "澄观连接")))
+
+> # M1: 有向加权
+> m1 <- run_mrqap(Y_dir_w, Xall, mode = "digraph", reps = 500, label = "有向加权")
+
+> print(m1); cat("R² =", round(attr(m1, "rsq"), 4), "\n")
+     model    variable    beta  t_ols p_qap sig
+1 有向加权 (Intercept)  0.0933 17.054 0.716  ns
+2 有向加权  身份同质性 -0.0497 -6.251 0.042   *
+3 有向加权  时间邻近性 -0.0116 -0.979 0.910  ns
+4 有向加权    澄观连接  1.4699 57.402 0.002  **
+R² = 0.3188 
+
+> # M2: 无向加权（mode="graph"）
+> m2 <- run_mrqap(Y_und_w, Xall, mode = "graph", reps = 500, label = "无向加权")
+
+> print(m2); cat("R² =", round(attr(m2, "rsq"), 4), "\n")
+     model    variable    beta  t_ols p_qap sig
+1 无向加权 (Intercept)  0.1024 11.917 0.960  ns
+2 无向加权  身份同质性 -0.0231 -1.849 0.434  ns
+3 无向加权  时间邻近性  0.0094  0.502 0.948  ns
+4 无向加权    澄观连接  1.8617 46.296 0.002  **
+R² = 0.3762 
+
+> # M3: 有向无加权
+> m3 <- run_mrqap(Y_dir_uw, Xall, mode = "digraph", reps = 500, label = "有向无加权")
+
+> print(m3); cat("R² =", round(attr(m3, "rsq"), 4), "\n")
+       model    variable    beta  t_ols p_qap sig
+1 有向无加权 (Intercept)  0.0732 18.343 0.658  ns
+2 有向无加权  身份同质性 -0.0300 -5.168 0.036   *
+3 有向无加权  时间邻近性 -0.0093 -1.070 0.840  ns
+4 有向无加权    澄观连接  0.7829 41.913 0.006  **
+R² = 0.2004 
+
+> three_models <- rbind(m1, m2, m3)
+
+> write.csv(three_models, "_mrqap_three_models.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> # ---- 三子群分解（总体，有向加权） ----
+> cat("\n===== 三子群分解（有向加权） =====\n")
+
+===== 三子群分解（有向加权） =====
+
+> Xsub <- array(c(X1, X2, X3_monk, X3_off, X3_emp),
++               dim = c(n, n, 5),
++               dimnames = list(NULL, NULL,
++                 c( .... [TRUNCATED] 
+
+> sub_res <- run_mrqap(Y_dir_w, Xsub, mode = "digraph", reps = 500, label = "三子群分解")
+
+> print(sub_res); cat("R² =", round(attr(sub_res, "rsq"), 4), "\n")
+       model    variable    beta  t_ols p_qap sig
+1 三子群分解 (Intercept)  0.0888 16.379 0.804  ns
+2 三子群分解  身份同质性 -0.0375 -4.710 0.112  ns
+3 三子群分解  时间邻近性 -0.0149 -1.268 0.858  ns
+4 三子群分解   澄观·法脉  1.2387 35.743 0.012   *
+5 三子群分解   澄观·文化  1.9123 45.499 0.000 ***
+6 三子群分解   澄观·政教  1.1341 14.858 0.008  **
+R² = 0.3352 
+
+> write.csv(sub_res, "_mrqap_subgroup.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> # ---- 四期分时期 MRQAP ----
+> cat("\n===== 四期分时期 MRQAP =====\n")
+
+===== 四期分时期 MRQAP =====
+
+> period_results <- list()
+
+> period_sub_results <- list()
+
+> for (p in period_levels) {
++   Yp <- period_mats[[p]]
++   active <- which(rowSums(Yp) + colSums(Yp) > 0)
++   nact <- length(active)
++   cat("\n---", .... [TRUNCATED] 
+
+--- P1 active nodes = 23 edges = 45 ---
+  model    variable    beta  t_ols p_qap sig
+1    P1 (Intercept)  0.0777  3.468 0.480  ns
+2    P1  身份同质性 -0.0765 -2.987 0.168  ns
+3    P1  时间邻近性  0.2113  4.503 0.004  **
+4    P1    澄观连接  0.5158 13.448 0.000 ***
+R² = 0.2822 
+   model    variable    beta  t_ols p_qap sig
+1 P1_sub (Intercept)  0.0743  3.249 0.500  ns
+2 P1_sub  身份同质性 -0.0720 -2.730 0.176  ns
+3 P1_sub  时间邻近性  0.2109  4.491 0.002  **
+4 P1_sub        法脉  0.5047 12.177 0.014   *
+5 P1_sub        文化  0.5826  5.742   NaN   —
+6 P1_sub        政教      NA     NA    NA   —
+
+--- P2 active nodes = 65 edges = 219 ---
+  model    variable   beta  t_ols p_qap sig
+1    P2 (Intercept) 0.0169  3.699 1.000  ns
+2    P2  身份同质性 0.0237  3.830 0.056  ns
+3    P2  时间邻近性 0.0304  3.247 0.484  ns
+4    P2    澄观连接 0.5930 33.211 0.004  **
+R² = 0.2138 
+   model    variable   beta  t_ols p_qap sig
+1 P2_sub (Intercept) 0.0163  3.546 1.000  ns
+2 P2_sub  身份同质性 0.0252  4.008 0.040   *
+3 P2_sub  时间邻近性 0.0301  3.212 0.430  ns
+4 P2_sub        法脉 0.5710 23.598 0.002  **
+5 P2_sub        文化 0.6159 22.141 0.002  **
+6 P2_sub        政教 0.6471  7.990 0.004  **
+
+--- P3 active nodes = 57 edges = 253 ---
+  model    variable    beta  t_ols p_qap sig
+1    P3 (Intercept)  0.1079 16.866 0.060  ns
+2    P3  身份同质性 -0.0704 -8.131 0.000 ***
+3    P3  时间邻近性 -0.0603 -5.455 0.278  ns
+4    P3    澄观连接  0.6461 28.063 0.020   *
+R² = 0.2301 
+   model    variable    beta  t_ols p_qap sig
+1 P3_sub (Intercept)  0.1027 16.185 0.080  ns
+2 P3_sub  身份同质性 -0.0550 -6.315 0.002  **
+3 P3_sub  时间邻近性 -0.0649 -5.937 0.254  ns
+4 P3_sub        法脉  0.4390 13.635 0.040   *
+5 P3_sub        文化  0.8426 25.031 0.000 ***
+6 P3_sub        政教  0.9031  9.426 0.004  **
+
+--- P4 active nodes = 44 edges = 229 ---
+  model    variable    beta  t_ols p_qap sig
+1    P4 (Intercept)  0.1608 17.463 0.048   *
+2    P4  身份同质性 -0.1153 -8.871 0.000 ***
+3    P4  时间邻近性 -0.1055 -5.782 0.186  ns
+4    P4    澄观连接  0.7550 24.762 0.032   *
+R² = 0.2942 
+   model    variable    beta  t_ols p_qap sig
+1 P4_sub (Intercept)  0.1587 17.135 0.074  ns
+2 P4_sub  身份同质性 -0.1094 -8.225 0.000 ***
+3 P4_sub  时间邻近性 -0.1065 -5.839 0.228  ns
+4 P4_sub        法脉  0.6815 14.494 0.030   *
+5 P4_sub        文化  0.8007 18.530 0.016   *
+6 P4_sub        政教  0.8432  8.661 0.010   *
+
+> # 汇总四期澄观系数
+> cat("\n===== 四期澄观系数汇总 =====\n")
+
+===== 四期澄观系数汇总 =====
+
+> cg_betas <- sapply(period_results, function(r) {
++   i <- which(r$variable == "澄观连接")
++   c(beta = r$beta[i], p = r$p[i], sig = r$sig[i])
++ })
+
+> print(cg_betas)
+     P1       P2      P3       P4     
+beta "0.5158" "0.593" "0.6461" "0.755"
+p    "0"      "0.004" "0.02"   "0.032"
+sig  "***"    "**"    "*"      "*"    
+
+> # 写出四期结果
+> all_period <- do.call(rbind, period_results)
+
+> write.csv(all_period, "_mrqap_periods.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> all_period_sub <- do.call(rbind, period_sub_results)
+
+> write.csv(all_period_sub, "_mrqap_periods_sub.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> # ---- 澄观四期出入度（从 period_mats 直接算） ----
+> cat("\n===== 澄观四期出入度 =====\n")
+
+===== 澄观四期出入度 =====
+
+> deg_table <- data.frame(period = character(), total = integer(),
++                         in_deg = integer(), out_deg = integer(),
++                .... [TRUNCATED] 
+
+> for (p in period_levels) {
++   Yp <- period_mats[[p]]
++   act <- which(rowSums(Yp) + colSums(Yp) > 0)
++   deg_table <- rbind(deg_table, data.frame(
+ .... [TRUNCATED] 
+
+> print(deg_table)
+  period total in_deg out_deg active_nodes edges
+1     P1    24     21       3           23    45
+2     P2    80     45      35           65   219
+3     P3    80     31      49           57   253
+4     P4    74     35      39           44   229
+
+> write.csv(deg_table, "_chengguan_degree_periods.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> # ---- Jaccard ----
+> cat("\n===== Jaccard 相似性 =====\n")
+
+===== Jaccard 相似性 =====
+
+> jac_table <- data.frame(transition = character(), common = integer(),
++                         union = integer(), jaccard = numeric(),
++            .... [TRUNCATED] 
+
+> for (i in 1:3) {
++   a <- period_mats[[i]]; b <- period_mats[[i+1]]
++   common <- sum((a > 0) & (b > 0))
++   union <- sum((a > 0) | (b > 0))
++   jac .... [TRUNCATED] 
+
+> print(jac_table)
+  transition common union jaccard retention
+1     P1->P2     29   235  0.1234    0.6444
+2     P2->P3     70   402  0.1741    0.3196
+3     P3->P4     92   390  0.2359    0.3636
+
+> write.csv(jac_table, "_jaccard_stability.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> cat("\n===== 全部完成 =====\n")
+
+===== 全部完成 =====
+警告信息:
+程序包‘readxl’是用R版本4.6.1 来建造的 

@@ -1,0 +1,265 @@
+【0. 工作目录设置】
+  ✓ 数据目录（只读）: D:/cgsc_dissertation/_code chapter/ch05/5.4/6-三层漏斗数据 
+  ✓ 输出目录: D:/cgsc_dissertation/_code chapter/ch05/5.4/_output 
+
+【1. 数据读取】
+  节点数: 85 
+  身份分布: 皇帝 9 , 官员 30 , 僧人 46 , 文人 0 
+
+【2. 网络描述性统计】
+      Matrix Nodes Edges Density_pct Weight_Sum Avg_Weight CG_Degree
+     M1_皇权    85     9        0.25       9.00      1.000         9
+ M2_请法护法    85    42        1.15      33.60      0.800        42
+ M3_著作关联    85    21        0.57      17.85      0.850        21
+    M23_合并    85    43        1.18      35.45      0.824        43
+ M4_文人赞颂    85     1        0.03       0.65      0.650         1
+
+  ✓ 描述统计已保存
+
+【3. QAP矩阵相关检验】
+
+  M1-M2(皇权-请法护法):
+    r= 0.3054 , p= 0e+00 
+    95% CI: [-0.0054, 0.0464]
+
+  M2-M3(请法护法-著作关联):
+    r= 0.6711 , p= 0e+00 
+    95% CI: [-0.0082, 0.0258]
+
+  M1-M3(皇权-著作关联):
+    r= -0.0038 , p= 1e+00 
+    95% CI: [-0.0038, 0.0693]
+
+  M1-M23(皇权-第二层合并):
+    r= 0.2925 , p= 0e+00 
+    95% CI: [-0.0054, 0.0473]
+
+  ✓ QAP结果已保存
+
+【4. MRQAP回归模型】
+
+  运行模型1: M2 ~ M1 ...
+
+  模型1: M2 ~ M1 (皇权→请法护法)
+  ============================================================
+
+OLS Network Model
+
+Residuals:
+          0%          25%          50%          75%         100% 
+-0.533333333 -0.008087616 -0.008087616 -0.008087616  0.791912384 
+
+Coefficients:
+            Estimate    Pr(<=b) Pr(>=b) Pr(>=|b|)
+(intercept) 0.008087616 0.06    0.94    0.94     
+x1          0.525245717 1.00    0.00    0.00     
+
+Residual standard error: 0.08215 on 7138 degrees of freedom
+Multiple R-squared: 0.09324 	Adjusted R-squared: 0.09311 
+F-statistic: 733.9 on 1 and 7138 degrees of freedom, p-value:     0 
+
+
+Test Diagnostics:
+
+	Null Hypothesis: qap 
+	Replications: 1000 
+	Coefficient Distribution Summary:
+
+       (intercept)       x1
+Min        7.07503 -0.46344
+1stQ       8.31874 -0.46344
+Median     8.31874 -0.46344
+Mean       8.30042 -0.08686
+3rdQ       8.31874 -0.46344
+Max        8.47205 27.09143
+
+
+  运行模型2: M3 ~ M2 + M1 ...
+
+  模型2: M3 ~ M2 + M1 (中介效应)
+  ============================================================
+
+OLS Network Model
+
+Residuals:
+           0%           25%           50%           75%          100% 
+-0.4473944576 -0.0004946949 -0.0004946949 -0.0004946949  0.8495053051 
+
+Coefficients:
+            Estimate      Pr(<=b) Pr(>=b) Pr(>=|b|)
+(intercept)  0.0004946949 0.156   0.844   0.844    
+x1           0.5586247034 1.000   0.000   0.000    
+x2          -0.2984278701 0.000   1.000   0.000    
+
+Residual standard error: 0.04605 on 7137 degrees of freedom
+Multiple R-squared: 0.4984 	Adjusted R-squared: 0.4982 
+F-statistic:  3545 on 2 and 7137 degrees of freedom, p-value:     0 
+
+
+Test Diagnostics:
+
+	Null Hypothesis: qap 
+	Replications: 1000 
+	Coefficient Distribution Summary:
+
+       (intercept)         x1         x2
+Min      -0.593831  -2.621569 -14.233006
+1stQ      0.907859  -0.641497  -0.007521
+Median    0.907859  -0.641497  -0.007521
+Mean      0.898398   0.005114   0.059495
+3rdQ      0.907859  -0.641497  -0.007521
+Max       1.679542  43.321441  16.502158
+
+
+  运行模型3: M23 ~ M1 ...
+
+  模型3: M23 ~ M1 (合并→皇权)
+  ============================================================
+
+OLS Network Model
+
+Residuals:
+          0%          25%          50%          75%         100% 
+-0.533333333 -0.008607133 -0.008607133 -0.008607133  0.841392867 
+
+Coefficients:
+            Estimate    Pr(<=b) Pr(>=b) Pr(>=|b|)
+(intercept) 0.008607133 0.061   0.939   0.939    
+x1          0.524726201 0.996   0.004   0.004    
+
+Residual standard error: 0.08605 on 7138 degrees of freedom
+Multiple R-squared: 0.08553 	Adjusted R-squared: 0.0854 
+F-statistic: 667.6 on 1 and 7138 degrees of freedom, p-value:     0 
+
+
+Test Diagnostics:
+
+	Null Hypothesis: qap 
+	Replications: 1000 
+	Coefficient Distribution Summary:
+
+       (intercept)       x1
+Min        7.27048 -0.46877
+1stQ       8.45181 -0.46877
+Median     8.45181 -0.46877
+Mean       8.43417  0.09939
+3rdQ       8.45181 -0.46877
+Max        8.59808 32.67834
+
+
+  运行模型4: M2 ~ M1 + 节点属性 ...
+
+  模型4: M2 ~ M1 + 节点属性 (身份调节)
+  ============================================================
+
+OLS Network Model
+
+Residuals:
+          0%          25%          50%          75%         100% 
+-0.535390434 -0.011568030 -0.007863972 -0.006224495  0.792136028 
+
+Coefficients:
+            Estimate     Pr(<=b) Pr(>=b) Pr(>=|b|)
+(intercept) -0.004462575 0.566   0.434   1.000    
+x1           0.531230520 0.999   0.001   0.001    
+x2           0.001639477 0.442   0.558   1.000    
+x3           0.003704058 0.562   0.438   0.574    
+x4          -0.008243363 0.385   0.615   0.635    
+
+Residual standard error: 0.0821 on 7135 degrees of freedom
+Multiple R-squared: 0.09476 	Adjusted R-squared: 0.09425 
+F-statistic: 186.7 on 4 and 7135 degrees of freedom, p-value:     0 
+
+
+Test Diagnostics:
+
+	Null Hypothesis: qap 
+	Replications: 1000 
+	Coefficient Distribution Summary:
+
+       (intercept)        x1        x2        x3        x4
+Min       -7.20779  -1.99918  -8.92737 -10.62330  -4.19662
+1stQ      -5.17247  -0.38156  -4.03515  -1.90730  -3.37922
+Median    -4.23863  -0.31125   3.04760   2.15062   0.50257
+Mean      -0.33995  -0.08442   0.12807  -0.04116  -0.12915
+3rdQ       4.76782  -0.19688   3.60852   3.17007   1.62418
+Max       13.35039  27.26868   4.76097   5.30750  10.05700
+
+
+  运行模型5: M23 ~运行模型5: M23 ~ M1 + 节点属性 ...
+
+  模型5: M23 ~ M1 + 节点属性 (合并+身份)
+  ============================================================
+
+OLS Network Model
+
+Residuals:
+          0%          25%          50%          75%         100% 
+-0.535471748 -0.012483200 -0.008403774 -0.006470539  0.841596226 
+
+Coefficients:
+            Estimate     Pr(<=b) Pr(>=b) Pr(>=|b|)
+(intercept) -0.005554782 0.535   0.465   1.000    
+x1           0.531147399 0.999   0.001   0.001    
+x2           0.001933235 0.480   0.520   1.000    
+x3           0.004079425 0.583   0.417   0.544    
+x4          -0.008569209 0.339   0.661   0.592    
+
+Residual standard error: 0.08599 on 7135 degrees of freedom
+Multiple R-squared: 0.08721 	Adjusted R-squared: 0.0867 
+F-statistic: 170.4 on 4 and 7135 degrees of freedom, p-value:     0 
+
+
+Test Diagnostics:
+
+	Null Hypothesis: qap 
+	Replications: 1000 
+	Coefficient Distribution Summary:
+
+       (intercept)        x1        x2        x3        x4
+Min       -7.45239  -2.10273  -7.23142 -10.73285  -4.31187
+1stQ      -5.15318  -0.38162  -4.16239  -1.95873  -3.36348
+Median    -4.09988  -0.31702   2.94624   2.13231   0.70564
+Mean       0.01672  -0.02699  -0.14275  -0.08361   0.04633
+3rdQ       4.84174  -0.19362   3.60868   3.24548   1.62965
+Max       13.78764  27.51181   4.93388   4.87280   9.83887
+
+
+【5. 结果汇总】
+       Model         R2       p_value
+       M2~M1 0.09323558 6.130843e-154
+    M3~M2+M1 0.49835919  0.000000e+00
+      M23~M1 0.08552768 8.436958e-141
+  M2~M1+Attr 0.09475601 1.957530e-152
+ M23~M1+Attr 0.08720944 1.313322e-139
+
+  ✓ 结果汇总已保存
+
+【6. 展平回归（补充）】
+
+  M2 ~ M1: R²= 0.09328219 
+  M3 ~ M2+M1: R²= 0.4984269 
+  M23 ~ M1: R²= 0.08557389 
+
+【7. 生成可视化】
+  ✓ 可视化已保存: 三层漏斗_MRQAP_分析结果.pdf
+
+【8. 网络密度】
+  M1: 0.0025 
+  M2: 0.0094 
+  M3: 0.005 
+  M23: 0.0099 
+  M4: 2e-04 
+
+========================================
+MRQAP分析完成！
+========================================
+
+生成文件:
+  1. MRQAP_网络描述统计.csv
+  2. QAP_相关检验结果.csv
+  3. MRQAP_结果汇总.csv
+  4. 三层漏斗_MRQAP_分析结果.pdf
+
+数据目录（只读）: D:/cgsc_dissertation/_code chapter/ch05/5.4/6-三层漏斗数据 
+输出目录: D:/cgsc_dissertation/_code chapter/ch05/5.4/_output 

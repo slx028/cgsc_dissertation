@@ -1,0 +1,492 @@
+source("D:/cgsc_dissertation/_code chapter/ch06/6.6/chengguan_multilayer_analysis_v3.R", echo = TRUE)
+
+> # ============================================================================
+> # 澄观社会资本四期多层网络分析
+> # 数据来源：DW_CGSC_多版本数据库_v5_745.xlsx（权威数据源，746）
+> # .... [TRUNCATED] 
+
+> out_dir <- "D:/cgsc_dissertation/_code chapter/ch06/6.6/chengguan_multilayer_analysis_v3"
+
+> if(!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+> setwd(out_dir)
+
+> # ============================================================================
+> # 包加载（readxl/ggplot2/dplyr/tidyr/RColorBrewer/Matrix/igraph 已安装）
+>  .... [TRUNCATED] 
+
+> for(pkg in base_packages) {
++   if(!require(pkg, character.only = TRUE, quietly = TRUE)) {
++     install.packages(pkg, type = "binary")
++     librar .... [TRUNCATED] 
+
+载入程序包：‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+载入程序包：‘Matrix’
+
+The following objects are masked from ‘package:tidyr’:
+
+    expand, pack, unpack
+
+
+载入程序包：‘igraph’
+
+The following object is masked from ‘package:tidyr’:
+
+    crossing
+
+The following objects are masked from ‘package:dplyr’:
+
+    as_data_frame, groups, union
+
+The following objects are masked from ‘package:stats’:
+
+    decompose, spectrum
+
+The following object is masked from ‘package:base’:
+
+    union
+
+> # ============================================================================
+> # 修正2：更健壮的数据读取
+> # ================================================ .... [TRUNCATED] 
+正在读取数据...
+
+> # 权威数据源文件（v5_745）
+> excel_file <- "D:/cgsc_dissertation/_code chapter/ch06/DW_CGSC_多版本数据库_v5_745.xlsx"
+
+> # 检查文件是否存在
+> if(!file.exists(excel_file)) {
++   stop(paste("文件不存在：", excel_file, "\n请确认路径正确"))
++ }
+
+> sheet_names <- excel_sheets(excel_file)
+
+> cat("\n发现工作表：", paste(sheet_names, collapse=", "), "\n")
+
+发现工作表： A0_原始数据_745, A1_原始数据_352, A2_节点表, D1_745_有向原始, D2_745_无向化, D3_745_双向互惠, D4_745_单向非互惠, D5_745_互惠对摘要, W2_352_二元, W1_352_频次权重, W3_745_原始加权, W4_745_类型频次加权, W5_352_维度加权, R1_745_原始, R2_621_类型去重, R3_352_节点对去重, R4_352_主要类型保留, R5_去重对比表, T1_745_P1_有向, T2_745_P2_有向, T3_745_P3_有向, T4_745_P4_有向, T5_352_P1_无向, T6_352_P2_无向, T7_352_P3_无向, T8_352_P4_无向, T9_四期对比汇总, M1_745_结构_有向, M2_745_关系_有向, M3_745_认知_有向, M4_352_结构_无向, M5_352_关系_无向, M6_352_认知_无向, M7_352_维度组合, M7_维度组合汇总, M8_三维度对比汇总, S1_745_皇帝, S2_745_官员, S3_745_僧人, S4_745_跨身份, S5_745_同身份, S6_身份交叉汇总, E0_0阶_澄观属性, E1_1阶_澄观直接, E2_2阶_邻居间, E3_1阶邻居节点, E4_Ego汇总, C0_比较框架总表, Z0_数据字典 
+
+> # 读取总节点表（v5_745 权威版 sheet 名为"A2_节点表"）
+> nodes_total <- read_excel(excel_file, sheet = "A2_节点表")
+New names:
+• `` -> `...15`
+
+> cat("\n总节点表：", nrow(nodes_total), "行 x ", ncol(nodes_total), "列\n")
+
+总节点表： 85 行 x  15 列
+
+> # 获取所有节点ID（使用总节点表的顺序）
+> all_node_ids <- nodes_total$id
+
+> n_nodes <- length(all_node_ids)
+
+> cat("总节点数：", n_nodes, "\n")
+总节点数： 85 
+
+> # 找到澄观的索引（支持多种ID格式）
+> # 找到澄观的索引（优先匹配MO00，备选匹配Label中的"澄观"）
+> chengguan_row <- which(nodes_total$id == "MO00")
+
+> if(length(chengguan_row) == 0) {
++     # 备选：在Label列中查找"澄观"
++     chengguan_row <- grep("澄观", nodes_total$Label, ignore.case = TRUE)
++ }
+
+> if(length(chengguan_row) == 0) {
++     cat("警告：未找到澄观节点(MO00)，默认使用第1行\n")
++     chengguan_row <- 1
++ } else {
++     chengguan_row <- chengguan_row[1] .... [TRUNCATED] 
+找到澄观节点，ID： MO00 ，Label： 澄观 
+
+> chengguan_id <- all_node_ids[chengguan_row]
+
+> cat("澄观节点ID：", chengguan_id, "，位于第", chengguan_row, "行\n")
+澄观节点ID： MO00 ，位于第 40 行
+
+> # 创建节点ID到索引的映射
+> if(n_nodes == 0) {
++     stop("错误：未能读取到任何节点ID。请检查：\n1. 节点表列名是否为 'id'（小写）\n2. Excel文件是否正确读取")
++ }
+
+> node_index_map <- setNames(1:n_nodes, all_node_ids)
+
+> # ============================================================================
+> # 第三步：读取四期边数据并构建邻接矩阵
+> # ========================================== .... [TRUNCATED] 
+
+=== 构建四期邻接矩阵 ===
+
+> # 初始化四期矩阵
+> mat_y_p1 <- matrix(0, nrow = n_nodes, ncol = n_nodes)
+
+> mat_y_p2 <- matrix(0, nrow = n_nodes, ncol = n_nodes)
+
+> mat_y_p3 <- matrix(0, nrow = n_nodes, ncol = n_nodes)
+
+> mat_y_p4 <- matrix(0, nrow = n_nodes, ncol = n_nodes)
+
+> rownames(mat_y_p1) <- colnames(mat_y_p1) <- all_node_ids
+
+> rownames(mat_y_p2) <- colnames(mat_y_p2) <- all_node_ids
+
+> rownames(mat_y_p3) <- colnames(mat_y_p3) <- all_node_ids
+
+> rownames(mat_y_p4) <- colnames(mat_y_p4) <- all_node_ids
+
+> # 函数：填充矩阵（增强版，支持列名自动识别）
+> fill_matrix_from_edges <- function(mat, edges_df, period_name) {
++   if(nrow(edges_df) == 0) {
++     cat("  警告：", period_n .... [TRUNCATED] 
+
+> # 边表 sheet 名（v5_745 权威版：T1-T4 = 745_P1-P4_有向，用于有向出/入度与跨期延续率）
+> edges_sheets <- list(
++   P1 = "T1_745_P1_有向",
++   P2 = "T2_745_P2_有向",
++   P3 = "T3_ ..." ... [TRUNCATED] 
+
+> periods <- list(
++   list(name = "P1", mat = mat_y_p1, display = "P1(738-768)"),
++   list(name = "P2", mat = mat_y_p2, display = "P2(769-799)"),
++   .... [TRUNCATED] 
+
+> for(i in 1:4) {
++   period <- periods[[i]]
++   sheet_name <- edges_sheets[[period$name]]
++ 
++   cat("\n读取", period$display, "(sheet =", sheet_name,  .... [TRUNCATED] 
+
+读取 P1(738-768) (sheet = T1_745_P1_有向 )...
+  原始边表： 45 行 x  13 列
+  使用列： source  ->  target 
+  有效边数： 45 ，跳过行数： 0 
+
+读取 P2(769-799) (sheet = T2_745_P2_有向 )...
+  原始边表： 219 行 x  13 列
+  使用列： source  ->  target 
+  有效边数： 219 ，跳过行数： 0 
+
+读取 P3(800-810) (sheet = T3_745_P3_有向 )...
+  原始边表： 253 行 x  13 列
+  使用列： source  ->  target 
+  有效边数： 253 ，跳过行数： 0 
+
+读取 P4(811-839) (sheet = T4_745_P4_有向 )...
+  原始边表： 229 行 x  13 列
+  使用列： source  ->  target 
+  有效边数： 229 ，跳过行数： 0 
+
+> # 提取矩阵
+> mat_y_p1 <- periods[[1]]$mat
+
+> mat_y_p2 <- periods[[2]]$mat
+
+> mat_y_p3 <- periods[[3]]$mat
+
+> mat_y_p4 <- periods[[4]]$mat
+
+> # 显示统计
+> cat("\n=== 四期矩阵统计 ===\n")
+
+=== 四期矩阵统计 ===
+
+> cat("P1 边数：", sum(mat_y_p1 > 0), "\n")
+P1 边数： 45 
+
+> cat("P2 边数：", sum(mat_y_p2 > 0), "\n")
+P2 边数： 219 
+
+> cat("P3 边数：", sum(mat_y_p3 > 0), "\n")
+P3 边数： 253 
+
+> cat("P4 边数：", sum(mat_y_p4 > 0), "\n")
+P4 边数： 229 
+
+> # 保存四期矩阵
+> node_ids <- all_node_ids
+
+> save(mat_y_p1, mat_y_p2, mat_y_p3, mat_y_p4, node_ids, n_nodes, 
++      file = "four_periods_matrices.RData")
+
+> cat("\n✓ 四期矩阵已保存到 four_periods_matrices.RData\n")
+
+✓ 四期矩阵已保存到 four_periods_matrices.RData
+
+> # ============================================================================
+> # 第四步：四期网络分析
+> # ================================================== .... [TRUNCATED] 
+
+=== 四期网络分析 ===
+
+> mats <- list(mat_y_p1, mat_y_p2, mat_y_p3, mat_y_p4)
+
+> period_names <- c("P1(738-768)", "P2(769-799)", "P3(800-810)", "P4(811-839)")
+
+> stage_codes <- c("P1", "P2", "P3", "P4")
+
+> period_analysis <- list()
+
+> for(i in 1:4) {
++   mat <- mats[[i]]
++   
++   # 检查是否为空矩阵
++   if(sum(mat) == 0) {
++     cat("\n", period_names[i], "：无边数据，跳过\n")
++     period_analysi .... [TRUNCATED] 
+
+ P1(738-768) ：
+  活跃节点： 23 / 85 
+  边数： 45 
+  密度： 0.0889 
+  澄观度数： 24 
+  澄观中介中心性： 86.5 
+
+ P2(769-799) ：
+  活跃节点： 65 / 85 
+  边数： 219 
+  密度： 0.0526 
+  澄观度数： 80 
+  澄观中介中心性： 2601.82 
+
+ P3(800-810) ：
+  活跃节点： 57 / 85 
+  边数： 253 
+  密度： 0.0793 
+  澄观度数： 80 
+  澄观中介中心性： 1067.83 
+
+ P4(811-839) ：
+  活跃节点： 44 / 85 
+  边数： 229 
+  密度： 0.121 
+  澄观度数： 74 
+  澄观中介中心性： 949.86 
+
+> # 创建对比表（处理可能的NA值）
+> comparison_df <- data.frame(
++   时期 = period_names,
++   活跃节点 = sapply(period_analysis, function(x) x$n_nodes_active),
++   边数 = s .... [TRUNCATED] 
+
+> cat("\n=== 四期对比表 ===\n")
+
+=== 四期对比表 ===
+
+> print(comparison_df)
+          时期 活跃节点 边数   密度 互惠性 传递性 澄观总度数 澄观入度 澄观出度 澄观中介中心性
+P1 P1(738-768)       23   45 0.0889 0.1333 0.3049         24       21        3          86.50
+P2 P2(769-799)       65  219 0.0526 0.3014 0.3036         80       45       35        2601.82
+P3 P3(800-810)       57  253 0.0793 0.8221 0.2014         80       31       49        1067.83
+P4 P4(811-839)       44  229 0.1210 0.8996 0.2221         74       35       39         949.86
+
+> write.csv(comparison_df, "four_periods_comparison.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+> # 其余代码（层间演化分析、可视化等）与之前相同...
+> # [保留原始代码的其余部分]
+> 
+> cat("\n✓ 分析完成！请检查输出文件\n")
+
+✓ 分析完成！请检查输出文件
+
+> # ============================================================================
+> # 第五步：层间演化分析（补充完整版）
+> # =========================================== .... [TRUNCATED] 
+
+=== 层间演化分析 ===
+
+> stability_results <- data.frame(
++   转换 = character(),
++   延续边数 = integer(),
++   前期总边数 = integer(),
++   延续率 = numeric(),
++   新增边数 = integer(),
++   消 .... [TRUNCATED] 
+
+> for(i in 1:3) {
++   mat_current <- mats[[i]]
++   mat_next <- mats[[i+1]]
++ 
++   # 计算延续性
++   common_edges <- sum((mat_current > 0) & (mat_next > 0))
+ .... [TRUNCATED] 
+
+ P1 → P2 
+  延续边数： 29 / 45 ( 64.44 %)
+  新增边数： 190 
+  消失边数： 16 
+
+ P2 → P3 
+  延续边数： 70 / 219 ( 31.96 %)
+  新增边数： 183 
+  消失边数： 149 
+
+ P3 → P4 
+  延续边数： 92 / 253 ( 36.36 %)
+  新增边数： 137 
+  消失边数： 161 
+
+> write.csv(stability_results, "cross_period_stability.csv", 
++           row.names = FALSE, fileEncoding = "UTF-8")
+
+> # 识别跨期持续节点
+> active_nodes <- lapply(mats, function(mat) {
++   degree_total <- rowSums(mat > 0) + colSums(mat > 0)
++   names(which(degree_total > 0)) .... [TRUNCATED] 
+
+> persistent_nodes <- Reduce(intersect, active_nodes)
+
+> cat("\n在四期都活跃的节点数：", length(persistent_nodes), "位\n")
+
+在四期都活跃的节点数： 3 位
+
+> cat("持续节点占比：", round(length(persistent_nodes)/n_nodes*100, 1), "%\n")
+持续节点占比： 3.5 %
+
+> # ============================================================================
+> # 第六步：可视化（修复弃用警告 + 美化）
+> # ======================================== .... [TRUNCATED] 
+
+=== 生成可视化 ===
+
+> # 1. 四期演化趋势图（密度 + 澄观中心性）
+> p1 <- ggplot(comparison_df, aes(x = 时期)) +
++   geom_col(aes(y = 密度, fill = "网络密度"), alpha = 0.7, width = 0.6) +
++   geom_ .... [TRUNCATED] 
+
+> if(max(comparison_df$澄观总度数) > 0) {
++   ggsave("four_periods_evolution.png", p1, width = 10, height = 7, dpi = 300)
++   cat("✓ 演化趋势图已保存\n")
++ } else  .... [TRUNCATED] 
+✓ 演化趋势图已保存
+
+> # 2. 层间延续率图
+> p2 <- ggplot(stability_results, aes(x = 转换, y = 延续率, fill = 转换)) +
++   geom_bar(stat = "identity", show.legend = FALSE, width = 0.7) + .... [TRUNCATED] 
+
+> ggsave("cross_period_stability.png", p2, width = 8, height = 6, dpi = 300)
+
+> cat("✓ 延续率图已保存\n")
+✓ 延续率图已保存
+
+> # 3. 澄观中心性分面图
+> centrality_long <- comparison_df %>%
++   select(时期, 澄观入度, 澄观出度, 澄观中介中心性) %>%
++   pivot_longer(cols = c(澄观入度, 澄观出度, 澄观中介中心性),
++       .... [TRUNCATED] 
+
+> # 标准化处理以便同图展示
+> centrality_norm <- centrality_long %>%
++   group_by(指标) %>%
++   mutate(标准化值 = (值 - min(值)) / (max(值) - min(值) + 0.001)) %>%
++   ungr .... [TRUNCATED] 
+
+> p3 <- ggplot(centrality_norm, aes(x = 时期, y = 标准化值, color = 指标, group = 指标)) +
++   geom_line(linewidth = 1.5, alpha = 0.8) +
++   geom_point(size = 4 .... [TRUNCATED] 
+
+> ggsave("chengguan_centrality_facets.png", p3, width = 12, height = 4, dpi = 300)
+
+> cat("✓ 中心性分面图已保存\n")
+✓ 中心性分面图已保存
+
+> # 4. 四期网络结构对比图（2x2布局，修复弃用警告）
+> png("four_periods_network.png", width = 1600, height = 1200)
+
+> par(mfrow = c(2, 2), mar = c(2, 2, 4, 2))
+
+> for(i in 1:4) {
++   mat <- mats[[i]]
++   
++   # 检查是否为空矩阵
++   if(sum(mat) == 0) {
++     plot.new()
++     title(main = paste(period_names[i], "\n无边数据" .... [TRUNCATED] 
+
+> cat("✓ 四期网络结构图已保存\n")
+✓ 四期网络结构图已保存
+
+> # 5. 澄观入度出度对比（社会资本收支分析）
+> degree_df <- comparison_df %>%
++   select(时期, 澄观入度, 澄观出度) %>%
++   pivot_longer(cols = c(澄观入度, 澄观出度),
++                name .... [TRUNCATED] 
+
+> p5 <- ggplot(degree_df, aes(x = 时期, y = 度数, fill = 类型)) +
++   geom_bar(stat = "identity", position = "dodge", width = 0.7) +
++   geom_text(aes(label .... [TRUNCATED] 
+
+> ggsave("chengguan_inout_degree.png", p5, width = 9, height = 6, dpi = 300)
+
+> cat("✓ 入度出度对比图已保存\n")
+✓ 入度出度对比图已保存
+
+> # ============================================================================
+> # 第七步：生成完整分析报告（修复编码问题）
+> # ======================================== .... [TRUNCATED] 
+
+=== 生成总结报告 ===
+
+> # 方法1：使用 file() 创建带编码的连接（推荐）
+> con <- file("four_periods_analysis_report.txt", open = "wt", encoding = "UTF-8")
+
+> sink(con)
+
+> close(con)
+
+> cat("\n✓ 完整分析报告已保存到 four_periods_analysis_report.txt\n")
+
+✓ 完整分析报告已保存到 four_periods_analysis_report.txt
+
+> cat("\n=== 所有分析完成！输出文件清单 ===\n")
+
+=== 所有分析完成！输出文件清单 ===
+
+> cat("【数据文件】\n")
+【数据文件】
+
+> cat("- four_periods_matrices.RData\n")
+- four_periods_matrices.RData
+
+> cat("- four_periods_comparison.csv\n")
+- four_periods_comparison.csv
+
+> cat("- cross_period_stability.csv\n")
+- cross_period_stability.csv
+
+> cat("\n【可视化图表】\n")
+
+【可视化图表】
+
+> cat("- four_periods_evolution.png\n")
+- four_periods_evolution.png
+
+> cat("- four_periods_network.png\n")
+- four_periods_network.png
+
+> cat("- chengguan_centrality_facets.png\n")
+- chengguan_centrality_facets.png
+
+> cat("- chengguan_inout_degree.png\n")
+- chengguan_inout_degree.png
+
+> cat("- cross_period_stability.png\n")
+- cross_period_stability.png
+
+> cat("\n【分析报告】\n")
+
+【分析报告】
+
+> cat("- four_periods_analysis_report.txt\n")
+- four_periods_analysis_report.txt
+警告信息:
+1: 程序包‘readxl’是用R版本4.6.1 来建造的 
+2: 程序包‘dplyr’是用R版本4.6.1 来建造的 

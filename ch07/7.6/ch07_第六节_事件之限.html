@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>ch07_第六节_事件之限</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="ch07_第六节_事件之限_files/libs/clipboard/clipboard.min.js"></script>
+<script src="ch07_第六节_事件之限_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="ch07_第六节_事件之限_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="ch07_第六节_事件之限_files/libs/quarto-html/popper.min.js"></script>
+<script src="ch07_第六节_事件之限_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="ch07_第六节_事件之限_files/libs/quarto-html/anchor.min.js"></script>
+<link href="ch07_第六节_事件之限_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="ch07_第六节_事件之限_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="ch07_第六节_事件之限_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="ch07_第六节_事件之限_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="ch07_第六节_事件之限_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="六事件之限为何不作关系事件模型" class="level3">
+<h3 class="anchored" data-anchor-id="六事件之限为何不作关系事件模型">六、事件之限：为何不作关系事件模型</h3>
+<p>本章前五节的时间单位都是”期”。四期 ERGM 回答结构何以不同，三层漏斗回答机制何以传导，多阶 ERGM 回答层级何以耦合，但都不回答一件事：某一条边是在哪一年、由谁先开口。若要回答它，模型只有一类可选——关系事件模型（REM）。本节不提出新模型，而是交代一次未完成的尝试：把年谱编次为事件表，再逐条检验 REM 的入场条件。结论是数据不支持；但盘点过程本身留下一项可用的结果：澄观的关系绝大多数由对方发起。</p>
+<section id="一一句自陈与它的代价" class="level4">
+<h4 class="anchored" data-anchor-id="一一句自陈与它的代价">（一）一句自陈与它的代价</h4>
+<p>本章小结原有一句话：</p>
+<blockquote class="blockquote">
+<p>四期的截面分析抓不到关系形成的时间顺序，日后可引入 TERGM 或 SAOM 这类动态模型。</p>
+</blockquote>
+<p>这句自陈写在初稿里，是留有余地的说法。但”日后”二字经不起追问：若年谱可用，为何不现在做？若不可用，边界在哪里？审阅者有权要求一个量化的答复，而不是一句”日后”。本节即为这个答复：先做两轮盘点，再把八版本传记榨一遍，取三条实有事件逐字段填一遍，列出三道否决线，逐一核查四个替代模型，最后说明降级之后还能主张什么。</p>
+<p>这一节因此不是方法附录，而是本章的证据边界测量。它的结论有两个层次：REM 在此不可估；不可估这件事本身，指向一个可陈述的结构事实。</p>
+</section>
+<section id="二第一次盘点746-边表的空缺" class="level4">
+<h4 class="anchored" data-anchor-id="二第一次盘点746-边表的空缺">（二）第一次盘点：746 边表的空缺</h4>
+<p>先看现成的总边表。<code>edges_746</code> 共 746 条记录，字段为 source、target、label_s、label_t、relationship_type、relationship_dir、period 七列，<strong>没有年份列</strong>。逐条回溯系年，结果如下：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>判定</th>
+<th>条数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>确年</td>
+<td>6</td>
+<td>0.8%</td>
+</tr>
+<tr class="even">
+<td>确年存疑</td>
+<td>2</td>
+<td>0.3%</td>
+</tr>
+<tr class="odd">
+<td>仅有区间</td>
+<td>439</td>
+<td>58.8%</td>
+</tr>
+<tr class="even">
+<td>仅有所属期</td>
+<td>261</td>
+<td>35.0%</td>
+</tr>
+<tr class="odd">
+<td>无从考证</td>
+<td>38</td>
+<td>5.1%</td>
+</tr>
+</tbody>
+</table>
+<p>六条确年为：昙一→澄观”师徒”（757，P1）、玄宗→澄观”遇恩得度”（748，P1）、代宗→澄观”召译不空译场”（768，P1）、湛然→澄观”师徒”（775，P2）、德宗→澄观”诏译赐号”（796，P2）、李自良→澄观”请法”（791，P2）。六条全部涉澄观，全部落在 P1、P2；不涉澄观的 488 条，确年数为零；P3、P4 无一条确年。</p>
+<p>该项盘点的结论不在于”少”，而在于”性质”：这张表是<strong>关系清单</strong>，不是<strong>事件流水</strong>。它记录谁与谁有过何种关系，却不记录关系发生于何时。占 58.8% 的区间条目没有单一时点 t，无法进入风险率的分母；占 35.0% 的仅期条目只能定位到四期之一。二者相加，94% 的记录不具备 REM 所需的时序信息。</p>
+</section>
+<section id="三第二次盘点年谱的-262-条与-102-个候选" class="level4">
+<h4 class="anchored" data-anchor-id="三第二次盘点年谱的-262-条与-102-个候选">（三）第二次盘点：年谱的 262 条与 102 个候选</h4>
+<p>总边表既不可用，就要换源。2025 年编的《澄观年谱》按年编排，且逐条附 CBETA 卷次页码，正好补上总边表缺的两样东西：年与出处。其结构为：</p>
+<ul>
+<li>年份头 95 个（738 年”师 1 岁”至 839 年”师 102 岁”），覆盖 92 个年份；</li>
+<li>归年条目 262 条；</li>
+<li>带书名号出处者 226 段；</li>
+<li>其中”以澄观为一端、且点名对方”者 87 段，按（年、对方）并事得 80 组，按子句展开得 102 个候选。</li>
+</ul>
+<p>换源之后，覆盖问题解决了，性质问题没有：年谱同样以”年”为单位记事，不以”日”为单位记行。它能给出一条边发生在哪一年，给不出发生在哪一月。这不是编撰的疏失，是僧传体例本身的时间粒度。</p>
+</section>
+<section id="四并事与编码从-102-到-38再补至-43" class="level4">
+<h4 class="anchored" data-anchor-id="四并事与编码从-102-到-38再补至-43">（四）并事与编码：从 102 到 38，再补至 43</h4>
+<p>102 个候选不能直接入表，须先并事、再编码。剔除分三类：</p>
+<p><strong>其一，群像名单。</strong> 798 年”帝生诞，诏请师于麟德殿……羣臣大集”一段列名十七人，837 年”帝以师百岁寿诞，赐衣财食味”一段列名十八人。经回核，798 年那批人实出《释氏稽古略》僧标传，“李吉甫、韦皐、孟简皆与结尘外交”说的是僧标，不是澄观；837 年那批人则是晚年对著述的回顾性编排。群像不是 dyad，一并剔除。</p>
+<p><strong>其二，他人传记误配。</strong> 智頵、志鸿、僧标等人的段落与澄观无直接关系，仅因同段出现而被配成对。</p>
+<p><strong>其三，字面误判。</strong> “般若院”是殿名不是般若，“正觉寺”是寺名不是正觉，“乃讲般若”指经名，“醴泉寺”非醴律师。</p>
+<p>剔除之后，另有两类不入口径：</p>
+<ul>
+<li><strong>无时点关系 32 条</strong>：837 年”相国齐抗、郑余庆、高郢，请撰《华严纲要》三卷”等十五人请撰、839 年”朝臣归向”十二人、弟子法脉四人，全部无具体年份，只能作期级网络的旁证；</li>
+<li><strong>追认师承 1 条</strong>：玄璧。澄观”诣金陵玄璧法师，传关河三论”，但玄璧与澄观非同时代，属自认师承，同贤首法藏之例，不在 85 人框内，不入事件表。</li>
+</ul>
+<p>余下 <strong>38 条</strong>为可系年的关系事件。为保证这 38 条不是孤证堆叠，另对 23 个核心事件做了八版本互证（宋高僧传、妙觉塔记、清凉山志、释门正统、八十八祖道影传赞、佛祖统纪、隆兴佛教通论、法界宗五祖略记）：14 个事件有 4 部以上文献记载，8 个有 2–3 部，仅 1 个为孤证（寺主贤林请讲，本汇编内仅《宋高僧传》一见，年谱另有《新修科分六学僧传》旁证）。</p>
+<p>并事过程中还校正了一处系年：年谱把”五月，内中使霍仙鸣传宣催入”系于贞元七年（791），而《法界宗五祖略记》的编号序列为”贞元十二年李诜备礼迎→六月五日始译→十四年二月二十四日译就→是年四月麟德殿开示→五月霍仙鸣传宣催入”，五月承十四年四月而来，故为 <strong>798 年五月</strong>；《宋高僧传》“五年”在”中条山栖岩寺住”之后，文序亦相容。年谱作 791、旧稿作 796、今从 798，三说并陈。此事说明：即便年谱，也须逐条回核原书，不能径取。</p>
+<p>同一次回核又把八版本传记通读了一遍，另得五条可系年关系事件，一并入表：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">年</th>
+<th>行事</th>
+<th>对方</th>
+<th>类型</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">771</td>
+<td>进所译经七十七部一百二十卷</td>
+<td>不空</td>
+<td>译场共事</td>
+<td>法界宗五祖略记 十二</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">798-02-24</td>
+<td>译就《华严》后分四十卷进上</td>
+<td>般若</td>
+<td>译场共事</td>
+<td>同上 二十</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">798-04</td>
+<td>麟德殿开示新译宗旨，群臣大集</td>
+<td>德宗</td>
+<td>请法讲说</td>
+<td>同上 二十一</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">805</td>
+<td>诏于兴唐寺造普光殿、华严阁</td>
+<td>顺宗</td>
+<td>诏请迎送</td>
+<td>同上 二十七</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">831</td>
+<td>文宗受心戒，誓不食蛤</td>
+<td>文宗</td>
+<td>师承受戒</td>
+<td>同上 三十一；妙觉塔记”大和辛亥受心印”双源</td>
+</tr>
+</tbody>
+</table>
+<p>另改两处：不空条原系 767（大历二年），而法界宗、隆兴、清凉山志三本皆作”大历三年”诏入内译经，故改 768；般若条原系 795、精度到年，改从”贞元十二年六月五日为始翻译”，升为日级。合计 <strong>43 条</strong>。降级之后的方向分布，即以这 43 条为据。</p>
+</section>
+<section id="五三条事件的编码示范" class="level4">
+<h4 class="anchored" data-anchor-id="五三条事件的编码示范">（五）三条事件的编码示范</h4>
+<p>说”精度不足”是抽象的，审阅者无从核对。不如取三条实有的条目，按 REM 的四元组 <span class="math inline">\((t, s, r, c)\)</span> 逐字段填一遍，看缺口落在哪一格。</p>
+<p><strong>其一，796 年一组。</strong> 这一年挤着六条：四月德宗赐紫衲、六月五日般若始译，另有李诜备礼迎与圆照、鉴虚、灵邃三条译场共事，只有年而无月。填 <span class="math inline">\(t\)</span>：六条之中两条有月（其一并有日），四条只有年。序数 REM 要求把这六条排出先后，而史料只提供了两个时点，其余四条谁先谁后，只能由分析者假定。<span class="math inline">\(t\)</span> 于是不是观测值，是插值；插值一旦进入似然，后面所有系数都带着这层假定。</p>
+<p><strong>其二，译场共事条。</strong> 以 796 年六月般若始译一条为例。这条已升到日级，<span class="math inline">\(t\)</span> 不成问题，但填 <span class="math inline">\(s\)</span> 时即遇阻：十条共事记录的 sender 列全为空。僧传的写法是”同译”“共译”“于译场”，从不指定谁先开口，因为译场是制度性共在，不是邀约。REM 的四元组却要求每一事件有单一发起者；共事事件在结构上没有 <span class="math inline">\(s\)</span>。若强行指定，等于把互惠关系误记为单向，而这类边占 23%，不是可以舍去的边角。</p>
+<p><strong>其三，海岸条。</strong> 这一条在 <span class="math inline">\(s\)</span>、<span class="math inline">\(r\)</span>、方向三项上都干净：839 年，澄观付嘱海岸，是全表唯一由澄观发起的事件。但 <span class="math inline">\(t\)</span> 只到年，且 839 年另有文宗遣使、裴休请撰两条，三条并列，付嘱究竟在遣使之前还是之后，史料未载。反观全表唯一精度到日的一条，是 839 年三月六日文宗遣使那一侧。两相对照，情形颇可玩味：记到日的是外缘的迎奉，主动的付嘱反而只记到年。史料对”谁开口”的记载密度并不均匀——受请、受赐之事有司有档，故能及日；付嘱之事在临终，塔记虽郑重书之，仍止于年。</p>
+<p>三格填完，可见缺口不在某一条的疏失，而在四元组四个位置上各缺一样东西：<span class="math inline">\(t\)</span> 缺序、<span class="math inline">\(s\)</span> 缺主体、<span class="math inline">\(c\)</span> 缺样本、风险集缺分母。逐项对照如下表。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>REM 设定要求</th>
+<th>43 条实况</th>
+<th>缺口</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(t\)</span> 时点</td>
+<td>可排序、可比较的时间刻度</td>
+<td>日 3、月 6、年 32、区间 2；并列 23 条（54%）</td>
+<td>同年内先后不可分，序由分析者假定</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s\)</span> 发送者</td>
+<td>每一事件须有单一发起者</td>
+<td>32 条有明确发起者；10 条共事者 <span class="math inline">\(s\)</span> 空缺</td>
+<td>共事在结构上无 <span class="math inline">\(s\)</span>，占 23%</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(r\)</span> 接收者</td>
+<td>须在固定行动者集内，可重复出现</td>
+<td>23 个非澄观发起者，含德宗、宪宗、文宗、霍仙鸣、李诜</td>
+<td>行动者集不稳定，帝与宦官非网络成员</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(c\)</span> 内容</td>
+<td>各类须有足量事件支撑哑变量</td>
+<td>六类，最少一类（撰述赠序）仅 2 条</td>
+<td>六类需 5 个哑变量，已超参数预算</td>
+</tr>
+<tr class="odd">
+<td>风险集</td>
+<td>须明确此前未发生的候选对</td>
+<td>85 人框 × 22 个时点，实际事件 43 次</td>
+<td>分母极稀疏，风险率不可估</td>
+</tr>
+<tr class="even">
+<td>协变量</td>
+<td>须逐时点可测的时变变量</td>
+<td>仅四期制度变量，无逐年协变量</td>
+<td>不能进入模型，只能作期级分层</td>
+</tr>
+</tbody>
+</table>
+<p>这不是编码技术不到位，是僧传体裁本身只记”有此事”，不记”在何时、由谁先开口”。换任何编码方案，都改不了史料没有写下的那一格。</p>
+</section>
+<section id="六三道否决线" class="level4">
+<h4 class="anchored" data-anchor-id="六三道否决线">（六）三道否决线</h4>
+<p>43 条是否够估 REM，不能凭感觉，须对照三条硬指标。</p>
+<p><strong>第一，参数容量。</strong> 回归模型的常用经验下限是每参数约 10 个事件。43 条对应 4 个参数：<span class="math inline">\(43 \times \tfrac{1}{10} = 4.3\)</span>，取整为四。而 REM 的基本设定含截距、类型效应、发送者身份、接收者入度、时间趋势；仅类型一项，六类即需五个哑变量。截距加五个类型哑变量已是六参数，按 10:1 需 60 条以上事件，现有 43 条，缺 17 条，近三成。<strong>类型部分尚未展开，参数预算已经用尽。</strong></p>
+<p>再往上一层，问题更清楚。REM 的常态设定不止类型：发送者异质性总要处理。若以固定效应计，本表 23 个非澄观发起者各占一个参数，需 22 个哑变量，43 条摊下来每参数不到 2 条；若以随机效应计，则要求每个发送者有若干次重复观测，而多数人只出现一次——单次观测无法支撑方差成分的估计。接收者入度与时间趋势同理，每添一项，事件与参数之比就掉一档。</p>
+<p>参数不足的后果不止”标准误宽”，还有分离。P1 撰述赠序为零、P3 师承受戒为零、P4 译场共事为零，六类之中有三类在某一期完全缺席。完全分离下，对应系数会被推向正负无穷，软件或给出一个数值，或给出一个警告，两者都不是估计。这不是可以靠正则化挽救的技术故障——惩罚项会把”无穷”压成一个有限数，但那个数来自惩罚强度，不来自史料。</p>
+<p><strong>第二，时间精度。</strong> 43 条中，精度到日者 3 条、到月者 6 条、到年者 32 条、只有区间者 2 条（乾元中 758–760、大历初 766–768）。同年多事件被判为 tied 者 23 条，占 54%。序数 REM 对同年事件须指定先后，而这个先后不来自史料，来自分析者的假定。REM 的核心卖点是”下一次事件何时发生”，在年精度下，这一点退化为一个带人为排序的序数模型。</p>
+<p>把 43 条摆上时间轴，算术更直白。全表跨 746–839 共 94 年，有事件的年份 22 个，占 23.4%，年均 0.46 条。按年排序后得 42 个相邻对，其中 21 对落在同一年；这 21 对涉及十个年份、31 条事件，内中 23 条在同年之内无从分辨先后，另 8 条凭月或日可辨。其余 21 对间隔非零，中位 3 年，均值 4.43 年，最长 20 年（811 至 831，澄观八十岁后的一段空白）。等待时间的观测一半堆在零点，其余散在 1 至 20 年之间——这样的分布估不出基线风险率的形状，只能估出一个”多数时候同时发生”的印象。</p>
+<p>若改按年离散，情形并不更好：全表只落在 22 个时点上，平均每时点 1.95 条，而候选对象有 84 人，风险集几乎年年非空，风险率近似常数。而 recency 与 inertia 这两项 REM 的招牌统计量，恰恰要求风险随”距上次事件的时间”变化；这里距上次事件的时间只有 0、3、5 一类粗值，没有可用以识别的变异。统计量写进公式容易，写进这份史料则无处着力。</p>
+<p>更要紧的是排序本身带结论。796 年那六条，若按”四月赐紫—六月五日始译—其余四条居间”排，与按”始译在前、赐紫在后”排，得到的期效应估计不同，而两种排法在史料上都无从证伪。当同一份数据在不同合理排序下给出不同系数，且没有任何外部证据可以裁断，问题就不是稳健性不足，而是识别失败。</p>
+<p><strong>第三，期分布。</strong> 四期事件数为 6、26、5、6。P3 只有 5 条，期效应无从识别；P2 一期占 60.5%，任何期比较都会被它主导。</p>
+<p>三条各自独立成立，任一条即可否决完整设定；三条同时成立，说明的不是”样本略少”，而是”结构不可估”。这不是保守，是算术。</p>
+</section>
+<section id="七另外四个模型过不了同一道门" class="level4">
+<h4 class="anchored" data-anchor-id="七另外四个模型过不了同一道门">（七）另外四个模型过不了同一道门</h4>
+<p>不作 REM，是否可退而用 TERGM、STERGM、SAOM 或 DyNAM？四者常被并称”动态网络模型”，但各自的时间设定与数据要求并不相同，须逐一核，不能笼统说”动态模型都不行”。</p>
+<p><strong>TERGM</strong> 以期为分析单位，估的是网络从上一期到这一期的转移。本数据四期齐备，表面上够用。缺口有二：其一，四期长度不等，期内事件的时间顺序被整平，P2 一期 26 条事件压成一个横截面，所谓”转移”其实是两个合并后的状态相减；其二，因变量应是整张网络的边集变化，而 746 条是累积清单而非逐期快照，每期新增多少、消失多少，须另行重构，重构本身又是一次编码判断。</p>
+<p><strong>STERGM</strong> 把转移拆成形成与解散两支，是这四个里最贴合本章问题的一个——“边为何生成、为何存续”正是第一、二节所问。但它要求能观测到解散。僧传只记关系之始，不记其终；关系的中断多因卒亡，卒年可考而断交之年不可考。没有解散事件，dissolution 一支无从估计，STERGM 退化为 formation 单支，与 TERGM 无异。</p>
+<p><strong>SAOM</strong> 以行动者为单位，模拟其逐步改边的决策。它要求两样史料不提供的东西：一是行动者的备选集与可见性，即谁在当时能看见谁；二是决策的微观步序，即每一次改边发生在何时、因何而起。本数据只有结果，没有选择过程；85 人中有相当一部分仅有一两条边，其”选择”在统计上不可辨识。</p>
+<p><strong>DyNAM</strong> 以 dyad 为分析单位，需多期面板与逐期协变量。第八章已将 746 条展开为 740 个 dyad、21,420 个 dyad-期，规模看似充裕；但 43 个事件落在两万余格上，绝大多数格为零，估计会被零膨胀主导，得出的系数无法解释。</p>
+<p>四者的缺口列如下表。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>模型</th>
+<th>时间设定</th>
+<th>最低数据要求</th>
+<th>本数据的缺口</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TERGM</td>
+<td>离散期序列</td>
+<td>三期以上可比快照，期内顺序可忽略</td>
+<td>四期长度不等；累积清单，逐期增删不明</td>
+</tr>
+<tr class="even">
+<td>STERGM</td>
+<td>离散期，形成／解散可分</td>
+<td>须能观测到边消失</td>
+<td>只记关系之始，不记其终；卒年可考，断交之年不可考</td>
+</tr>
+<tr class="odd">
+<td>SAOM</td>
+<td>连续时间，行动者逐步决策</td>
+<td>备选集可见性 + 微观决策步序</td>
+<td>有结果无选择过程；多人仅一两条边</td>
+</tr>
+<tr class="even">
+<td>DyNAM</td>
+<td>离散期，dyad 重复观测</td>
+<td>多期面板 + 逐期 dyad 协变量</td>
+<td>43 事件落于 21,420 个 dyad-期，零膨胀主导</td>
+</tr>
+</tbody>
+</table>
+<p>四者的共同缺口不在软件，而在两样记录的整体缺失：<strong>关系何时终止，以及行动者如何选择</strong>。前者使一切含解散项的设定失效，后者使一切含决策项的设定失效。剩下的可行设定，只有不含解散、不含决策、仅描述发生频率的事件史——而那样的东西已越出”模型”，回到”编次”。若再退一步，把 43 条压成期级计数，作泊松或负二项的时间序列，四期只有四个观测点，连趋势都估不出来。</p>
+<p>这一节因此不必与”动态模型”整体对立。它否决的不是动态建模，而是在这份史料上、以这四个设定作动态建模。条件若变——若他日有寺院文书、请疏、塔铭残卷可补出年份与终止——这套盘点的结论也随之可改。本节给出的不是一个永恒的判断，而是一次可复核的测量。</p>
+</section>
+<section id="八降级之果被邀约的网络" class="level4">
+<h4 class="anchored" data-anchor-id="八降级之果被邀约的网络">（八）降级之果：被邀约的网络</h4>
+<p>不做模型，不等于不做分析。把 43 条按发起方向排列，结果相当一致：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>发起方向</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>对方发起</td>
+<td>5</td>
+<td>17</td>
+<td>5</td>
+<td>5</td>
+<td><strong>32</strong></td>
+</tr>
+<tr class="even">
+<td>双方共事</td>
+<td>1</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>澄观发起</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>四十三条中，三十二条由对方开口，十条为译场共事，澄观主动发起的仍只有一条——临终付嘱海岸。四期之中，被邀约的比例分别为 5/6、17/26、5/5、5/6，没有一期低于八成。</p>
+<p>按类型分期看，结构更清楚：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>师承受戒</td>
+<td>5</td>
+<td>6</td>
+<td>0</td>
+<td>3</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>译场共事</td>
+<td>1</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>诏请迎送</td>
+<td>0</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>请法讲说</td>
+<td>0</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>护法供养</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>撰述赠序</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>早期靠师承，中期靠译场与诏请，晚期靠帝王护持与身后追述。三类事件的更替，与四期制度环境的收束同步。</p>
+<p>这一结果与第一节的 OR 曲线可以对读，但本节不主张因果：第一节的澄观 OR 由 45.11 降至 8.40，说明其相对优势在衰减；本节的方向分布说明，这种优势从一开始就不是他主动施加的，而是他人与制度向他集中的结果。主珠不是自己升起的，是被抬起的。邀约密度随制度收束而下降，这可以是 OR 下降的一个机制侧注脚，但不能替代第一节的期级检验。</p>
+<p>本节能主张的，是发起方向的不对称与类型构成的分期更替，样本 43 条、覆盖 22 个年份，属描述性结论。本节不能主张的，是风险率的形状、“下一次事件”的等待时间、以及 inertia、recency、transitivity 一类结构效应——这些都需要连续时间与足量事件，而两者都不在现有史料中。把这句界限写清楚，比给出一个置信区间宽到无法解读的系数更有价值。</p>
+<blockquote class="blockquote">
+<p>表：tbl-s7-6-inventory（两轮盘点对照）、tbl-s7-6-funnel（102→38→43 剔除与补入账）、tbl-s7-6-fields（四元组字段对照）、tbl-s7-6-alternatives（四模型缺口）、tbl-s7-6-direction（发起方×期）、tbl-s7-6-type（类型×期） 图：fig-s7-6-funnel（盘点漏斗：746 → 258 → 6；262 → 87 → 102 → 38 → 43）</p>
+</blockquote>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
